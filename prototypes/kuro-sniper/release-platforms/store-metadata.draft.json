@@ -14,7 +14,7 @@
   },
   "shortDescriptions": {
     "ru": "Точность, ветер и живые курочки. Добрый тир и лесная пейнтбольная дуэль.",
-    "en": "Read the wind, time your breath and outsmart lively hens in friendly target games.",
+    "en": "Read the wind, time your breath and outsmart hens in friendly target games.",
     "de": "Lies den Wind, halte den Atem an und überliste lebhafte Hennen.",
     "es": "Lee el viento, controla la respiración y supera a unas gallinas llenas de vida.",
     "pt": "Leia o vento, controle a respiração e enfrente galinhas cheias de personalidade.",
@@ -22,7 +22,7 @@
     "zh": "读懂风向，屏住呼吸，在友善靶场和彩弹森林中巧胜活泼母鸡。"
   },
   "longDescriptionRu": "Наблюдайте за пятью курочками с разными характерами, учитывайте ветер и дыхание, попадайте в мишени под платформами и лопайте движущиеся шарики. В отдельной лесной дуэли ищите блики оптики, отмечайте защищённых соперниц краской и уходите в укрытие от ответных залпов. Проходите контракты, зарабатывайте игровые доллары и выбирайте приборы, оптику и декоративную отделку оружия. Доступны тренировка, экспертные дистанции и ежедневный рубеж с локальным рекордом.",
-  "orientation": "landscape",
+  "orientation": "any",
   "supportedLanguages": [
     "ru",
     "en",
@@ -65,6 +65,100 @@
     "rustoreAppId": null
   },
   "privacyAssessment": "Owner review required for each platform SDK and store disclosure; no completed legal policy is implied.",
-  "nativeArtifactsBuilt": false,
-  "storePublicationCompleted": false
+  "nativeArtifactsBuilt": true,
+  "storePublicationCompleted": false,
+  "longDescriptions": {
+    "ru": "Наблюдайте за пятью курочками с разными характерами, учитывайте ветер и дыхание, попадайте в мишени под платформами и лопайте движущиеся шарики. В отдельной лесной дуэли ищите блики оптики, отмечайте защищённых соперниц краской и уходите в укрытие от ответных залпов. Проходите контракты, зарабатывайте игровые доллары и выбирайте приборы, оптику и декоративную отделку оружия. Доступны тренировка, экспертные дистанции и ежедневный рубеж с локальным рекордом.",
+    "en": "Watch five lively hens with different personalities, read the wind and time your breathing. Hit the targets beneath their perches and pop balloons above moving chickens. In a separate forest paintball duel, search for scope glints, tag protected opponents with paint and take cover from return fire. Complete precision contracts, earn game dollars and choose instruments, optics, concealment suits and decorative weapon finishes. Practice without rewards, try equipment before buying it, face longer Expert distances or enter the daily fixed-loadout challenge. Seven interface languages are included. Progress and daily records remain local unless a separately configured platform integration provides storage. There is no global leaderboard.",
+    "de": "Beobachte fünf lebhafte Hennen mit unterschiedlichen Persönlichkeiten, lies den Wind und achte auf deinen Atem. Triff die Zielscheiben unter ihren Sitzplätzen und bringe Ballons über laufenden Hennen zum Platzen. Suche im Wald-Paintballduell nach Zielfernrohrreflexen, markiere geschützte Gegnerinnen mit Farbe und gehe vor ihren Salven in Deckung. Erfülle Präzisionsaufträge, verdiene Spieldollars und wähle Messgeräte, Optik, Tarnanzüge und dekorative Waffenoberflächen. Übe ohne Belohnungen, teste Ausrüstung vor dem Kauf und probiere längere Expertendistanzen oder die Tagesetappe mit festem Set. Sieben Menüsprachen sind enthalten. Fortschritt und Tagesrekorde bleiben lokal, sofern keine gesonderte Plattformanbindung Speicher bereitstellt. Eine globale Rangliste gibt es nicht.",
+    "es": "Observa a cinco gallinas llenas de personalidad, interpreta el viento y controla la respiración. Acierta en las dianas bajo sus plataformas y revienta globos sobre gallinas en movimiento. En un duelo de paintball en el bosque, busca reflejos de miras, marca con pintura a las rivales protegidas y ponte a cubierto de sus disparos. Completa contratos de precisión, gana dólares del juego y elige instrumentos, miras, trajes de camuflaje y acabados decorativos. Practica sin recompensas, prueba el equipo antes de comprarlo y afronta distancias mayores en Experto o el desafío diario con equipo fijo. Incluye siete idiomas de interfaz. El progreso y los récords diarios son locales salvo que una integración de plataforma configurada por separado aporte almacenamiento. No se ofrece una clasificación global.",
+    "pt": "Observe cinco galinhas cheias de personalidade, leia o vento e controle a respiração. Acerte os alvos sob os poleiros e estoure balões presos a galinhas em movimento. No duelo de paintball na floresta, procure reflexos das miras, marque adversárias protegidas com tinta e use a cobertura contra seus disparos. Cumpra contratos de precisão, ganhe dólares do jogo e escolha instrumentos, miras, trajes de camuflagem e acabamentos decorativos. Treine sem recompensas, experimente os itens antes da compra e enfrente distâncias maiores no modo Especialista ou o desafio diário com equipamento fixo. A interface tem sete idiomas. O progresso e os recordes diários ficam no navegador, salvo armazenamento oferecido por uma integração de plataforma configurada separadamente. Não há classificação global disponível.",
+    "fr": "Observez cinq poules pleines de personnalité, lisez le vent et maîtrisez votre respiration. Touchez les cibles sous leurs perchoirs et éclatez les ballons attachés aux poules en mouvement. Dans un duel de paintball en forêt, repérez les reflets des lunettes, marquez les adversaires protégées avec de la peinture et mettez-vous à couvert de leurs ripostes. Remplissez des contrats de précision, gagnez des dollars de jeu et choisissez instruments, lunettes, tenues de camouflage et finitions décoratives. Entraînez-vous sans récompenses, essayez le matériel avant de l’acheter et découvrez les distances Expert ou le défi quotidien à équipement fixe. Sept langues sont proposées. La progression et les records quotidiens restent locaux, sauf stockage fourni par une intégration de plateforme configurée séparément. Aucun classement mondial n’est proposé.",
+    "zh": "观察五只个性鲜明、活泼好动的母鸡，读懂风向，掌握呼吸节奏。射击栖台下方的靶盘，或击破系在奔跑母鸡身上的气球。在独立的森林彩弹对决中，寻找瞄准镜反光，用彩弹标记穿戴护具的对手，并及时进入掩体躲避反击。完成精准射击委托，赚取游戏美元，挑选仪器、瞄准镜、伪装服和武器装饰涂装。你可以进行无奖励练习，在购买前试用装备，挑战距离更远的专家模式，或参与固定装备的每日挑战。界面支持七种语言。除非单独配置的平台接入提供了存储功能，否则进度与每日纪录保存在当前浏览器中；本版本不提供全球排行榜。"
+  },
+  "storeKitChecks": {
+    "languages": {
+      "ru": {
+        "titleCharacters": 13,
+        "shortCharacters": 72,
+        "shortWithin80": true,
+        "longCharacters": 460,
+        "longPresent": true,
+        "longWithin4000": true
+      },
+      "en": {
+        "titleCharacters": 12,
+        "shortCharacters": 75,
+        "shortWithin80": true,
+        "longCharacters": 742,
+        "longPresent": true,
+        "longWithin4000": true
+      },
+      "de": {
+        "titleCharacters": 19,
+        "shortCharacters": 63,
+        "shortWithin80": true,
+        "longCharacters": 784,
+        "longPresent": true,
+        "longWithin4000": true
+      },
+      "es": {
+        "titleCharacters": 19,
+        "shortCharacters": 79,
+        "shortWithin80": true,
+        "longCharacters": 806,
+        "longPresent": true,
+        "longWithin4000": true
+      },
+      "pt": {
+        "titleCharacters": 14,
+        "shortCharacters": 80,
+        "shortWithin80": true,
+        "longCharacters": 808,
+        "longPresent": true,
+        "longWithin4000": true
+      },
+      "fr": {
+        "titleCharacters": 25,
+        "shortCharacters": 76,
+        "shortWithin80": true,
+        "longCharacters": 854,
+        "longPresent": true,
+        "longWithin4000": true
+      },
+      "zh": {
+        "titleCharacters": 9,
+        "shortCharacters": 28,
+        "shortWithin80": true,
+        "longCharacters": 239,
+        "longPresent": true,
+        "longWithin4000": true
+      }
+    },
+    "ownerFieldsStillRequired": [
+      "publisherName",
+      "supportContact",
+      "privacyPolicyUrl",
+      "copyrightContact",
+      "androidApplicationId",
+      "appleBundleId",
+      "appleTeamId",
+      "vkApplicationId",
+      "yandexGameId",
+      "rustoreAppId"
+    ],
+    "submittedToStores": false,
+    "browserScreenshotsNotNativeScreenshots": true
+  },
+  "nativeArtifactStatus": {
+    "android": "Test APK signed with separate debug key; unsigned release AAB; owner production signing required",
+    "ios": "Unsigned device and Simulator applications; owner team, provisioning and App Store archive required",
+    "storeReleasePublished": false,
+    "nativeDevicePerformanceVerified": false
+  },
+  "supportedOrientations": [
+    "portrait",
+    "landscape"
+  ],
+  "recommendedOrientation": "landscape"
 }

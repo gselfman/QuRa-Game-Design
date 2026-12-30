@@ -22,7 +22,7 @@ Pinned tools: Capacitor 8.7.2, Electron 45.8.3, Electron Packager 20.3.1. Capaci
 
 ## Android
 
-The editable Gradle project is `release-native/android`, app ID `com.qura.sniper`. The game runs in a packaged WebView with portrait and landscape rotation. See `RELEASE_ANDROID.md` for tool paths and the actual APK/AAB outcome. A debug APK can be installed for testing. A release AAB without a publisher signature is a build artifact, not a Play Store submission or an installable APK. Preserve the final publisher keystore privately before any store release.
+The editable Gradle project is `release-native/android`, app ID `com.qura.sniper`. The game runs in a packaged WebView with portrait and landscape rotation. See [the Android release report](release-native/RELEASE_ANDROID.md) for tool paths and the actual APK/AAB outcome. A debug APK can be installed for testing. A release AAB without a publisher signature is a build artifact, not a Play Store submission or an installable APK. Preserve the final publisher keystore privately before any store release.
 
 ## iOS / iPadOS
 
