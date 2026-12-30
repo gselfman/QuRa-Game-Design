@@ -1,0 +1,136 @@
+{
+  "snapshotJs": "assets/index-rZxcU1jb.js",
+  "snapshotSha256": "ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61",
+  "releaseStatus": "verified-final-local-build; physical-device-test-pending",
+  "version": "0.5.0",
+  "applicationId": "com.qura.sniper",
+  "compileSdk": 36,
+  "targetSdk": 36,
+  "minSdk": 24,
+  "versionCode": 500,
+  "orientation": "fullSensor",
+  "gradle": "8.14.3",
+  "agp": "8.13.0",
+  "capacitor": "8.7.2",
+  "java": "OpenJDK21.0.2arm64",
+  "buildToolsCompiler": "35.0.0 (AGP default)",
+  "verificationTools": "36.0.0",
+  "build": "SUCCESSFUL",
+  "physicalDeviceTested": false,
+  "apkSignature": "verified v2 with disposable CN=QuRa Prototype Debug",
+  "releaseBundleSigning": "unsigned; owner production key not used",
+  "artifacts": {
+    "apk": {
+      "file": "QuRa-Sniper-v0.5.0-debug.apk",
+      "bytes": 61613165,
+      "sha256": "062683ed533f6955c02e911fd988e6e0e88cbe85ef58c557125e4b50da731fe8",
+      "webAssetsVerified": [
+        {
+          "file": "assets/index-rZxcU1jb.js",
+          "sha256": "ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61"
+        },
+        {
+          "file": "assets/index-6G4qzIu8.css",
+          "sha256": "7a732509062bb74046ad585afe6c5380b95e445d674ad04d737485668b186c87"
+        }
+      ],
+      "sixModelFamilies": [
+        {
+          "family": "airgun",
+          "triangles": 9392,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "sport",
+          "triangles": 17084,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "sniper",
+          "triangles": 21252,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "precision",
+          "triangles": 21252,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "final",
+          "triangles": 21252,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "paintball",
+          "triangles": 12420,
+          "latestBinaryMatch": true
+        }
+      ],
+      "musicAssets": 1,
+      "fontAssets": 4,
+      "zipIntegrity": "passed",
+      "bundledCandidateFiles": 199,
+      "exactPayloadMatch": true
+    },
+    "aab": {
+      "file": "QuRa-Sniper-v0.5.0-unsigned.aab",
+      "bytes": 58687362,
+      "sha256": "cedc2851537a7febcc682e320ebeb365e79dbebe796e96dd82fede34f3560a77",
+      "webAssetsVerified": [
+        {
+          "file": "assets/index-rZxcU1jb.js",
+          "sha256": "ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61"
+        },
+        {
+          "file": "assets/index-6G4qzIu8.css",
+          "sha256": "7a732509062bb74046ad585afe6c5380b95e445d674ad04d737485668b186c87"
+        }
+      ],
+      "sixModelFamilies": [
+        {
+          "family": "airgun",
+          "triangles": 9392,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "sport",
+          "triangles": 17084,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "sniper",
+          "triangles": 21252,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "precision",
+          "triangles": 21252,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "final",
+          "triangles": 21252,
+          "latestBinaryMatch": true
+        },
+        {
+          "family": "paintball",
+          "triangles": 12420,
+          "latestBinaryMatch": true
+        }
+      ],
+      "musicAssets": 1,
+      "fontAssets": 4,
+      "zipIntegrity": "passed",
+      "bundledCandidateFiles": 199,
+      "exactPayloadMatch": true
+    }
+  },
+  "initialBuild": "3m51s;211 executed",
+  "finalIncrementalBuild": "1m31s;65 executed,146 up-to-date",
+  "legalFiles": [
+    "Capacitor-MIT.txt",
+    "BabylonJS-Apache-2.0.txt",
+    "THIRD_PARTY_NOTICES.txt",
+    "Onest-OFL.txt"
+  ]
+}

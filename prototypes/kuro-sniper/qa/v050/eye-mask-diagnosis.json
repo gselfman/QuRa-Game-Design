@@ -1,0 +1,564 @@
+{
+  "variants": [
+    {
+      "variant": "baseline",
+      "file": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/eye-mask-baseline.png",
+      "pixels": [
+        {
+          "x": 10,
+          "y": 350,
+          "rgb": [
+            107,
+            111,
+            96
+          ]
+        },
+        {
+          "x": 10,
+          "y": 600,
+          "rgb": [
+            82,
+            86,
+            74
+          ]
+        },
+        {
+          "x": 100,
+          "y": 600,
+          "rgb": [
+            115,
+            120,
+            104
+          ]
+        },
+        {
+          "x": 20,
+          "y": 450,
+          "rgb": [
+            116,
+            121,
+            104
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "rim-hidden",
+      "file": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/eye-mask-rim-hidden.png",
+      "pixels": [
+        {
+          "x": 10,
+          "y": 350,
+          "rgb": [
+            107,
+            111,
+            96
+          ]
+        },
+        {
+          "x": 10,
+          "y": 600,
+          "rgb": [
+            82,
+            86,
+            74
+          ]
+        },
+        {
+          "x": 100,
+          "y": 600,
+          "rgb": [
+            115,
+            120,
+            104
+          ]
+        },
+        {
+          "x": 20,
+          "y": 450,
+          "rgb": [
+            116,
+            121,
+            104
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "mask-z1",
+      "file": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/eye-mask-mask-z1.png",
+      "pixels": [
+        {
+          "x": 10,
+          "y": 350,
+          "rgb": [
+            107,
+            111,
+            96
+          ]
+        },
+        {
+          "x": 10,
+          "y": 600,
+          "rgb": [
+            82,
+            86,
+            74
+          ]
+        },
+        {
+          "x": 100,
+          "y": 600,
+          "rgb": [
+            115,
+            120,
+            104
+          ]
+        },
+        {
+          "x": 20,
+          "y": 450,
+          "rgb": [
+            116,
+            121,
+            104
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "mask-solid",
+      "file": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/eye-mask-mask-solid.png",
+      "pixels": [
+        {
+          "x": 10,
+          "y": 350,
+          "rgb": [
+            105,
+            108,
+            93
+          ]
+        },
+        {
+          "x": 10,
+          "y": 600,
+          "rgb": [
+            80,
+            82,
+            71
+          ]
+        },
+        {
+          "x": 100,
+          "y": 600,
+          "rgb": [
+            114,
+            117,
+            101
+          ]
+        },
+        {
+          "x": 20,
+          "y": 450,
+          "rgb": [
+            115,
+            118,
+            102
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "rim-clipped",
+      "file": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/eye-mask-rim-clipped.png",
+      "pixels": [
+        {
+          "x": 10,
+          "y": 350,
+          "rgb": [
+            107,
+            111,
+            96
+          ]
+        },
+        {
+          "x": 10,
+          "y": 600,
+          "rgb": [
+            82,
+            86,
+            74
+          ]
+        },
+        {
+          "x": 100,
+          "y": 600,
+          "rgb": [
+            115,
+            120,
+            104
+          ]
+        },
+        {
+          "x": 20,
+          "y": 450,
+          "rgb": [
+            116,
+            121,
+            104
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "cinema-hidden",
+      "file": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/eye-mask-cinema-hidden.png",
+      "pixels": [
+        {
+          "x": 10,
+          "y": 350,
+          "rgb": [
+            107,
+            111,
+            96
+          ]
+        },
+        {
+          "x": 10,
+          "y": 600,
+          "rgb": [
+            82,
+            86,
+            74
+          ]
+        },
+        {
+          "x": 100,
+          "y": 600,
+          "rgb": [
+            115,
+            120,
+            104
+          ]
+        },
+        {
+          "x": 20,
+          "y": 450,
+          "rgb": [
+            116,
+            121,
+            104
+          ]
+        }
+      ]
+    }
+  ],
+  "dom": {
+    "stack350": [
+      {
+        "tag": "CANVAS",
+        "id": "world",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "absolute",
+        "background": "none",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "clip",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "DIV",
+        "id": "app",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "static",
+        "background": "none",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "hidden",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "BODY",
+        "id": "",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "static",
+        "background": "none",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "hidden",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "HTML",
+        "id": "",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "static",
+        "background": "none",
+        "color": "rgb(38, 41, 31)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "hidden",
+        "clip": "none",
+        "display": "block"
+      }
+    ],
+    "stack600": [
+      {
+        "tag": "CANVAS",
+        "id": "world",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "absolute",
+        "background": "none",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "clip",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "DIV",
+        "id": "app",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "static",
+        "background": "none",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "hidden",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "BODY",
+        "id": "",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "static",
+        "background": "none",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "hidden",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "HTML",
+        "id": "",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "static",
+        "background": "none",
+        "color": "rgb(38, 41, 31)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "hidden",
+        "clip": "none",
+        "display": "block"
+      }
+    ],
+    "layers": [
+      {
+        "tag": "DIV",
+        "id": "app",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "static",
+        "background": "none",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "hidden",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "CANVAS",
+        "id": "world",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "absolute",
+        "background": "none",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "clip",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "class": "cinema-shade",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "absolute",
+        "background": "linear-gradient(rgba(23, 27, 28, 0.36), rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 67%, rgba(23, 27, 28, 0.45))",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "visible",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "DIV",
+        "id": "hud",
+        "class": "toast-active",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "5",
+        "position": "absolute",
+        "background": "none",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "visible",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "DIV",
+        "id": "wipe-sweep",
+        "class": "",
+        "x": -351.1939697265625,
+        "y": 13.099891662597656,
+        "w": 723.833251953125,
+        "h": 803.2376708984375,
+        "z": "4",
+        "position": "absolute",
+        "background": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(222, 228, 197, 0.533), rgba(0, 0, 0, 0))",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "matrix(0.906308, -0.422618, 0.422618, 0.906308, 0, 0)",
+        "overflow": "visible",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "DIV",
+        "id": "scope-surround",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "0",
+        "position": "absolute",
+        "background": "none",
+        "color": "rgb(3, 6, 5)",
+        "mask": "radial-gradient(circle, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) calc(271.6px), rgb(0, 0, 0) calc(274.6px))",
+        "opacity": "1",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "visible",
+        "clip": "none",
+        "display": "block"
+      },
+      {
+        "tag": "DIV",
+        "id": "paint-hit-screen",
+        "class": "",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "z": "auto",
+        "position": "absolute",
+        "background": "radial-gradient(at 10% 12%, rgba(234, 123, 69, 0.66), rgba(0, 0, 0, 0) 30%), radial-gradient(at 90% 80%, rgba(255, 197, 103, 0.533), rgba(0, 0, 0, 0) 25%)",
+        "color": "rgba(0, 0, 0, 0)",
+        "mask": "none",
+        "opacity": "0",
+        "filter": "none",
+        "transform": "none",
+        "overflow": "visible",
+        "clip": "none",
+        "display": "block"
+      }
+    ]
+  }
+}

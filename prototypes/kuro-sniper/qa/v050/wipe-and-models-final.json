@@ -1,0 +1,176 @@
+{
+  "base": "http://127.0.0.1:5185/?qa=1",
+  "steps": [
+    {
+      "name": "clip idle and active lens-wipe effects; launch six current weapon models",
+      "passed": true,
+      "ms": 5205,
+      "result": {
+        "models": [
+          {
+            "file": "ks-rifle-airgun.glb",
+            "bytes": 449800,
+            "sha256": "31584b520da50a37bb9c0d5a8da92cb0f86993187bc23e6eb6487ce0e8551959"
+          },
+          {
+            "file": "ks-rifle-sport.glb",
+            "bytes": 787184,
+            "sha256": "10303ecc80e0893f0b590b65b051f8a77e5c4fe62453d0a8390059185204d3ff"
+          },
+          {
+            "file": "ks-rifle-sniper.glb",
+            "bytes": 968232,
+            "sha256": "cef742b3097fcc7be90645c8affe4ef8dd27f261a3035935a0b27a2daf151f9c"
+          },
+          {
+            "file": "ks-rifle-precision.glb",
+            "bytes": 960500,
+            "sha256": "ebcf35126b05c9633ab94f014ded7cd54f5a7a441a0e9b282d72766b8f8a5ea3"
+          },
+          {
+            "file": "ks-rifle-final.glb",
+            "bytes": 927180,
+            "sha256": "9b04e4daffb2225f8927054f312e185a1071aae02ba5b6c1b647c606998be59a"
+          },
+          {
+            "file": "ks-rifle-paintball.glb",
+            "bytes": 430724,
+            "sha256": "8c4a94fc9ab009571ccf63a181164cfb172d1aa12f0938abf98f7bf431889984"
+          }
+        ],
+        "selection": [
+          {
+            "level": 1,
+            "family": "airgun",
+            "name": "gun-airgun",
+            "enabled": true,
+            "parts": 10,
+            "vertices": 10708
+          },
+          {
+            "level": 3,
+            "family": "sport",
+            "name": "gun-sport",
+            "enabled": true,
+            "parts": 12,
+            "vertices": 18967
+          },
+          {
+            "level": 5,
+            "family": "sniper",
+            "name": "gun-sniper",
+            "enabled": true,
+            "parts": 11,
+            "vertices": 22788
+          },
+          {
+            "level": 7,
+            "family": "precision",
+            "name": "gun-precision",
+            "enabled": true,
+            "parts": 12,
+            "vertices": 22646
+          },
+          {
+            "level": 9,
+            "family": "final",
+            "name": "gun-final",
+            "enabled": true,
+            "parts": 11,
+            "vertices": 22893
+          },
+          {
+            "level": 11,
+            "family": "paintball",
+            "name": "gun-paintball",
+            "enabled": true,
+            "parts": 11,
+            "vertices": 9865
+          }
+        ],
+        "idle": [
+          {
+            "x": 10,
+            "y": 350,
+            "rgb": [
+              3,
+              6,
+              5
+            ],
+            "mean": 4.666666666666667
+          },
+          {
+            "x": 10,
+            "y": 600,
+            "rgb": [
+              3,
+              6,
+              5
+            ],
+            "mean": 4.666666666666667
+          }
+        ],
+        "active": [
+          {
+            "x": 10,
+            "y": 350,
+            "rgb": [
+              3,
+              6,
+              5
+            ],
+            "mean": 4.666666666666667
+          },
+          {
+            "x": 10,
+            "y": 600,
+            "rgb": [
+              3,
+              6,
+              5
+            ],
+            "mean": 4.666666666666667
+          }
+        ],
+        "after": [
+          {
+            "x": 10,
+            "y": 350,
+            "rgb": [
+              3,
+              6,
+              5
+            ],
+            "mean": 4.666666666666667
+          },
+          {
+            "x": 10,
+            "y": 600,
+            "rgb": [
+              3,
+              6,
+              5
+            ],
+            "mean": 4.666666666666667
+          }
+        ],
+        "state": {
+          "water": 0,
+          "wiping": 0,
+          "opacity": "0",
+          "clip": "hidden",
+          "radius": "50%"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "performance": [],
+  "limits": [
+    "Headless Chrome on this Mac; viewport and 4x CPU emulation are not measurements of a real low-end PC, phone, Safari or a native app.",
+    "Frame timings cover warmed scenes, not cold loading or a long-session battery test."
+  ],
+  "startedAt": "2026-12-30T22:24:36.064Z",
+  "passed": true,
+  "finishedAt": "2026-12-30T22:24:45.382Z"
+}

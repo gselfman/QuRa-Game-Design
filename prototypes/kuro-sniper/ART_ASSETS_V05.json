@@ -1,0 +1,147 @@
+{
+  "version": "0.5.0",
+  "provenance": "Original renders generated for the authorized QuRa project; no manufacturer photographs, brand endorsement or measured camouflage performance claimed.",
+  "assets": [
+    {
+      "id": "anemometer",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/anemometer.png",
+      "runtime": "public/assets/gear-v05/anemometer.webp",
+      "prompt": "Olive precision anemometer studio render; original Kestrel-inspired generic product form, detailed rubber, fan and LCD, cream background.",
+      "promptStatus": "recorded design brief",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "rangefinder",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/rangefinder.png",
+      "runtime": "public/assets/gear-v05/rangefinder.webp",
+      "prompt": "One photorealistic premium product render for a precision shooting videogame equipment store. Single product: a compact high-end laser rangefinder inspired by Leica Rangemaster form, black rubber pebble-grain casing, two glass optical apertures with ruby-violet coatings, diopter ring knurling, LCD eyepiece, tiny physical controls, lanyard eyelet, metal screwheads. Product alone fully visible in front three-quarter view on a seamless warm pale parchment cream background (#e7dcc1), centered with generous margins and soft grounded contact shadow. Wide 3:2 composition. Extremely realistic studio photograph/PBR commercial render, microscopic material texture and exact mechanical details, elegant key light from upper left, subtle surface wear, natural lens reflections, very sharp focus. No hands, no humans, no characters, no brands/logos, no labels or explanatory text, no watermark, no cartoon or vector style.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "optic",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/optic.png",
+      "runtime": "public/assets/gear-v05/optic.webp",
+      "prompt": "A premium professional optical scope with a large objective, finely knurled zoom ring, black machined aluminum body, glass with emerald and violet antireflective coatings, accurate adjustment turrets and screw-mounted support rings. Single isolated product, extraordinary photoreal detail of all mechanical surfaces, clean studio product photography, grounded soft contact shadow, warm pale cream seamless background, centered with generous margins and the entire product visible. Wide 3:2 format, soft light from upper left, subtle wear and realistic metal and rubber microtexture. No text except tiny unobtrusive adjustment ticks, no brands, no hands, no watermark, no vector or illustration. For the equipment catalogue of the original QuRa precision sports game.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "ammo",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/ammo.png",
+      "runtime": "public/assets/gear-v05/ammo.webp",
+      "prompt": "One photorealistic premium product render for a precision shooting videogame equipment store. Single product: five precision training cartridges in a half-open molded ammunition box, extremely detailed brushed brass cases with concentric machining rings, copper-colored rounded training capsule tips, embossed case base rims, black polymer cartridge tray. Product alone fully visible in front three-quarter view on a seamless warm pale parchment cream background (#e7dcc1), centered with generous margins and soft grounded contact shadow. Wide 3:2 composition. Extremely realistic studio photograph/PBR commercial render, microscopic material texture and exact mechanical details, elegant key light from upper left, subtle surface wear, natural lens reflections, very sharp focus. No hands, no humans, no characters, no brands/logos, no labels or explanatory text, no watermark, no cartoon or vector style.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "antiglare",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/antiglare.png",
+      "runtime": "public/assets/gear-v05/antiglare.webp",
+      "prompt": "One photorealistic premium product render for a precision shooting videogame equipment store. Single product: real protective shooting glasses with amber anti-glare ballistic lenses, wraparound transparent warm amber polycarbonate, charcoal rubber temples with delicate grip ribs, precise nosepiece, tiny steel hinge pins and lens edge thickness. Product alone fully visible in front three-quarter view on a seamless warm pale parchment cream background (#e7dcc1), centered with generous margins and soft grounded contact shadow. Wide 3:2 composition. Extremely realistic studio photograph/PBR commercial render, microscopic material texture and exact mechanical details, elegant key light from upper left, subtle surface wear, natural lens reflections, very sharp focus. No hands, no humans, no characters, no brands/logos, no labels or explanatory text, no watermark, no cartoon or vector style.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "helmet",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/helmet.png",
+      "runtime": "public/assets/gear-v05/helmet.webp",
+      "prompt": "One photorealistic premium product render for a precision shooting videogame equipment store. Single product: a realistic olive protective paintball helmet with black padded interior, webbing chin strap and buckle, fine textile helmet cover with sewn seams, attachment mounts and molded edge trim, subtle wear, face opening clearly visible. Product alone fully visible in front three-quarter view on a seamless warm pale parchment cream background (#e7dcc1), centered with generous margins and soft grounded contact shadow. Wide 3:2 composition. Extremely realistic studio photograph/PBR commercial render, microscopic material texture and exact mechanical details, elegant key light from upper left, subtle surface wear, natural lens reflections, very sharp focus. No hands, no humans, no characters, no brands/logos, no labels or explanatory text, no watermark, no cartoon or vector style.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "camouflage",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/camouflage.png",
+      "runtime": "public/assets/gear-v05/camouflage.webp",
+      "prompt": "a premium forest camouflage field jacket neatly folded on a studio surface, fine ripstop woven textile, realistic mixed olive green woodland patches, stitched pockets, metal zipper teeth, reinforced seams, adjustable cuffs and fabric folds. One product fully visible with margins in front three-quarter view on a seamless pale warm parchment cream background (#e7dcc1), soft grounded contact shadow, premium photographic studio lighting from upper left, high-end photoreal PBR product render, sharp microtexture, no cartoon or illustration, no explanatory typography, no watermark, no unrelated products. Wide 3:2 composition.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "lure",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/lure.png",
+      "runtime": "public/assets/gear-v05/lure.webp",
+      "prompt": "a small rustic tan woven canvas drawstring seed pouch partly open, visible golden wheat kernels, twisted hemp cord knot, stitched cloth QuRa-green patch with an unlettered wheat symbol, realistic frayed fabric threads and a few individual seeds beside it. One product fully visible with margins in front three-quarter view on a seamless pale warm parchment cream background (#e7dcc1), soft grounded contact shadow, premium photographic studio lighting from upper left, high-end photoreal PBR product render, sharp microtexture, no cartoon or illustration, no explanatory typography, no watermark, no unrelated products. Wide 3:2 composition.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "engraving",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/engraving.png",
+      "runtime": "public/assets/gear-v05/engraving.webp",
+      "prompt": "a close-up detached walnut precision rifle stock accessory with small decorative engraved brass plaque reading only 'QuRa', detailed woven checkering, grain pores, small countersunk brass screws, premium craftsmanship, no complete weapon. One product fully visible with margins in front three-quarter view on a seamless pale warm parchment cream background (#e7dcc1), soft grounded contact shadow, premium photographic studio lighting from upper left, high-end photoreal PBR product render, sharp microtexture, no cartoon or illustration, no explanatory typography, no watermark, no unrelated products. Wide 3:2 composition.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "smock-comparison",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/smock-comparison.png",
+      "runtime": "public/assets/gear-v05/smock-comparison.webp",
+      "prompt": "A photographic comparison asset for a videogame equipment store, two equal photographs side by side, exactly matching camera angle, lighting, background and adult human pose. Scene: a late summer field edge with dry reeds, stacked hay and shrubs. In both panels the same adult recreational paintball player kneels beside a log with a sporting paintball marker lowered safely, full body and head visible, person 35% of picture height, occupying the same location in both halves. LEFT PANEL wears ordinary charcoal sport clothing, highly visible. RIGHT PANEL wears a mottled olive sniper oversmock with hood and loose outer tunic, blends convincingly into the scene but is still subtly findable. This demonstrates camouflage visually with no violence. Photoreal cinematic daylight, realistic fabrics and fine vegetation, careful natural color grading, very high detail. No letters, no captions, no icons, no watermark, no graphic overlays. Wide horizontal diptych composition with a subtle small gutter between halves. The person is an original adult game avatar, not a real identifiable person.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "ghillie-comparison",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/ghillie-comparison.png",
+      "runtime": "public/assets/gear-v05/ghillie-comparison.webp",
+      "prompt": "A photographic comparison asset for a videogame equipment store, two equal photographs side by side, exactly matching camera angle, lighting, background and adult human pose. Scene: a richly detailed green woodland floor with ferns, moss-covered fallen logs and mottled sunbeams. In both panels the same adult recreational paintball player kneels beside a log with a sporting paintball marker lowered safely, full body and head visible, person 35% of picture height, occupying the same location in both halves. LEFT PANEL wears ordinary charcoal sport clothing, highly visible. RIGHT PANEL wears a dense realistic leafy ghillie suit with irregular natural burlap fibers and woodland leaf patches that breaks up the human outline, blends convincingly into the scene but is still subtly findable. This demonstrates camouflage visually with no violence. Photoreal cinematic daylight, realistic fabrics and fine vegetation, careful natural color grading, very high detail. No letters, no captions, no icons, no watermark, no graphic overlays. Wide horizontal diptych composition with a subtle small gutter between halves. The person is an original adult game avatar, not a real identifiable person.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "invisible-comparison",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/invisible-comparison.png",
+      "runtime": "public/assets/gear-v05/invisible-comparison.webp",
+      "prompt": "A photographic comparison asset for a videogame equipment store, two equal photographs side by side, exactly matching camera angle, lighting, background and adult human pose. Scene: a shaded forest undergrowth of bark, roots, ferns and patches of dappled sun. In both panels the same adult recreational paintball player kneels beside a log with a sporting paintball marker lowered safely, full body and head visible, person 35% of picture height, occupying the same location in both halves. LEFT PANEL wears ordinary charcoal sport clothing, highly visible. RIGHT PANEL wears an advanced adaptive woodland camouflage suit, physically opaque and covered in fine irregular green brown leaf-like fibers, exceptionally well matched to the local background without any invisibility or transparency effects, blends convincingly into the scene but is still subtly findable. This demonstrates camouflage visually with no violence. Photoreal cinematic daylight, realistic fabrics and fine vegetation, careful natural color grading, very high detail. No letters, no captions, no icons, no watermark, no graphic overlays. Wide horizontal diptych composition with a subtle small gutter between halves. The person is an original adult game avatar, not a real identifiable person.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    },
+    {
+      "id": "scope-eyecup",
+      "tool": "built-in ImageGen",
+      "source": "art-sources/gear-v05/scope-eyecup.png",
+      "runtime": "public/assets/gear-v05/scope-eyecup.webp",
+      "prompt": "Create a single highly realistic game UI asset: front-on circular rifle-scope rubber eyecup and concentric machined dark metal eyepiece rim, with a large perfectly TRANSPARENT circular aperture in the center and fully transparent exterior. Camera exactly axial, circular aperture centered at exact canvas center. Overall round outside diameter 90% of square image; clear transparent inside aperture diameter 78% of image. Thin realistic black and olive-black soft rubber cuff with fine textured elastomer micrograin and delicate accordion ridges, concentric precision-milled black metal locking rings, tiny notches, subtle scratches and worn satin edges, believable thickness. Natural soft light from upper left yields restrained realistic highlights, lower right shadow contained on the rim. Only rim visible, absolutely no glass or opaque fill in the aperture; no weapon, no scene reflected, no lens view, no crosshair, no lettering. Photoreal PBR macro product rendering, high detail for premium mobile game. Transparent PNG output; preserve alpha both outside rim and inside hole.",
+      "promptStatus": "exact tool prompt",
+      "manufacturerPhotograph": false
+    }
+  ],
+  "weaponRenders": {
+    "tool": "Blender",
+    "sourceScript": "tools/build_models.py",
+    "renderScripts": [
+      "tools/render_models.py",
+      "tools/render_models_preview.py"
+    ],
+    "sources": "art-sources/weapon-renders",
+    "runtime": "public/assets/models/renders",
+    "geometry": "public/assets/models/v03",
+    "report": "qa/v05-model-geometry-report.json"
+  },
+  "otherAssets": {
+    "characters": "Owner-provided canonical QuRa artwork, existing layered animation preserved.",
+    "materials": "public/assets/materials/CREDITS.json",
+    "foliage": "Existing project ImageGen textures and original prompt registers."
+  },
+  "retainedVector": "Laser product retains an authored vector illustration. Its attempted raster generation was not produced. No replacement photograph is claimed.",
+  "audio": {
+    "tool": "Sound plugin",
+    "runtime": "public/assets/audio/qura-field-theme.mp3",
+    "type": "Original soundtrack generated for this game, not a reconstruction.",
+    "sources": "Private audio-sources directory excluded from public delivery; no signed URLs or model sidecar data shipped."
+  }
+}

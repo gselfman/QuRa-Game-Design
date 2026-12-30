@@ -1,0 +1,68 @@
+{
+  "seed": "qa-daily-counter-388",
+  "seedWouldTriggerCountershot": true,
+  "errors": [],
+  "trial": {
+    "level": 11,
+    "training": true,
+    "probability": 0.35,
+    "coreEquipment": {
+      "invisible": false,
+      "smock": true,
+      "camouflage": false,
+      "ghillie": false
+    },
+    "cash": 0,
+    "wallet": {
+      "version": 1,
+      "dollars": 1000,
+      "totalEarned": 0,
+      "owned": {
+        "invisible": true
+      },
+      "equipped": {
+        "invisible": true
+      },
+      "attemptCash": {},
+      "chests": {},
+      "stageClaims": {},
+      "contractClaims": {}
+    }
+  },
+  "dailyBefore": {
+    "daily": {
+      "id": "qa-daily-final",
+      "dateUTC": "2026-12-31",
+      "seed": "qa-daily-counter-388",
+      "levelId": 3,
+      "difficulty": "standard",
+      "position": "balanced",
+      "equipment": {}
+    },
+    "seed": "qa-daily-counter-388",
+    "counter": null,
+    "level": 3,
+    "equipment": {}
+  },
+  "dailyAfter": {
+    "daily": {
+      "id": "qa-daily-final",
+      "dateUTC": "2026-12-31",
+      "seed": "qa-daily-counter-388",
+      "levelId": 3,
+      "difficulty": "standard",
+      "position": "balanced",
+      "equipment": {}
+    },
+    "seed": "qa-daily-counter-388",
+    "counter": null,
+    "level": 3,
+    "equipment": {}
+  },
+  "rotor": {
+    "wind": 0,
+    "before": "rotate(72.075517477797 32 32)",
+    "after": "rotate(72.075517477797 32 32)"
+  },
+  "passed": true
+}

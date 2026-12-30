@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "basePath": "./",
+  "profiles": {
+    "web": {
+      "VITE_PLATFORM": "web",
+      "entry": "index.html",
+      "outputSuggested": "dist-web",
+      "sdkRequests": false
+    },
+    "vk-mini-apps": {
+      "VITE_PLATFORM": "vk",
+      "entry": "index.html",
+      "outputSuggested": "dist-vk",
+      "sdk": "@vkontakte/vk-bridge@3.1.0",
+      "sdkIdentity": "unverified on the game server",
+      "ownerAppId": null,
+      "hostedEntryQuery": "?platform=vk"
+    },
+    "yandex-games": {
+      "VITE_PLATFORM": "yandex",
+      "VITE_YANDEX_ARCHIVE": "1",
+      "entry": "index.html",
+      "outputSuggested": "dist-yandex",
+      "sdkLoader": "/sdk.js",
+      "maxUncompressedBytes": 100000000,
+      "ownerGameId": null
+    },
+    "android-google-play": {
+      "VITE_PLATFORM": "web",
+      "outputSuggested": "dist-mobile",
+      "nativeContainer": "Capacitor 8.7.2 Android",
+      "requiredArtifact": "signed .aab",
+      "targetSdkSnapshot": 36,
+      "applicationId": "com.qura.sniper",
+      "keystoreProvided": false,
+      "built": true,
+      "artifactStatus": "Test APK signed with separate debug key; release AAB unsigned, owner signing required"
+    },
+    "android-rustore": {
+      "VITE_PLATFORM": "web",
+      "outputSuggested": "dist-mobile",
+      "requiredArtifact": "signed .apk or .aab",
+      "applicationId": "com.qura.sniper",
+      "keystoreProvided": false,
+      "built": true,
+      "artifactStatus": "Test APK and unsigned release AAB prepared; production owner signing and console tests required"
+    },
+    "ios-app-store": {
+      "VITE_PLATFORM": "web",
+      "outputSuggested": "dist-mobile",
+      "requiredArtifact": "signed Xcode archive via App Store Connect",
+      "xcodeMinimumSnapshot": 26,
+      "iosSdkMinimumSnapshot": 26,
+      "bundleId": "com.qura.sniper",
+      "teamId": null,
+      "built": true,
+      "minimumOS": "15.4",
+      "artifactStatus": "Unsigned device .app and Simulator .app compiled; owner team/provisioning/archive required"
+    },
+    "vk-play": {
+      "adapterImplemented": false,
+      "reason": "VK Play integration is distinct from VK Mini Apps; requires owner project and selected VK Play product SDK."
+    }
+  }
+}

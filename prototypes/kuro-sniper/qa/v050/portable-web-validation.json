@@ -1,0 +1,10 @@
+{
+  "directory": "/private/tmp/qura-v05-native-dist",
+  "files": 199,
+  "uncompressedBytes": 67619454,
+  "uncompressedMiB": 64.49,
+  "yandexArchiveBudgetBytes": 100000000,
+  "passed": true,
+  "failures": [],
+  "platformModerationTested": false
+}

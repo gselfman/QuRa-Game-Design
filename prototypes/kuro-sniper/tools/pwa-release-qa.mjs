@@ -1,0 +1,30 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const base=process.env.QURA_RELEASE_URL||'http://127.0.0.1:5190/';
+const reportDir=process.env.QURA_QA_DIR||'qa/v050';fs.mkdirSync(reportDir,{recursive:true});
+const report={base,errors:[],failedResponses:[],offline:false};
+const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--ignore-gpu-blocklist']});
+try{
+ const context=await browser.newContext({viewport:{width:1280,height:800},locale:'ru-RU'});const page=await context.newPage();
+ page.on('pageerror',e=>report.errors.push(String(e)));
+ page.on('response',r=>{if(r.status()>=400)report.failedResponses.push([r.status(),r.url()]);});
+ await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#loading.hidden').waitFor({state:'attached',timeout:120000});
+ assert.equal(await page.evaluate(()=>typeof window.__KS_QA__),'undefined');
+ await page.waitForFunction(()=>navigator.serviceWorker.controller,{timeout:120000});
+ report.cache=await page.evaluate(async()=>{const keys=await caches.keys();return Promise.all(keys.map(async key=>({key,entries:(await (await caches.open(key)).keys()).length})));});
+ assert.ok(report.cache.some(x=>x.entries>=192));
+ report.info=await page.evaluate(()=>fetch('kuro-prototype-info.json').then(r=>r.json()));assert.equal(report.info.version,'0.5.0');
+ await context.setOffline(true);
+ await page.reload({waitUntil:'domcontentloaded'});await page.locator('#loading.hidden').waitFor({state:'attached',timeout:120000});
+ await page.locator('#start').click();await page.keyboard.press('KeyQ');await page.keyboard.press('Space');
+ await page.waitForFunction(()=>document.querySelector('#ammo').textContent==='17');
+ report.offline=true;report.offlineAmmo=await page.locator('#ammo').textContent();
+ await page.screenshot({path:reportDir+'/pwa-offline.png'});
+ await context.setOffline(false);await page.goto(base+'landing/');
+ report.landing={title:await page.title(),images:await page.locator('img').evaluateAll(a=>a.map(x=>({src:x.getAttribute('src'),ok:x.complete&&x.naturalWidth>0}))),links:await page.locator('a').evaluateAll(a=>a.map(x=>x.href))};
+ assert.ok(report.landing.images.every(x=>x.ok));
+ await page.screenshot({path:reportDir+'/landing-release.png',fullPage:true});
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedResponses,[]);report.passed=true;
+}finally{fs.writeFileSync(reportDir+'/pwa-release.json',JSON.stringify(report,null,2));await browser.close();}
+console.log(JSON.stringify(report));

@@ -1,0 +1,195 @@
+{
+  "errors": [],
+  "cases": [
+    {
+      "contextLocale": "en-US",
+      "initial": {
+        "locale": "en",
+        "title": "QuRa. Sniper",
+        "heading": "SNIPER",
+        "missing": []
+      },
+      "english": {
+        "title": "QuRa. Sniper",
+        "counter": "Level 19 · POINTS 250",
+        "tooltip": "Hold your breath",
+        "aria": "Wipe the lens",
+        "category": "Приборы",
+        "input": "Приборы",
+        "css": ".x{content:\"ВЕТЕР\"}",
+        "missing": []
+      },
+      "russian": {
+        "heading": "СНАЙПЕР",
+        "counter": "Уровень 19 · ОЧКИ 250",
+        "tooltip": "Задержать дыхание",
+        "selection": "ru",
+        "focused": "setting-language"
+      },
+      "persistedReload": true
+    },
+    {
+      "contextLocale": "es-ES",
+      "initial": {
+        "locale": "es",
+        "title": "QuRa. Francotirador",
+        "heading": "FRANCOTIRADOR",
+        "missing": []
+      },
+      "english": {
+        "title": "QuRa. Sniper",
+        "counter": "Level 19 · POINTS 250",
+        "tooltip": "Hold your breath",
+        "aria": "Wipe the lens",
+        "category": "Приборы",
+        "input": "Приборы",
+        "css": ".x{content:\"ВЕТЕР\"}",
+        "missing": []
+      },
+      "russian": {
+        "heading": "СНАЙПЕР",
+        "counter": "Уровень 19 · ОЧКИ 250",
+        "tooltip": "Задержать дыхание",
+        "selection": "ru",
+        "focused": "setting-language"
+      },
+      "persistedReload": true
+    },
+    {
+      "contextLocale": "pt-BR",
+      "initial": {
+        "locale": "pt",
+        "title": "QuRa. Franco-atirador",
+        "heading": "FRANCO-ATIRADOR",
+        "missing": []
+      },
+      "english": {
+        "title": "QuRa. Sniper",
+        "counter": "Level 19 · POINTS 250",
+        "tooltip": "Hold your breath",
+        "aria": "Wipe the lens",
+        "category": "Приборы",
+        "input": "Приборы",
+        "css": ".x{content:\"ВЕТЕР\"}",
+        "missing": []
+      },
+      "russian": {
+        "heading": "СНАЙПЕР",
+        "counter": "Уровень 19 · ОЧКИ 250",
+        "tooltip": "Задержать дыхание",
+        "selection": "ru",
+        "focused": "setting-language"
+      },
+      "persistedReload": true
+    },
+    {
+      "contextLocale": "de-DE",
+      "initial": {
+        "locale": "de",
+        "title": "QuRa. Scharfschütze",
+        "heading": "SCHARFSCHÜTZE",
+        "missing": []
+      },
+      "english": {
+        "title": "QuRa. Sniper",
+        "counter": "Level 19 · POINTS 250",
+        "tooltip": "Hold your breath",
+        "aria": "Wipe the lens",
+        "category": "Приборы",
+        "input": "Приборы",
+        "css": ".x{content:\"ВЕТЕР\"}",
+        "missing": []
+      },
+      "russian": {
+        "heading": "СНАЙПЕР",
+        "counter": "Уровень 19 · ОЧКИ 250",
+        "tooltip": "Задержать дыхание",
+        "selection": "ru",
+        "focused": "setting-language"
+      },
+      "persistedReload": true
+    },
+    {
+      "contextLocale": "fr-FR",
+      "initial": {
+        "locale": "fr",
+        "title": "QuRa. Tireur d’élite",
+        "heading": "TIREUR D’ÉLITE",
+        "missing": []
+      },
+      "english": {
+        "title": "QuRa. Sniper",
+        "counter": "Level 19 · POINTS 250",
+        "tooltip": "Hold your breath",
+        "aria": "Wipe the lens",
+        "category": "Приборы",
+        "input": "Приборы",
+        "css": ".x{content:\"ВЕТЕР\"}",
+        "missing": []
+      },
+      "russian": {
+        "heading": "СНАЙПЕР",
+        "counter": "Уровень 19 · ОЧКИ 250",
+        "tooltip": "Задержать дыхание",
+        "selection": "ru",
+        "focused": "setting-language"
+      },
+      "persistedReload": true
+    },
+    {
+      "contextLocale": "zh-CN",
+      "initial": {
+        "locale": "zh",
+        "title": "QuRa. 狙击手",
+        "heading": "狙击手",
+        "missing": []
+      },
+      "english": {
+        "title": "QuRa. Sniper",
+        "counter": "Level 19 · POINTS 250",
+        "tooltip": "Hold your breath",
+        "aria": "Wipe the lens",
+        "category": "Приборы",
+        "input": "Приборы",
+        "css": ".x{content:\"ВЕТЕР\"}",
+        "missing": []
+      },
+      "russian": {
+        "heading": "СНАЙПЕР",
+        "counter": "Уровень 19 · ОЧКИ 250",
+        "tooltip": "Задержать дыхание",
+        "selection": "ru",
+        "focused": "setting-language"
+      },
+      "persistedReload": true
+    },
+    {
+      "contextLocale": "ru-RU",
+      "initial": {
+        "locale": "ru",
+        "title": "QuRa. Снайпер",
+        "heading": "СНАЙПЕР",
+        "missing": []
+      },
+      "english": {
+        "title": "QuRa. Sniper",
+        "counter": "Level 19 · POINTS 250",
+        "tooltip": "Hold your breath",
+        "aria": "Wipe the lens",
+        "category": "Приборы",
+        "input": "Приборы",
+        "css": ".x{content:\"ВЕТЕР\"}",
+        "missing": []
+      },
+      "russian": {
+        "heading": "СНАЙПЕР",
+        "counter": "Уровень 19 · ОЧКИ 250",
+        "tooltip": "Задержать дыхание",
+        "selection": "ru",
+        "focused": "setting-language"
+      },
+      "persistedReload": true
+    }
+  ],
+  "passed": true
+}

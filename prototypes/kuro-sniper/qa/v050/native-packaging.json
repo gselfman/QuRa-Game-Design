@@ -1,0 +1,112 @@
+{
+  "version": "0.5.0",
+  "webFiles": 199,
+  "snapshotJs": "assets/index-rZxcU1jb.js",
+  "snapshotSha256": "ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61",
+  "platforms": {
+    "macOS-AppleSilicon": {
+      "payloadFilesVerified": 199,
+      "entries": 230,
+      "unexpected": [],
+      "version": "0.5.0"
+    },
+    "Windows-x64": {
+      "payloadFilesVerified": 199,
+      "entries": 230,
+      "unexpected": [],
+      "version": "0.5.0"
+    },
+    "iOS-UnsignedDevice": {
+      "payloadFilesVerified": 199,
+      "build": "Xcode26.6 / SDK26.5 direct-target build succeeded; CODE_SIGNING_ALLOWED=NO",
+      "version": "0.5.0"
+    },
+    "iOS-Simulator-ARM64": {
+      "payloadFilesVerified": 199,
+      "build": "Xcode26.6 / SDK26.5 direct-target build succeeded; CODE_SIGNING_ALLOWED=NO",
+      "version": "0.5.0"
+    }
+  },
+  "limitations": [
+    "Windows package is structurally verified; not run on Windows hardware.",
+    "iOS unsigned device app requires owner signing/provisioning before physical installation.",
+    "iOS Simulator runtime check covers normal boot and portrait menu on iOS18.4; gameplay/touch/FPS on physical iPhone/iPad are unverified.",
+    "Music/SFX subjective listening was not verified because the model tool lacks audio input."
+  ],
+  "macRuntime": {
+    "title": "QuRa. Снайпер",
+    "ready": true,
+    "rendererNode": "undefined",
+    "version": "ДОБРЫЙ ТИР · 0.5.0",
+    "mode": "paintball",
+    "family": "paintball",
+    "markerMeshes": 11,
+    "musicDecoded": true,
+    "musicPlaying": true,
+    "audioState": "running",
+    "sampleKeys": [
+      "hen-cluck",
+      "gravity-field",
+      "glamour-jazz",
+      "qura-groove"
+    ],
+    "audioFailures": [],
+    "scopeFrames": 154,
+    "errors": []
+  },
+  "iosRuntime": {
+    "device": "iPhone16Pro Simulator",
+    "os": "iOS18.4",
+    "normalBoot": true,
+    "portraitMenuVerified": true,
+    "brandEyebrowOverlapFixed": true,
+    "screenshot": "qa/v050/ios-native-portrait.png",
+    "physicalDeviceTested": false
+  },
+  "windowsArchitecture": "PE x86-64/AMD64",
+  "iOSMinimumVersion": "15.4",
+  "passed": true,
+  "archives": [
+    {
+      "file": "QuRa-Sniper-0.5.0-Windows-x64.zip",
+      "bytes": 215826835,
+      "sha256": "b31ac8b0cf5af95bb6ef1eafbd07a21d9fa3e078ab7ef3e5b972a81b57399972",
+      "zipCRC": "passed",
+      "privateSigningOrContinuationFiles": [],
+      "minimumIOS": null
+    },
+    {
+      "file": "QuRa-Sniper-0.5.0-iOS-Simulator-ARM64.zip",
+      "bytes": 57108150,
+      "sha256": "9d4cd9b2ffa1725b4a4ca9b8e684dbaa3bc4030cacb8b43ad54baf029340d9f7",
+      "zipCRC": "passed",
+      "privateSigningOrContinuationFiles": [],
+      "minimumIOS": "15.4"
+    },
+    {
+      "file": "QuRa-Sniper-0.5.0-iOS-UnsignedDevice.zip",
+      "bytes": 56173144,
+      "sha256": "dc4faa54941ef0c2240da73fb3a418ae4da5f43c8316847f31a7f4973b304359",
+      "zipCRC": "passed",
+      "privateSigningOrContinuationFiles": [],
+      "minimumIOS": "15.4"
+    },
+    {
+      "file": "QuRa-Sniper-0.5.0-iOS-Xcode-Project.zip",
+      "bytes": 56482273,
+      "sha256": "b21e5450395a5cdbb3b70f5ebc1a536f02dc11a4f476881b77b8bc4551368a2f",
+      "zipCRC": "passed",
+      "privateSigningOrContinuationFiles": [],
+      "minimumIOS": "15.4"
+    },
+    {
+      "file": "QuRa-Sniper-0.5.0-macOS-AppleSilicon.zip",
+      "bytes": 177027837,
+      "sha256": "7e0a6d258c11a691bd969b78d7b8368477bf63305aff0572b5ec5dede3c8f218",
+      "zipCRC": "passed",
+      "privateSigningOrContinuationFiles": [],
+      "minimumIOS": null
+    }
+  ],
+  "iOSSimulatorRestoredToShutdown": true
+}

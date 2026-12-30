@@ -1,0 +1,25 @@
+{
+  "name": "qura-sniper-native",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "description": "QuRa. Sniper offline prototype wrappers",
+  "author": "QuRa",
+  "license": "UNLICENSED",
+  "scripts": {
+    "prepare:web": "node prepare-web.mjs",
+    "sync": "cap sync",
+    "desktop": "electron .",
+    "pack:mac": "node pack-desktop.mjs",
+    "pack:windows": "node pack-desktop.mjs --windows"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/android": "8.7.2",
+    "@capacitor/ios": "8.7.2",
+    "@electron/packager": "20.3.1"
+  }
+}

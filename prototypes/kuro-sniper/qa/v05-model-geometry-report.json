@@ -1,0 +1,53 @@
+{
+  "revision": "v0.5-contoured-hero-props",
+  "backup": "/private/tmp/qura-v05-model-backup",
+  "models": [
+    {
+      "file": "ks-rifle-precision.glb",
+      "triangles": 21252,
+      "meshes": 11,
+      "bytes": 960500,
+      "animationContract": true,
+      "previousTriangles": 45776
+    },
+    {
+      "file": "ks-rifle-sniper.glb",
+      "triangles": 21252,
+      "meshes": 10,
+      "bytes": 968232,
+      "animationContract": true,
+      "previousTriangles": 45776
+    },
+    {
+      "file": "ks-rifle-sport.glb",
+      "triangles": 17084,
+      "meshes": 11,
+      "bytes": 787184,
+      "animationContract": true,
+      "previousTriangles": 37680
+    },
+    {
+      "file": "ks-rifle-paintball.glb",
+      "triangles": 12420,
+      "meshes": 10,
+      "bytes": 430724,
+      "animationContract": true
+    },
+    {
+      "file": "ks-rifle-airgun.glb",
+      "triangles": 9392,
+      "meshes": 9,
+      "bytes": 449800,
+      "animationContract": true,
+      "previousTriangles": 10156
+    },
+    {
+      "file": "ks-rifle-final.glb",
+      "triangles": 21252,
+      "meshes": 10,
+      "bytes": 927180,
+      "animationContract": true,
+      "previousTriangles": 45776
+    }
+  ]
+}

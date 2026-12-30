@@ -1,0 +1,47 @@
+{
+  "id": "./",
+  "name": "QuRa. Sniper",
+  "short_name": "QuRa Sniper",
+  "description": "Precision, patience and chickens. A playful precision shooting game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#172e24",
+  "theme_color": "#253b2d",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/qura-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/qura-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "landing/screens/forest.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Forest paintball duel"
+    },
+    {
+      "src": "landing/screens/shop.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Equipment workshop"
+    }
+  ]
+}

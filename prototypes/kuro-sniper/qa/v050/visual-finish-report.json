@@ -1,0 +1,306 @@
+{
+  "base": "http://127.0.0.1:5185/?qa=1",
+  "steps": [
+    {
+      "name": "open-eye and closed-eye modes preserve the outside canvas and use a visible HTML mask",
+      "passed": true,
+      "ms": 2259,
+      "result": {
+        "outsideMeanAbsoluteDifference": 0,
+        "screenOpen": {
+          "mean": 132.76455026455025,
+          "rgb": [
+            134.5952380952381,
+            154.38492063492063,
+            109.31349206349206
+          ]
+        },
+        "screenClosed": {
+          "mean": 108.44047619047619,
+          "rgb": [
+            110.71031746031746,
+            115.17857142857143,
+            99.43253968253968
+          ]
+        },
+        "mask": {
+          "mask": "radial-gradient(circle, rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) calc(271.6px), rgb(0, 0, 0) calc(274.6px))",
+          "display": "block"
+        },
+        "target": {
+          "sd": 60.5978130728826,
+          "frames": 73
+        },
+        "screens": [
+          "qa/v050/visual-finish-report-eye-open.png",
+          "qa/v050/visual-finish-report-eye-closed.png"
+        ]
+      }
+    },
+    {
+      "name": "all photographic gear loads and the three camouflage comparisons open real photo dialogs",
+      "passed": true,
+      "ms": 3159,
+      "result": {
+        "photoCards": 14,
+        "vectorCards": 1,
+        "images": [
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/anemometer.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/rangefinder.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/optic.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/ammo.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/antiglare.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/helmet.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/camouflage.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/smock-comparison.webp",
+            "width": 1400,
+            "height": 700,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/ghillie-comparison.webp",
+            "width": 1400,
+            "height": 700,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/invisible-comparison.webp",
+            "width": 1400,
+            "height": 700,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/lure.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/engraving.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/camouflage.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:5185/assets/gear-v05/engraving.webp",
+            "width": 1400,
+            "height": 933,
+            "complete": true
+          }
+        ],
+        "comparisons": [
+          {
+            "id": "smock",
+            "text": "Масхалат снайпераЗакрытьБез костюмаВ костюмеСнижает шанс ответной атаки до 35%. Не скрывает от каждого залпа. Защищает от редкого ответного выстрела.",
+            "image": "/assets/gear-v05/smock-comparison.webp",
+            "width": 1400
+          },
+          {
+            "id": "ghillie",
+            "text": "Костюм «Леший»ЗакрытьБез костюмаВ костюмеСнижает шанс ответной атаки до 15%. Не скрывает от каждого залпа. Защищает от редкого ответного выстрела.",
+            "image": "/assets/gear-v05/ghillie-comparison.webp",
+            "width": 1400
+          },
+          {
+            "id": "invisible",
+            "text": "Костюм «Невидимка»ЗакрытьБез костюмаВ костюмеСнижает шанс ответной атаки до 2%. Не скрывает от каждого залпа. Защищает от редкого ответного выстрела.",
+            "image": "/assets/gear-v05/invisible-comparison.webp",
+            "width": 1400
+          }
+        ]
+      }
+    },
+    {
+      "name": "English and French settings localize the eye selector and camouflage dialog",
+      "passed": true,
+      "ms": 1025,
+      "result": [
+        {
+          "locale": "en",
+          "eye": "Scope vision",
+          "options": [
+            "Both eyes open",
+            "One eye closed"
+          ],
+          "labels": [
+            "Without the suit",
+            "Wearing the suit"
+          ],
+          "missing": []
+        },
+        {
+          "locale": "fr",
+          "eye": "Vue dans la lunette",
+          "options": [
+            "Deux yeux ouverts",
+            "Un œil fermé"
+          ],
+          "labels": [
+            "Sans la tenue",
+            "Avec la tenue"
+          ],
+          "missing": []
+        }
+      ]
+    },
+    {
+      "name": "left click shoots once, drag aims without shooting, arrows and wheel control the weapon",
+      "passed": true,
+      "ms": 764,
+      "result": {
+        "before": {
+          "ammo": 18,
+          "yaw": 0
+        },
+        "afterClickAmmo": 17,
+        "drag": {
+          "ammo": 17,
+          "yaw": 0.015867413367774256
+        },
+        "arrow": 0.013600640029520791,
+        "zoom": 144,
+        "zoomAfter": 192
+      }
+    },
+    {
+      "name": "measure warmed low-mode scenes with fourfold CPU throttling",
+      "passed": true,
+      "ms": 5593,
+      "result": [
+        {
+          "level": 5,
+          "low": true,
+          "frames": 64,
+          "medianMs": 16.700000000000728,
+          "p95Ms": 18.399999999999636,
+          "minMs": 14.699999999998909,
+          "maxMs": 33.29999999999927,
+          "drawCallsCurrent": 127733,
+          "activeMeshes": 113,
+          "totalVertices": 76396,
+          "usedJSHeapBytes": 180877409,
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "cpuThrottle": 4,
+          "physicalLowEndDevice": false
+        },
+        {
+          "level": 11,
+          "low": true,
+          "frames": 64,
+          "medianMs": 16.69999999999891,
+          "p95Ms": 18.399999999999636,
+          "minMs": 14.600000000000364,
+          "maxMs": 18.700000000000728,
+          "drawCallsCurrent": 159234,
+          "activeMeshes": 158,
+          "totalVertices": 70422,
+          "usedJSHeapBytes": 179383475,
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "cpuThrottle": 4,
+          "physicalLowEndDevice": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "performance": [
+    {
+      "level": 5,
+      "low": true,
+      "frames": 64,
+      "medianMs": 16.700000000000728,
+      "p95Ms": 18.399999999999636,
+      "minMs": 14.699999999998909,
+      "maxMs": 33.29999999999927,
+      "activeMeshes": 113,
+      "totalVertices": 76396,
+      "usedJSHeapBytes": 180877409,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "cpuThrottle": 4,
+      "physicalLowEndDevice": false,
+      "drawCallCounterCumulative": 127733
+    },
+    {
+      "level": 11,
+      "low": true,
+      "frames": 64,
+      "medianMs": 16.69999999999891,
+      "p95Ms": 18.399999999999636,
+      "minMs": 14.600000000000364,
+      "maxMs": 18.700000000000728,
+      "activeMeshes": 158,
+      "totalVertices": 70422,
+      "usedJSHeapBytes": 179383475,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "cpuThrottle": 4,
+      "physicalLowEndDevice": false,
+      "drawCallCounterCumulative": 159234
+    }
+  ],
+  "limits": [
+    "Headless Chrome on this Mac; viewport and 4x CPU emulation are not measurements of a real low-end PC, phone, Safari or a native app.",
+    "Frame timings cover warmed scenes, not cold loading or a long-session battery test.",
+    "The initial engine draw-call reading is cumulative, not a per-frame count; see the separate corrected performance sample for deltas."
+  ],
+  "startedAt": "2026-12-30T22:16:41.130Z",
+  "passed": true,
+  "finishedAt": "2026-12-30T22:16:57.015Z"
+}

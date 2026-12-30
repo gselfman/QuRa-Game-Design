@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">QuRa. Sniper</string>
+    <string name="title_activity_main">QuRa. Sniper</string>
+    <string name="package_name">com.qura.sniper</string>
+    <string name="custom_url_scheme">com.qura.sniper</string>
+</resources>

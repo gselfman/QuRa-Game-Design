@@ -1,0 +1,11 @@
+{
+  "archiveMB": 605.74,
+  "archiveCommit": "ba04f4cb9c4dc5aed933eb317864d3f7988185aa",
+  "originalPublicFiles": 130,
+  "crcVerifiedFiles": 130,
+  "originalPublicBytes": 58232188,
+  "totalDestinationFiles": 132,
+  "newMusicBytes": 1109420,
+  "destination": "/private/tmp/qura-v05-build/public",
+  "newMusicOverlayVerified": true
+}

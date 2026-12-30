@@ -1,0 +1,110 @@
+{
+  "base": "http://127.0.0.1:5185/?qa=1",
+  "steps": [
+    {
+      "name": "measure warmed low-mode scenes with fourfold CPU throttling",
+      "passed": true,
+      "ms": 7817,
+      "result": [
+        {
+          "level": 5,
+          "low": true,
+          "frames": 64,
+          "medianMs": 16.699999999999818,
+          "p95Ms": 18.300000000000182,
+          "minMs": 14.699999999999818,
+          "maxMs": 18.599999999999454,
+          "drawCallCounterCumulative": 26824,
+          "drawCallCounterStart": 12296,
+          "drawCallsPerFrameEstimated": 227,
+          "activeMeshes": 113,
+          "totalVertices": 76396,
+          "usedJSHeapBytes": 143870292,
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "cpuThrottle": 4,
+          "physicalLowEndDevice": false
+        },
+        {
+          "level": 11,
+          "low": true,
+          "frames": 64,
+          "medianMs": 16.700000000000728,
+          "p95Ms": 18.399999999999636,
+          "minMs": 14.700000000000728,
+          "maxMs": 18.600000000000364,
+          "drawCallCounterCumulative": 56714,
+          "drawCallCounterStart": 35466,
+          "drawCallsPerFrameEstimated": 332,
+          "activeMeshes": 158,
+          "totalVertices": 70422,
+          "usedJSHeapBytes": 164451952,
+          "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "cpuThrottle": 4,
+          "physicalLowEndDevice": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "performance": [
+    {
+      "level": 5,
+      "low": true,
+      "frames": 64,
+      "medianMs": 16.699999999999818,
+      "p95Ms": 18.300000000000182,
+      "minMs": 14.699999999999818,
+      "maxMs": 18.599999999999454,
+      "drawCallCounterCumulative": 26824,
+      "drawCallCounterStart": 12296,
+      "drawCallsPerFrameEstimated": 227,
+      "activeMeshes": 113,
+      "totalVertices": 76396,
+      "usedJSHeapBytes": 143870292,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "cpuThrottle": 4,
+      "physicalLowEndDevice": false
+    },
+    {
+      "level": 11,
+      "low": true,
+      "frames": 64,
+      "medianMs": 16.700000000000728,
+      "p95Ms": 18.399999999999636,
+      "minMs": 14.700000000000728,
+      "maxMs": 18.600000000000364,
+      "drawCallCounterCumulative": 56714,
+      "drawCallCounterStart": 35466,
+      "drawCallsPerFrameEstimated": 332,
+      "activeMeshes": 158,
+      "totalVertices": 70422,
+      "usedJSHeapBytes": 164451952,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+      "viewport": {
+        "width": 960,
+        "height": 540
+      },
+      "cpuThrottle": 4,
+      "physicalLowEndDevice": false
+    }
+  ],
+  "limits": [
+    "Headless Chrome on this Mac; viewport and 4x CPU emulation are not measurements of a real low-end PC, phone, Safari or a native app.",
+    "Frame timings cover warmed scenes, not cold loading or a long-session battery test."
+  ],
+  "startedAt": "2026-12-30T22:18:11.391Z",
+  "passed": true,
+  "finishedAt": "2026-12-30T22:18:22.687Z"
+}

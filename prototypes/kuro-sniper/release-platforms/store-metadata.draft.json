@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "stage": "submission-preparation-not-published",
+  "gameId": "qura-sniper",
+  "versionName": "0.5.0",
+  "displayNames": {
+    "ru": "QuRa. Снайпер",
+    "en": "QuRa. Sniper",
+    "de": "QuRa. Scharfschütze",
+    "es": "QuRa. Francotirador",
+    "pt": "QuRa. Atirador",
+    "fr": "QuRa. Tireur de précision",
+    "zh": "QuRa. 狙击手"
+  },
+  "shortDescriptions": {
+    "ru": "Точность, ветер и живые курочки. Добрый тир и лесная пейнтбольная дуэль.",
+    "en": "Read the wind, time your breath and outsmart lively hens in friendly target games.",
+    "de": "Lies den Wind, halte den Atem an und überliste lebhafte Hennen.",
+    "es": "Lee el viento, controla la respiración y supera a unas gallinas llenas de vida.",
+    "pt": "Leia o vento, controle a respiração e enfrente galinhas cheias de personalidade.",
+    "fr": "Lisez le vent, maîtrisez votre souffle et déjouez des poules pleines de vie.",
+    "zh": "读懂风向，屏住呼吸，在友善靶场和彩弹森林中巧胜活泼母鸡。"
+  },
+  "longDescriptionRu": "Наблюдайте за пятью курочками с разными характерами, учитывайте ветер и дыхание, попадайте в мишени под платформами и лопайте движущиеся шарики. В отдельной лесной дуэли ищите блики оптики, отмечайте защищённых соперниц краской и уходите в укрытие от ответных залпов. Проходите контракты, зарабатывайте игровые доллары и выбирайте приборы, оптику и декоративную отделку оружия. Доступны тренировка, экспертные дистанции и ежедневный рубеж с локальным рекордом.",
+  "orientation": "landscape",
+  "supportedLanguages": [
+    "ru",
+    "en",
+    "de",
+    "es",
+    "pt",
+    "fr",
+    "zh"
+  ],
+  "devicesRequested": [
+    "desktop-web",
+    "mobile-web"
+  ],
+  "categoryCandidates": [
+    "arcade",
+    "skill"
+  ],
+  "contentForRatingReview": [
+    "non-graphic simulated target shooting",
+    "paintball duel",
+    "surprise countershot defeat",
+    "no gore"
+  ],
+  "monetization": {
+    "realMoneyPurchases": false,
+    "advertisements": false,
+    "cashOut": false,
+    "softCurrency": "non-redeemable game dollars"
+  },
+  "ownerRequired": {
+    "publisherName": null,
+    "supportContact": null,
+    "privacyPolicyUrl": null,
+    "copyrightContact": null,
+    "androidApplicationId": null,
+    "appleBundleId": null,
+    "appleTeamId": null,
+    "vkApplicationId": null,
+    "yandexGameId": null,
+    "rustoreAppId": null
+  },
+  "privacyAssessment": "Owner review required for each platform SDK and store disclosure; no completed legal policy is implied.",
+  "nativeArtifactsBuilt": false,
+  "storePublicationCompleted": false
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "name": "ammo.png",
+    "originalBytes": 2353905,
+    "runtimeBytes": 182698,
+    "width": 1536,
+    "height": 1024,
+    "alpha": false
+  },
+  {
+    "name": "anemometer.png",
+    "originalBytes": 1975988,
+    "runtimeBytes": 99180,
+    "width": 1536,
+    "height": 1024,
+    "alpha": false
+  },
+  {
+    "name": "antiglare.png",
+    "originalBytes": 1928941,
+    "runtimeBytes": 84946,
+    "width": 1536,
+    "height": 1024,
+    "alpha": false
+  },
+  {
+    "name": "camouflage.png",
+    "originalBytes": 2620863,
+    "runtimeBytes": 247202,
+    "width": 1536,
+    "height": 1024,
+    "alpha": false
+  },
+  {
+    "name": "engraving.png",
+    "originalBytes": 2398501,
+    "runtimeBytes": 203620,
+    "width": 1536,
+    "height": 1024,
+    "alpha": false
+  },
+  {
+    "name": "ghillie-comparison.png",
+    "originalBytes": 3224415,
+    "runtimeBytes": 351238,
+    "width": 1774,
+    "height": 887,
+    "alpha": false
+  },
+  {
+    "name": "helmet.png",
+    "originalBytes": 2262066,
+    "runtimeBytes": 159546,
+    "width": 1536,
+    "height": 1024,
+    "alpha": false
+  },
+  {
+    "name": "invisible-comparison.png",
+    "originalBytes": 3540716,
+    "runtimeBytes": 384474,
+    "width": 1774,
+    "height": 887,
+    "alpha": false
+  },
+  {
+    "name": "lure.png",
+    "originalBytes": 2679812,
+    "runtimeBytes": 258702,
+    "width": 1536,
+    "height": 1024,
+    "alpha": false
+  },
+  {
+    "name": "optic.png",
+    "originalBytes": 2003959,
+    "runtimeBytes": 110282,
+    "width": 1536,
+    "height": 1024,
+    "alpha": false
+  },
+  {
+    "name": "rangefinder.png",
+    "originalBytes": 2312223,
+    "runtimeBytes": 189028,
+    "width": 1536,
+    "height": 1024,
+    "alpha": false
+  },
+  {
+    "name": "scope-eyecup.png",
+    "originalBytes": 1545583,
+    "runtimeBytes": 235174,
+    "width": 1254,
+    "height": 1254,
+    "alpha": true
+  },
+  {
+    "name": "smock-comparison.png",
+    "originalBytes": 3721395,
+    "runtimeBytes": 420186,
+    "width": 1774,
+    "height": 887,
+    "alpha": false
+  }
+]

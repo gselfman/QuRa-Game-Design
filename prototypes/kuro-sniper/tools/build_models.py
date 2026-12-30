@@ -15,6 +15,7 @@ from mathutils import Vector
 arguments = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', required=True)
+parser.add_argument('--only', default='')
 args = parser.parse_args(arguments)
 OUT = Path(args.output).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
@@ -70,7 +71,7 @@ def finish(obj, name, mat, bevel=0):
     if bevel:
         mod = obj.modifiers.new('Soft manufactured edges', 'BEVEL')
         mod.width = bevel
-        mod.segments = 3
+        mod.segments = 2
         bpy.context.view_layer.objects.active = obj
         bpy.ops.object.modifier_apply(modifier=mod.name)
         normal = obj.modifiers.new('Weighted normals', 'WEIGHTED_NORMAL')
@@ -86,7 +87,7 @@ def box(name, location, scale, mat, bevel=.006):
     return finish(obj, name, mat, bevel)
 
 
-def cylinder(name, location, radius, length, mat, axis='Y', vertices=32):
+def cylinder(name, location, radius, length, mat, axis='Y', vertices=24):
     bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=length, location=location)
     obj = bpy.context.object
     if axis == 'Y':
@@ -141,6 +142,33 @@ def tube(name, points, radius, mat):
     return obj
 
 
+
+def contour(name, sections, mat, sides=16, squareness=.72):
+    """Closed, rounded furniture silhouette; no functional internal geometry."""
+    vertices=[]
+    for y,z,width,height in sections:
+        for i in range(sides):
+            a=i*math.tau/sides;cx,sz=math.cos(a),math.sin(a)
+            vertices.append((math.copysign(abs(cx)**squareness,cx)*width,y,z+math.copysign(abs(sz)**squareness,sz)*height))
+    faces=[tuple(range(sides-1,-1,-1)),tuple((len(sections)-1)*sides+i for i in range(sides))]
+    for ring in range(len(sections)-1):
+        for i in range(sides):
+            n=(i+1)%sides;faces.append((ring*sides+i,ring*sides+n,(ring+1)*sides+n,(ring+1)*sides+i))
+    mesh=bpy.data.meshes.new(name);mesh.from_pydata(vertices,[],faces);mesh.update()
+    obj=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(obj);finish(obj,name,mat)
+    for face in mesh.polygons:face.use_smooth=len(face.vertices)==4
+    return obj
+
+
+def tactile_checkering(y,z,width,mat='wood_hi'):
+    # Geometry glints on diamond-cut grips; each line is just one thin quad.
+    for side in [-1,1]:
+        for angle in [-.60,.60]:
+            for i in range(9):
+                strip=box('fine_diamond_checkering',(side*width,y+(i-4)*.009,z),(.0006,.0012,.055),mat,0)
+                strip.rotation_euler.x=angle
+
+
 def scope(style, long=False):
     center = -.085
     length = .34 if long else .27
@@ -169,9 +197,11 @@ def gun(kind):
     cylinder('barrel', (0, -.235 - barrel_length/2, .105), .017 if kind == 'airgun' else .023, barrel_length, 'metal')
     cylinder('capsule_muzzle_rim', (0, muzzle_y-.006, .105), .022 if kind=='airgun' else .031, .035, 'steel')
     cylinder('capsule_muzzle_dark', (0, muzzle_y-.025, .105), .014 if kind=='airgun' else .020, .0015, 'rubber')
-    box('receiver', (0, -.07, .096), (.082, .34, .084), receiver_mat)
+    cylinder('rounded_receiver_upper',(0,-.07,.108),.038,.33,receiver_mat,vertices=32)
+    prism('machined_receiver_lower',[(-.235,.108),(-.21,.055),(.055,.055),(.10,.085),(.10,.11)],.040,receiver_mat,.005)
+    for y,r in [(-.252,.029),(-.28,.026)]:cylinder('barrel_breech_step',(0,y,.105),r,.022,'steel',vertices=28)
     box('receiver_top_rail', (0, -.065, .145), (.056, .30, .014), 'metal', .002)
-    for y in [-.19,-.15,-.11,-.07,-.03,.01,.05]:
+    for y in [-.195+i*.018 for i in range(15)]:
         box('rail_tooth', (0, y, .157), (.061, .009, .009), 'metal', .001)
     cylinder('bolt', (.045, .025, .094), .013, .11, 'steel')
     tube('bolt_handle', [(.047,.069,.096),(.087,.075,.082),(.103,.075,.052)], .006, 'steel')
@@ -181,21 +211,24 @@ def gun(kind):
     tube('decorative_trigger', [(0,-.018,.04),(0,-.01,-.017),(0,-.035,-.029)], .006, 'brass' if kind=='airgun' else 'steel')
 
     if kind in ['airgun','sport']:
-        prism('sculpted_walnut_stock', [(.09,.10),(.18,.105),(.27,.072),(.43,.065),(.50,.08),(.52,-.16),(.45,-.17),(.26,-.025),(.17,-.018)], .043, finish_stock, .012)
-        prism('buttpad', [(.495,.088),(.525,.079),(.54,-.166),(.507,-.17)], .048, 'rubber', .006)
-        prism('fore_end', [(-.355,.065),(-.35,.015),(-.235,-.012),(-.07,.015),(-.06,.065)], .045, 'wood', .01)
+        contour('sculpted_walnut_stock',[(.10,.035,.034,.048),(.17,.032,.038,.057),(.25,.012,.043,.066),(.32,-.019,.049,.083),(.43,-.039,.055,.107),(.50,-.041,.051,.121),(.515,-.040,.049,.12)],finish_stock,sides=20)
+        contour('buttpad',[(.515,-.040,.050,.12),(.533,-.040,.052,.121),(.545,-.040,.049,.118)],'rubber',sides=20,squareness=.65)
+        contour('rounded_walnut_fore_end',[(-.37,.038,.022,.021),(-.34,.033,.039,.030),(-.25,.026,.046,.039),(-.13,.027,.044,.036),(-.065,.038,.034,.023)],'wood',sides=20)
+        tactile_checkering(-.23,.024,.046)
+        tactile_checkering(.18,.018,.039)
         for x in [-.044,.044]:
             for y in [.285,.325,.365]:
                 box('walnut_checkering', (x,y,-.001), (.002,.022,.025), 'wood_hi', .001)
     else:
         # Distinct adjustable chassis with open structural stock.
-        box('chassis_fore_end', (0,-.25,.047), (.095,.35,.057), finish_stock)
+        contour('contoured_chassis_fore_end',[(-.438,.045,.025,.023),(-.407,.045,.046,.031),(-.16,.045,.049,.033),(-.07,.053,.041,.028)],finish_stock,sides=16,squareness=.45)
         box('chassis_rear_spine', (0,.255,.058), (.061,.30,.06), receiver_mat)
-        box('adjustable_cheekpiece', (0,.35,.115), (.095,.22,.056), 'wood' if kind=='precision' else finish_stock, .01)
+        contour('sculpted_adjustable_cheekpiece',[(.235,.115,.035,.023),(.27,.121,.049,.03),(.41,.121,.049,.03),(.46,.114,.034,.023)],'wood' if kind=='precision' else finish_stock,sides=16)
+        # Keep the rubber grip clean; floating surface hatching would break the silhouette.
         cylinder('stock_support_upper', (0,.35,.046), .015,.29,'steel')
         cylinder('stock_support_lower', (0,.35,-.065), .012,.29,'steel')
-        box('shoulder_stock', (0,.495,-.016), (.10,.07,.23), finish_stock, .01)
-        box('shoulder_rubber', (0,.539,-.016), (.105,.028,.22), 'rubber', .008)
+        contour('contoured_shoulder_stock',[(.455,-.016,.031,.087),(.47,-.016,.048,.114),(.524,-.016,.050,.114)],finish_stock,sides=16,squareness=.52)
+        contour('soft_shoulder_rubber',[(.525,-.016,.052,.111),(.545,-.016,.054,.113),(.557,-.016,.050,.107)],'rubber',sides=16,squareness=.55)
         box('capsule_cartridge', (0,-.04,-.045), (.058,.09,.095), 'metal')
         for x in [-.049,.049]:
             for y in [-.365,-.31,-.255,-.2,-.145]:
@@ -234,10 +267,21 @@ def gun(kind):
         # A recessed-looking chamber plate and small protective lips.
         box('ejection_port_recess',(.043,-.018,.112),(.003,.092,.028),'rubber',.002)
         for z in [.097,.128]:box('ejection_port_edge',(.046,-.018,z),(.003,.10,.003),'steel',.001)
-        for j in range(24):
-            a=j*math.tau/24
-            for y in [.033,.052]:
-                cylinder('eyepiece_knurl',(math.cos(a)*.035,y,.242+math.sin(a)*.035),.0013,.018,'metal',vertices=8)
+        length=.34 if kind in ['sniper','precision','final'] else .27
+        for j in range(28):
+            a=j*math.tau/28
+            rib=box('eyepiece_tactile_knurl',(math.cos(a)*.035,-.085+length/2+.011,.242+math.sin(a)*.035),(.0017,.041,.0015),'metal',0)
+            rib.rotation_euler.y=-a
+        for side in [-1,1]:
+            for y in [-.165,-.01]:
+                box('split_scope_mount_clamp',(side*.035,y,.226),(.012,.036,.034),'metal',.002)
+                cylinder('scope_mount_hex_screw',(side*.043,y,.235),.0042,.0027,'steel',axis='X',vertices=6)
+        for j in range(16):
+            a=j*math.tau/16
+            notch=box('elevation_dial_knurl',(math.cos(a)*.022,-.085+math.sin(a)*.022,.284),(.002,.003,.022),'steel',0)
+            notch.rotation_euler.z=a
+        cylinder('muzzle_crown_outer',(0,muzzle_y-.027,.105),.024 if kind=='sport' else .032,.006,'steel',vertices=32)
+        cylinder('recessed_muzzle_crown',(0,muzzle_y-.031,.105),.014 if kind=='sport' else .018,.001,'rubber',vertices=24)
         for j in range(12):
             a=j*math.tau/12
             tick=box('turret_index_mark',(math.cos(a)*.020,-.085+math.sin(a)*.020,.299),(.0015,.005,.001),'steel',.0002)
@@ -260,6 +304,42 @@ def gun(kind):
     root['family']=kind
     root['barrel_direction']='glTF +Z'
     root['root']='grip area'
+
+
+
+def paintball_marker():
+    reset()
+    M['jade']=material('Q-PB satin jade ceramic',(.055,.25,.23),.28,.40)
+    cylinder('marker_barrel',(0,-.335,.11),.019,.40,'metal',vertices=28)
+    cylinder('marker_ported_tip',(0,-.535,.11),.023,.045,'jade',vertices=28)
+    cylinder('marker_dark_muzzle',(0,-.559,.11),.012,.0015,'rubber',vertices=24)
+    for i in range(7):cylinder('marker_barrel_detail',(0,-.36-i*.02,.11),.020,.003,'rubber',vertices=20)
+    contour('marker_sculpted_body',[(-.17,.102,.030,.037),(-.12,.105,.044,.048),(.06,.105,.044,.048),(.13,.108,.031,.038)],'jade',sides=20,squareness=.65)
+    prism('marker_moulded_grip',[(.005,.074),(.073,.075),(.139,-.10),(.100,-.145),(.051,-.12),(.02,-.025)],.033,'rubber',.012)
+    tube('marker_trigger_guard',[(0,-.067,.056),(0,-.081,-.025),(0,-.050,-.063),(0,.021,-.063),(0,.055,-.02)],.005,'metal')
+    tube('marker_trigger',[(0,-.008,.04),(0,-.006,-.02),(0,-.027,-.03)],.004,'steel')
+    tube('hopper_side_feed_neck',[(.037,-.047,.145),(.10,-.047,.19),(.16,-.047,.26)],.022,'jade')
+    hopper=sphere('marker_paintball_hopper',(.16,-.047,.352),.111,'rubber');hopper.scale=(1.03,1.45,.82)
+    lid=cylinder('hopper_lid',(.16,.039,.423),.047,.010,'jade',axis='Z',vertices=24);lid.rotation_euler.x=.30
+    cylinder('hopper_seam',(.16,-.047,.351),.112,.008,'jade',axis='Z',vertices=28)
+    cylinder('compressed_air_tank',(0,.252,-.115),.071,.285,'metal',vertices=28)
+    end=sphere('air_tank_rounded_end',(0,.395,-.115),.071,'metal');end.scale=(1,.55,1)
+    cylinder('tank_regulator',(0,.09,-.115),.033,.053,'steel',vertices=20)
+    for y in [.18,.27,.34]:cylinder('tank_anti_slip_band',(0,y,-.115),.074,.020,'rubber',vertices=24)
+    tube('marker_air_hose',[(.036,.10,-.109),(.061,.075,-.15),(.057,-.014,-.15),(.040,-.051,-.071)],.006,'rubber')
+    box('marker_safety_button',(.046,.075,.105),(.007,.018,.012),'brass',.002)
+    for side in [-1,1]:
+        for y in [-.11,.03]:cylinder('marker_receiver_fastener',(side*.044,y,.106),.004,.003,'steel',axis='X',vertices=8)
+    box('marker_scope_rail',(0,-.02,.16),(.052,.24,.013),'metal',.002)
+    for i in range(10):box('marker_rail_tooth',(0,-.12+i*.022,.173),(.058,.008,.007),'metal',.001)
+    cylinder('bolt',(.047,.06,.105),.008,.045,'steel',vertices=16)
+    tube('bolt_handle',[(.048,.08,.105),(.068,.08,.10)],.004,'steel')
+    sphere('bolt_knob',(.071,.08,.10),.008,'rubber')
+    scope('paintball',False)
+    root=bpy.data.objects.new('KS_WEAPON_ROOT',None);bpy.context.collection.objects.link(root)
+    for obj in list(bpy.context.scene.objects):
+        if obj!=root:obj.parent=root
+    root['family']='paintball';root['barrel_direction']='glTF +Z';root['root']='grip area';root['prop']='original safe paintball marker'
 
 
 def station():
@@ -310,8 +390,22 @@ def export(name):
             bpy.ops.object.join()
             bpy.context.object.name = 'static_batch_' + label.split(' | ')[0].replace(' ', '_')
         bpy.ops.object.select_all(action='DESELECT')
+    for obj in bpy.context.scene.objects:
+        if obj.type=='MESH':obj.data.calc_loop_triangles()
+    triangles=sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=='MESH')
+    if name.startswith('ks-rifle-') and triangles>25000:
+        movable={'bolt','bolt_handle','bolt_knob','scope_glass_front','scope_glass_rear'}
+        ratio=min(1,23500/triangles)
+        for obj in list(bpy.context.scene.objects):
+            if obj.type=='MESH' and obj.name not in movable and len(obj.data.polygons)>16:
+                bpy.context.view_layer.objects.active=obj
+                mod=obj.modifiers.new('Near-view detail budget','DECIMATE');mod.ratio=ratio;mod.use_collapse_triangulate=True
+                bpy.ops.object.modifier_apply(modifier=mod.name)
     file=OUT/f'{name}.glb'
     bpy.ops.export_scene.gltf(filepath=str(file),export_format='GLB',export_animations=False,export_extras=True,export_cameras=False,export_lights=False)
+    for obj in bpy.context.scene.objects:
+        if obj.type=='MESH':obj.data.calc_loop_triangles()
+    triangles=sum(len(o.data.loop_triangles) for o in bpy.context.scene.objects if o.type=='MESH')
     vertices=sum(len(o.data.vertices) for o in bpy.context.scene.objects if o.type=='MESH')
     bounds=[]
     for obj in bpy.context.scene.objects:
@@ -322,14 +416,17 @@ def export(name):
     # Blender XYZ -> glTF X,Z,-Y.
     gltf_low=[low[0],low[2],-high[1]]
     gltf_high=[high[0],high[2],-low[1]]
-    return {'file':file.name,'bytes':file.stat().st_size,'vertices':vertices,'meshes':sum(o.type=='MESH' for o in bpy.context.scene.objects),'gltfBounds':{'min':gltf_low,'max':gltf_high}}
+    return {'file':file.name,'bytes':file.stat().st_size,'vertices':vertices,'triangles':triangles,'meshes':sum(o.type=='MESH' for o in bpy.context.scene.objects),'gltfBounds':{'min':gltf_low,'max':gltf_high}}
 
 
 results=[]
-for kind in ['airgun','sport','sniper','precision','final']:
-    gun(kind)
+for kind in ['airgun','sport','sniper','precision','final','paintball']:
+    if args.only and kind!=args.only:continue
+    if kind=='paintball':paintball_marker()
+    else:gun(kind)
     results.append(export(f'ks-rifle-{kind}'))
-station()
-results.append(export('ks-target-station'))
-(OUT/'models-manifest.json').write_text(json.dumps({'schemaVersion':1,'units':'meters','axes':'glTF Y up, muzzle +Z','weaponsRoot':'grip area at origin','assets':results},indent=2))
+if not args.only:
+    station()
+    results.append(export('ks-target-station'))
+(OUT/'models-manifest.json').write_text(json.dumps({'schemaVersion':2,'revision':'v0.5-contoured-hero-props','units':'meters','axes':'glTF Y up, muzzle +Z','weaponsRoot':'grip area at origin','assets':results},indent=2))
 print(json.dumps(results,indent=2))

@@ -1,0 +1,1100 @@
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  height: var(--app-height, 100dvh);
+  overscroll-behavior: none;
+}
+body {
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+select {
+  font-family: inherit;
+}
+button {
+  touch-action: manipulation;
+}
+#world {
+  touch-action: none;
+}
+input[type="range"] {
+  touch-action: pan-x;
+}
+.menu-view,
+.modal-card {
+  scrollbar-width: thin;
+  scrollbar-color: #bba16c66 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.menu-nav {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.expedition-page {
+  scroll-padding-bottom: 25px;
+}
+#setting-language {
+  max-width: 180px;
+  background: #1f352a;
+  border: 1px solid #aeb99577;
+  color: #f1e4c4;
+  padding: 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.settings-card {
+  max-height: calc(var(--app-height, 100dvh) - 170px);
+  overflow-y: auto;
+}
+.product-buy button,
+.product-trial {
+  line-height: 1.35;
+}
+.nav-tools {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.position-picker button {
+  white-space: normal;
+}
+#fullscreen-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+@media (pointer: coarse) {
+  button {
+    min-height: 44px;
+  }
+  .product-trial {
+    min-height: 38px;
+    padding: 8px 0;
+  }
+  .right-controls #aim.aim-button {
+    width: 58px;
+    height: 58px;
+  }
+  .duel-controls button {
+    min-height: 44px;
+    min-width: 60px;
+    font-size: 7px;
+  }
+  .duel-controls {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .duel-controls.paintball {
+    max-width: 175px;
+  }
+  .breath-button,
+  .fire-button {
+    touch-action: none;
+    user-select: none;
+  }
+  .store-back {
+    min-width: 55px;
+  }
+  .menu-view#level-select {
+    padding-bottom: 25px;
+  }
+  #zoom-slider {
+    min-height: 30px;
+    width: 62px;
+  }
+  #zoom-controls > small {
+    max-width: 65px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .settings-card label {
+    min-height: 46px;
+  }
+  .store-top,
+  .store-bottom {
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .menu-nav {
+    top: max(12px, env(safe-area-inset-top));
+    left: max(20px, env(safe-area-inset-left));
+    right: max(20px, env(safe-area-inset-right));
+  }
+  .nav-tools {
+    gap: 6px;
+    max-width: 65%;
+  }
+  .nav-tools > .icon-button {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+  .nav-store,
+  .nav-guide {
+    min-height: 38px;
+  }
+  .home-copy {
+    max-width: 54%;
+  }
+  .home-copy h1 {
+    font-size: clamp(29px, 5vw, 43px);
+  }
+  .home-character {
+    left: 58%;
+    opacity: 0.94;
+  }
+  .home-copy > .eyebrow {
+    max-width: 100%;
+    letter-spacing: 1px;
+  }
+  .expedition-home {
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 3px 0;
+  }
+  .expedition-home button {
+    min-height: 29px;
+    font-size: 8px;
+  }
+  .expedition-home button span {
+    display: none;
+  }
+  .cast-strip {
+    bottom: 0;
+  }
+  .level-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .level-place {
+    overflow-wrap: anywhere;
+  }
+  .settings-card {
+    max-height: calc(var(--app-height, 100dvh) - 125px);
+  }
+  .field-instruments {
+    top: 78px;
+  }
+  .hud-top .level-label {
+    max-width: 150px;
+  }
+  .level-label > span {
+    line-height: 1.4;
+  }
+  .duel-controls {
+    left: 95px;
+    bottom: 20px;
+    gap: 4px;
+    max-width: 160px;
+  }
+  .duel-controls.paintball #reload-action {
+    font-size: 6px;
+  }
+  .duel-status {
+    max-width: 135px;
+  }
+  .hint {
+    max-width: 50%;
+    white-space: normal;
+    text-align: center;
+    font-size: 7px;
+  }
+  .vitals {
+    bottom: 110px;
+  }
+  .run-clock {
+    left: calc(50% + 65px);
+  }
+  .ammo {
+    gap: 9px;
+    padding: 7px 10px;
+  }
+  .ammo > div {
+    min-width: 25px;
+  }
+  #capsule-icons {
+    width: 25px;
+  }
+  #capsule-icons svg:nth-child(n + 4) {
+    display: none;
+  }
+  .score-meta #combo-label {
+    font-size: 5px;
+    max-width: 135px;
+    white-space: normal;
+  }
+  #timing-window {
+    bottom: 203px;
+  }
+}
+@media (orientation: portrait) {
+  #rotate {
+    display: none !important;
+  }
+  .menu-nav {
+    left: 18px;
+    right: 18px;
+    top: max(18px, env(safe-area-inset-top));
+  }
+  .menu-nav .brand {
+    font-size: 28px;
+  }
+  .menu-nav .brand > span {
+    font-size: 5px;
+  }
+  .nav-tools {
+    max-width: 72%;
+    gap: 6px;
+  }
+  .nav-tools > .icon-button {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+  .nav-store,
+  .nav-guide {
+    padding: 7px;
+    min-height: 38px;
+    font-size: 8px;
+  }
+  .nav-store b {
+    font-size: 11px;
+  }
+  .nav-guide,
+  .mode-tag {
+    display: none;
+  }
+  .menu-view {
+    inset: 100px 5% 15px;
+  }
+  .home-copy {
+    top: 3%;
+    max-width: 95%;
+    z-index: 2;
+  }
+  .home-copy > .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.1px;
+  }
+  .home-copy h1 {
+    font-size: clamp(43px, 10.5vw, 83px);
+    letter-spacing: -2px;
+    margin: 17px 0;
+  }
+  .home-copy > p {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .home-copy .start-row {
+    gap: 9px;
+  }
+  .home-copy .primary,
+  .home-copy .secondary {
+    font-size: 11px;
+    padding: 13px 15px;
+    min-height: 47px;
+  }
+  .home-copy .text-button {
+    font-size: 11px;
+  }
+  .expedition-home {
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 90%;
+  }
+  .expedition-home button {
+    min-height: 35px;
+    font-size: 11px;
+  }
+  .expedition-home button span {
+    display: none;
+  }
+  .home-rule {
+    display: none;
+  }
+  .home-character {
+    top: auto;
+    bottom: 80px;
+    left: 25%;
+    right: -3%;
+    height: 45%;
+    opacity: 0.88;
+  }
+  .home-character > img {
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px #13281b66);
+  }
+  .hero-caption {
+    display: none;
+  }
+  .cast-strip {
+    gap: 12px;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .cast-strip .cast-note {
+    display: none;
+  }
+  .cast-strip img {
+    height: 45px;
+    width: 36px;
+  }
+  .cast-strip > div > span {
+    font-size: 8px;
+  }
+  .section-heading h2 {
+    font-size: 24px;
+  }
+  .section-heading {
+    margin-bottom: 20px;
+  }
+  .level-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .level-card {
+    padding: 15px;
+  }
+  .level-place {
+    font-size: 15px;
+  }
+  .level-distance {
+    font-size: 25px;
+  }
+  .level-weapon {
+    font-size: 9px;
+  }
+  .level-record {
+    font-size: 8px;
+    line-height: 1.6;
+  }
+  .difficulty-picker {
+    flex-wrap: wrap;
+  }
+  .difficulty-picker > span {
+    width: 100%;
+    font-size: 7px;
+  }
+  .difficulty-picker button {
+    font-size: 10px;
+    flex: 1;
+    min-height: 44px;
+  }
+  .difficulty-picker small {
+    display: block;
+    font-size: 7px;
+    margin: 3px 0 0;
+  }
+  .position-picker {
+    gap: 6px;
+  }
+  .position-picker button {
+    padding: 9px;
+    font-size: 10px;
+  }
+  .position-picker small {
+    font-size: 7px;
+    line-height: 1.5;
+  }
+  .settings-card {
+    padding: 12px 20px;
+    max-height: calc(var(--app-height, 100dvh) - 200px);
+  }
+  .settings-card label {
+    font-size: 12px;
+    min-height: 61px;
+  }
+  .settings-card small {
+    font-size: 9px;
+  }
+  .settings-card input[type="range"] {
+    width: 120px;
+  }
+  .settings-card input[type="checkbox"] {
+    width: 21px;
+    height: 21px;
+  }
+  .expedition-page {
+    inset: 96px 2% 12px !important;
+  }
+  .store-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 20px 17px;
+    gap: 15px;
+  }
+  .store-sign {
+    grid-column: 1/-1;
+    grid-row: 1;
+    max-width: 100%;
+    text-align: left;
+  }
+  .store-sign h2 {
+    font-size: 25px;
+  }
+  .store-sign > span {
+    font-size: 6px;
+    letter-spacing: 1.2px;
+  }
+  .store-top .store-back {
+    justify-self: start;
+  }
+  .store-wallet b {
+    font-size: 23px;
+  }
+  .store-wallet small {
+    font-size: 7px;
+  }
+  .shop-shelves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px 15px 25px;
+    gap: 25px 11px;
+  }
+  .product-art {
+    height: 110px;
+  }
+  .product-body {
+    padding: 10px;
+  }
+  .product-body h3 {
+    font-size: 14px;
+  }
+  .product-body p {
+    font-size: 10px;
+  }
+  .price-tag {
+    font-size: 16px;
+  }
+  .product-buy {
+    flex-wrap: wrap;
+  }
+  .product-buy button {
+    width: 100%;
+    font-size: 10px;
+  }
+  .equipped-badge {
+    font-size: 6px;
+  }
+  .store-tabs button {
+    font-size: 10px;
+    padding: 9px;
+  }
+  .store-intro {
+    padding: 24px 15px 12px;
+  }
+  .store-intro p {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .store-bottom {
+    padding: 24px 16px;
+  }
+  .store-bottom > div:first-child {
+    display: block;
+  }
+  .store-bottom small {
+    display: block;
+    margin-top: 8px;
+  }
+  .contract-board {
+    grid-template-columns: 1fr 1fr;
+  }
+  .guide-heading h2 {
+    font-size: 29px;
+  }
+  .guide-heading button {
+    position: static;
+    float: right;
+    min-height: 40px;
+  }
+  .guide-lessons {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .guide-lessons article > b {
+    float: left;
+    font-size: 24px;
+    margin: 1px 15px 5px 0;
+  }
+  .guide-lessons p {
+    font-size: 12px;
+  }
+  .guide-lessons h3 {
+    font-size: 17px;
+  }
+  .weapon-library {
+    grid-template-columns: 1fr;
+  }
+  .weapon-sheet > p,
+  .weapon-sheet .weapon-tip {
+    font-size: 11px;
+  }
+  .weapon-sheet dl {
+    font-size: 11px;
+  }
+  .weapon-sheet h3 {
+    font-size: 23px;
+  }
+  .guide-footer {
+    font-size: 11px;
+  }
+  .hud-top {
+    top: max(15px, env(safe-area-inset-top));
+    left: 15px;
+    right: 15px;
+  }
+  .level-label {
+    min-width: 110px;
+    padding: 6px 9px;
+    max-width: 145px;
+  }
+  .level-label > span {
+    font-size: 6px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+  }
+  .level-label > strong {
+    font-size: 12px;
+  }
+  .level-label b {
+    font-size: 17px;
+  }
+  .level-label small {
+    font-size: 8px;
+  }
+  .round-dots {
+    gap: 4px;
+    margin-top: 9px;
+  }
+  .round-dots i {
+    width: 13px;
+  }
+  .score-block {
+    left: 50%;
+    padding: 5px 11px;
+    min-width: 80px;
+  }
+  .score-block > strong {
+    font-size: 29px;
+  }
+  .score-block > span {
+    font-size: 6px;
+  }
+  .score-meta {
+    font-size: 5px;
+    max-width: 90px;
+    white-space: normal;
+  }
+  .score-meta #combo-label {
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .top-right {
+    gap: 6px;
+  }
+  .top-right .icon-button {
+    width: 38px;
+    height: 38px;
+  }
+  .mistakes {
+    position: absolute;
+    top: 56px;
+    right: 2px;
+  }
+  .mistakes > span {
+    font-size: 6px;
+  }
+  .mistakes i {
+    width: 7px;
+    height: 7px;
+  }
+  .mistakes > div {
+    gap: 4px;
+  }
+  .run-clock {
+    left: auto;
+    right: 0;
+    top: 99px;
+    min-width: 55px;
+    padding: 5px;
+  }
+  .run-clock > span {
+    font-size: 5px;
+  }
+  .run-clock strong {
+    font-size: 19px;
+  }
+  .run-clock small {
+    font-size: 7px;
+  }
+  .field-instruments {
+    left: 15px;
+    top: 130px;
+    width: 136px;
+    padding: 8px;
+    background: #213a2bc2;
+  }
+  .field-instruments .instrument-heading > span {
+    font-size: 4px;
+  }
+  .instrument-heading > b {
+    font-size: 11px;
+  }
+  .wind-reader {
+    padding: 6px 0;
+  }
+  .wind-reader strong {
+    font-size: 14px;
+  }
+  .anemometer {
+    width: 30px;
+    height: 30px;
+  }
+  .wind-reader span {
+    font-size: 7px;
+  }
+  .range-reader strong {
+    font-size: 11px;
+  }
+  #correction-readout {
+    font-size: 6px;
+  }
+  #timing-window {
+    left: 15px;
+    bottom: 246px;
+    font-size: 6px;
+    max-width: 155px;
+  }
+  .vitals {
+    left: 15px;
+    bottom: 144px;
+    width: 164px;
+    padding: 10px;
+  }
+  .pulse-line strong {
+    font-size: 20px;
+  }
+  .pulse-line > div > span {
+    font-size: 6px;
+  }
+  .heart-icon svg {
+    width: 17px;
+  }
+  #ecg {
+    width: 70px;
+  }
+  .breath-line {
+    font-size: 6px;
+  }
+  .breath-line strong {
+    font-size: 6px;
+  }
+  .breath-line svg {
+    width: 11px;
+  }
+  #breath.breath-button {
+    left: 20px;
+    bottom: 35px;
+    width: 75px;
+    height: 75px;
+  }
+  .right-controls {
+    right: 20px;
+    bottom: 35px;
+    width: 150px;
+    height: 135px;
+  }
+  .fire-button {
+    width: 84px;
+    height: 84px;
+  }
+  .fire-button svg {
+    width: 33px;
+  }
+  .right-controls #aim.aim-button {
+    right: 0;
+    top: -30px;
+    width: 55px;
+    height: 55px;
+  }
+  .round-button > span,
+  .fire-button > span {
+    font-size: 7px;
+  }
+  .utility {
+    right: 95px;
+    bottom: 20px;
+    padding: 10px;
+    font-size: 7px;
+  }
+  .ammo {
+    bottom: 45px;
+    gap: 9px;
+    padding: 10px;
+    max-width: 160px;
+  }
+  .ammo strong {
+    font-size: 20px;
+  }
+  .ammo small {
+    font-size: 9px;
+  }
+  .ammo > div {
+    min-width: 26px;
+  }
+  .ammo > div > span {
+    font-size: 5px;
+  }
+  #capsule-icons {
+    display: none;
+  }
+  .ammo > i {
+    height: 28px;
+  }
+  .hint {
+    white-space: normal;
+    max-width: 85%;
+    bottom: 173px;
+    font-size: 9px;
+    text-align: center;
+    padding: 8px 12px;
+  }
+  .ability {
+    top: 95px;
+    font-size: 7px;
+    max-width: 70%;
+    text-align: center;
+  }
+  .wind {
+    top: 95px;
+    font-size: 7px;
+    padding: 5px 8px;
+    max-width: 35%;
+  }
+  .wind svg {
+    height: 15px;
+    width: 15px;
+  }
+  .wind #wind-strength {
+    max-width: 10px;
+  }
+  .duel-status {
+    right: 15px;
+    top: 198px;
+    max-width: 155px;
+    padding: 8px;
+  }
+  .duel-status > b {
+    font-size: 17px;
+  }
+  .duel-status > span {
+    font-size: 7px;
+    line-height: 1.5;
+  }
+  .duel-controls.paintball {
+    left: 110px;
+    bottom: 145px;
+    max-width: 165px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .duel-controls button {
+    font-size: 6px;
+    min-height: 40px;
+    padding: 8px;
+  }
+  .duel-controls #lure-action {
+    font-size: 6px;
+  }
+  #toast {
+    bottom: 242px;
+    max-width: 88%;
+    font-size: 10px;
+    padding: 10px;
+  }
+  #scope-guide {
+    left: auto;
+    right: 15px;
+    top: 58%;
+    font-size: 8px;
+    padding: 7px;
+    max-width: 70px;
+    white-space: normal;
+  }
+  #zoom-controls {
+    left: auto;
+    right: 13px;
+    top: 43%;
+    gap: 5px;
+  }
+  #zoom-controls button {
+    width: 37px;
+    height: 37px;
+    min-height: 37px;
+    font-size: 19px;
+  }
+  #zoom-controls strong {
+    font-size: 9px;
+  }
+  #zoom-slider {
+    width: 43px;
+  }
+  #zoom-controls > small {
+    display: none;
+  }
+  #round-banner {
+    min-width: 210px;
+    width: 85%;
+    padding: 20px;
+  }
+  #round-banner strong {
+    font-size: 23px;
+  }
+  .modal-card {
+    padding: 25px 20px;
+    max-width: 94%;
+    max-height: 92dvh;
+  }
+  .modal-card h2 {
+    font-size: 27px;
+  }
+  .modal-card > p {
+    font-size: 12px;
+  }
+  .result-stats {
+    gap: 24px;
+  }
+  .desktop-hint {
+    display: none;
+  }
+}
+@media (min-width: 700px) and (orientation: portrait) {
+  .home-copy {
+    top: 4%;
+    max-width: 90%;
+  }
+  .home-copy h1 {
+    font-size: 86px;
+  }
+  .home-copy > p {
+    font-size: 19px;
+  }
+  .home-character {
+    height: 49%;
+    bottom: 75px;
+    left: 40%;
+    opacity: 1;
+  }
+  .expedition-home button {
+    font-size: 14px;
+  }
+  .cast-strip {
+    justify-content: flex-start;
+    gap: 30px;
+  }
+  .cast-strip img {
+    height: 60px;
+    width: 48px;
+  }
+  .nav-tools .nav-guide {
+    display: block;
+  }
+  .nav-tools {
+    max-width: 70%;
+  }
+  .nav-store,
+  .nav-guide {
+    font-size: 11px;
+    padding: 10px;
+  }
+  .shop-shelves {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 27px 15px;
+  }
+  .store-top {
+    display: flex;
+  }
+  .store-sign {
+    order: 0;
+  }
+  .store-sign h2 {
+    font-size: 31px;
+  }
+  .product-art {
+    height: 140px;
+  }
+  .guide-lessons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .weapon-library {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .level-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .field-instruments {
+    top: 145px;
+    width: 175px;
+  }
+  .hud-top {
+    top: 25px;
+    left: 25px;
+    right: 25px;
+  }
+  .vitals {
+    bottom: 180px;
+    left: 25px;
+    width: 190px;
+  }
+  #timing-window {
+    bottom: 287px;
+    left: 25px;
+  }
+  .duel-status {
+    top: 150px;
+    right: 25px;
+  }
+  .duel-controls.paintball {
+    left: 140px;
+    bottom: 70px;
+    max-width: 260px;
+  }
+  #breath.breath-button {
+    left: 30px;
+    bottom: 70px;
+    width: 90px;
+    height: 90px;
+  }
+  .right-controls {
+    right: 30px;
+    bottom: 70px;
+  }
+  .fire-button {
+    width: 105px;
+    height: 105px;
+  }
+  .ammo {
+    bottom: 80px;
+    max-width: none;
+    padding: 15px 20px;
+  }
+  .ammo strong {
+    font-size: 27px;
+  }
+  .ammo small {
+    font-size: 12px;
+  }
+  .ammo > div > span {
+    font-size: 7px;
+  }
+  .run-clock {
+    top: 90px;
+    right: 0;
+  }
+  .score-block > strong {
+    font-size: 40px;
+  }
+  .level-label > strong {
+    font-size: 17px;
+  }
+  .level-label b {
+    font-size: 25px;
+  }
+  .level-label > span {
+    font-size: 9px;
+  }
+  .level-label {
+    max-width: 230px;
+  }
+  .score-meta {
+    font-size: 7px;
+    max-width: 140px;
+  }
+  #toast {
+    bottom: 280px;
+  }
+  .right-controls #aim.aim-button {
+    top: -45px;
+    width: 65px;
+    height: 65px;
+  }
+  #zoom-controls {
+    right: 30px;
+  }
+  #scope-guide {
+    right: 30px;
+  }
+}
+@media (pointer: coarse) {
+  .top-right .icon-button,
+  #zoom-controls button,
+  .duel-controls button {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+  }
+  .duel-controls.paintball #reload-action {
+    min-height: 44px !important;
+  }
+  .duel-controls #cover-action {
+    min-height: 44px !important;
+  }
+  .nav-tools > .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .right-controls #aim.aim-button {
+    min-height: 55px !important;
+  }
+}
+html[lang="de"] .home-copy h1 span {
+  font-size: 0.68em;
+  letter-spacing: -0.03em;
+}
+html[lang="es"] .home-copy h1 span,
+html[lang="pt-BR"] .home-copy h1 span {
+  font-size: 0.72em;
+  letter-spacing: -0.035em;
+}
+html[lang="fr"] .home-copy h1 span {
+  font-size: 0.73em;
+  letter-spacing: -0.035em;
+}
+.home-copy h1 {
+  max-width: 100%;
+}
+.home-copy h1 span {
+  overflow-wrap: normal;
+}
+
+@media (pointer: coarse) {
+  #zoom-controls button,
+  .top-right .icon-button,
+  .duel-controls button {
+    width: auto;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  .duel-controls {
+    z-index: 5;
+  }
+}
+/* Reserve a real navigation band inside native iOS safe areas as well. */
+@media (orientation: portrait) {
+  .menu-nav .brand > span {
+    display: none;
+  }
+  .menu-view {
+    top: calc(110px + env(safe-area-inset-top));
+  }
+  #home.menu-view {
+    top: calc(110px + env(safe-area-inset-top));
+  }
+  .expedition-page {
+    top: calc(100px + env(safe-area-inset-top)) !important;
+  }
+}

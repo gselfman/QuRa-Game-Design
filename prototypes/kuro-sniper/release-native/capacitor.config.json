@@ -1,0 +1,9 @@
+{
+  "appId": "com.qura.sniper",
+  "appName": "QuRa. Sniper",
+  "webDir": "www",
+  "backgroundColor": "#18231c",
+  "server": {"hostname":"localhost","androidScheme":"https","iosScheme":"capacitor","cleartext":false},
+  "android": {"allowMixedContent":false,"webContentsDebuggingEnabled":false,"backgroundColor":"#18231c"},
+  "ios": {"contentInset":"never","backgroundColor":"#18231c","allowsLinkPreview":false,"preferredContentMode":"mobile"}
+}

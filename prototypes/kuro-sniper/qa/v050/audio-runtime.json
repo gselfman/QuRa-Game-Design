@@ -1,0 +1,34 @@
+{
+  "result": {
+    "active": 154,
+    "musicVolume": 0.17,
+    "environment": "forest_paintball",
+    "ducked": true,
+    "musicLoopSeconds": 47.65002267573696,
+    "musicPlaying": true,
+    "decoded": [
+      "gravity-field",
+      "glamour-jazz",
+      "hen-cluck",
+      "qura-groove"
+    ],
+    "loadFailures": [],
+    "stopped": 0,
+    "muted": true
+  },
+  "errors": [],
+  "scope": "Isolated Chrome Web Audio runtime; no game-scene rendering",
+  "musicAsset": {
+    "path": "public/assets/audio/qura-field-theme.mp3",
+    "bytes": 1109420,
+    "durationSeconds": 48,
+    "originalPeakDbfs": -6.6,
+    "originalRmsDbfs": -21.39,
+    "nearSilent": false,
+    "quietTailSeconds": 0,
+    "fullMp3Decode": "passed",
+    "auditoryReview": "Internal audio review was attempted, but the model tool reported no audio-input support; subjective music/SFX quality was not verified."
+  },
+  "musicOriginals": "Private audio-sources/v05 WAV and matching continuation retained outside public assets",
+  "passed": true
+}

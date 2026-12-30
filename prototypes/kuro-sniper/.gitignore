@@ -7,3 +7,14 @@ __pycache__/
 *.pyc
 .openai/
 dist-pages/
+
+audio-sources/
+release-native/www/
+release-native/build/
+release-native/.build/
+release-native/**/*.xcuserstate
+release-native/**/xcuserdata/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
