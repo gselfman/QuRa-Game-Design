@@ -1,0 +1,83 @@
+{
+  "version": "0.5.0",
+  "music": {
+    "file": "qura-field-theme.mp3",
+    "source": "Original instrumental generated for QuRa with the OpenAI Sound plugin",
+    "brief": "48 seconds, warm playful precision/stealth mood, restrained 92 BPM groove, marimba, muted plucked bass, brushed percussion and airy synth; no vocals, no recognizable borrowed melody",
+    "runtimeEdit": "350 ms equal-power overlap on a decoded copy for loop continuity; original source remains intact",
+    "credit": "QuRa original commissioned AI-generated soundtrack",
+    "rightsNote": "Generated for this project; no third-party music or stock recording was imported",
+    "encodedFormat": "MP3 VBR, libmp3lame quality2",
+    "durationSeconds": 48,
+    "bytes": 1109420,
+    "privateOriginals": "audio-sources/v05 (not for publication; original WAV and matching continuation preserved)"
+  },
+  "legacySamples": [
+    {
+      "file": "hen-cluck.wav",
+      "source": "Existing authorized QuRa prototype asset retained unchanged"
+    },
+    {
+      "file": "glamour-jazz.wav",
+      "source": "Existing original QuRa prototype asset retained unchanged"
+    },
+    {
+      "file": "gravity-field.wav",
+      "source": "Existing original QuRa prototype asset retained unchanged"
+    }
+  ],
+  "effects": {
+    "source": "Original programmatic Web Audio game sound design in src/audio.ts",
+    "weaponProfiles": [
+      "airgun",
+      "classic",
+      "sport",
+      "sniper",
+      "precision",
+      "final",
+      "paintball"
+    ],
+    "recordingDisclaimer": "Weapon profiles are stylized synthesis, not recordings or forensic models of named firearms",
+    "layers": [
+      "shot body",
+      "transient",
+      "open-air reflection",
+      "bolt unlock",
+      "extraction scrape",
+      "three casing bounces",
+      "bolt closure",
+      "zoom detent",
+      "reload",
+      "paint splat",
+      "balloon pop",
+      "target ring",
+      "feather rustle",
+      "landing",
+      "bullet whoosh",
+      "cover cloth",
+      "cash",
+      "chest"
+    ],
+    "ambience": [
+      "filtered stereo wind with gust modulation",
+      "barn creaks",
+      "occasional distant bird chirps",
+      "leaf and straw rustle"
+    ]
+  },
+  "mix": {
+    "independentMusicVolume": true,
+    "musicDefault": 0.3,
+    "bulletCameraDucking": 0.42,
+    "dynamicCompressor": true,
+    "pauseCancelsScheduledEffects": true,
+    "userGestureRequiredForAudioContext": true
+  },
+  "verification": {
+    "browserReport": "qa/v050/audio-runtime.json",
+    "decodedMusic": true,
+    "musicLoopSeconds": 47.65002267573696,
+    "runtimeErrors": [],
+    "subjectiveListening": "unverified: model tool does not support audio input"
+  }
+}

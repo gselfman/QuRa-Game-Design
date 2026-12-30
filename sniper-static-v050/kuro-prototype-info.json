@@ -1,0 +1,10 @@
+{
+  "id": "qura-kuro-sniper-prototype",
+  "version": "0.5.0",
+  "mode": "public-demo",
+  "rewards": false,
+  "localRewards": true,
+  "accountRewards": false,
+  "displayName": "QuRa. Снайпер",
+  "hosting": "github-static-cdn"
+}
