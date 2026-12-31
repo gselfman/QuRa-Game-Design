@@ -1,0 +1,960 @@
+{
+  "schema": "qura-external-hen-preparation-v1",
+  "blender": "5.3.0",
+  "asset_id": "owned-target-station-fixture",
+  "fixture_only": true,
+  "input": {
+    "path": "/private/tmp/qura-v05-publish/prototypes/kuro-sniper/public/assets/models/ks-target-station.glb",
+    "sha256": "f00a63ef737d4e4268e66c0e59c097c7bb8dc1e615e43417604bbc6872d41642"
+  },
+  "generation_performed": false,
+  "services_called": [],
+  "payment_attempts": 0,
+  "visual_acceptance": "technical-fixture-only",
+  "limitations": [
+    "No reconstructed hen is created by this tool.",
+    "Rigging, feather motion, anatomy, resemblance and animation quality remain unverified until a real candidate GLB exists.",
+    "Triangle budgets and successful export do not prove acceptable silhouettes, UVs or deformation.",
+    "Front alignment depends on the supplied --front-axis argument.",
+    "Normalization places the lowest geometry on the floor; verify actual foot contact when hats, bags or tails extend lower than feet."
+  ],
+  "provenance": {
+    "status": "unverified",
+    "license": "Must be supplied before release"
+  },
+  "input_metrics": {
+    "vertices": 3396,
+    "triangles": 2892,
+    "mesh_count": 13,
+    "meshes": [
+      {
+        "name": "bolt_head",
+        "vertices": 212,
+        "triangles": 316,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "bolt_head.001",
+        "vertices": 212,
+        "triangles": 316,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "hinge_axle",
+        "vertices": 244,
+        "triangles": 380,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "hinge_mount",
+        "vertices": 275,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "hinge_mount.001",
+        "vertices": 275,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "latch",
+        "vertices": 222,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "folding_platform",
+        "vertices": 276,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "station_crossbar",
+        "vertices": 256,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "station_foot",
+        "vertices": 287,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "station_foot.001",
+        "vertices": 287,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "station_lower_brace",
+        "vertices": 260,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "upright",
+        "vertices": 295,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      },
+      {
+        "name": "upright.001",
+        "vertices": 295,
+        "triangles": 188,
+        "materials": 1,
+        "uv_layers": 1,
+        "skin_groups": 0,
+        "morph_keys": 0
+      }
+    ],
+    "bounds_blender_z_up": {
+      "min": [
+        -0.39000004529953003,
+        -0.2750000059604645,
+        0.0
+      ],
+      "max": [
+        0.39000004529953003,
+        0.2750000059604645,
+        1.4574999809265137
+      ]
+    },
+    "height_m": 1.4574999809265137,
+    "floor_z_m": 0.0,
+    "armatures": [],
+    "actions": []
+  },
+  "normalization": {
+    "input_front_gltf": "+Z",
+    "output_front_gltf": "-Z",
+    "output_up_gltf": "+Y",
+    "yaw_blender_z_degrees": 180.0,
+    "uniform_scale": 1.0634648509667117,
+    "root_translation_blender": [
+      -1.4901161193847656e-08,
+      -0.0,
+      -0.0
+    ]
+  },
+  "textures": [],
+  "variants": [
+    {
+      "name": "master",
+      "reduction": {
+        "changed": false
+      },
+      "metrics": {
+        "vertices": 3396,
+        "triangles": 2892,
+        "mesh_count": 13,
+        "meshes": [
+          {
+            "name": "bolt_head",
+            "vertices": 212,
+            "triangles": 316,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "bolt_head.001",
+            "vertices": 212,
+            "triangles": 316,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "hinge_axle",
+            "vertices": 244,
+            "triangles": 380,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "hinge_mount",
+            "vertices": 275,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "hinge_mount.001",
+            "vertices": 275,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "latch",
+            "vertices": 222,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "folding_platform",
+            "vertices": 276,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_crossbar",
+            "vertices": 256,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_foot",
+            "vertices": 287,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_foot.001",
+            "vertices": 287,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_lower_brace",
+            "vertices": 260,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "upright",
+            "vertices": 295,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "upright.001",
+            "vertices": 295,
+            "triangles": 188,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          }
+        ],
+        "bounds_blender_z_up": {
+          "min": [
+            -0.4147513508796692,
+            -0.2924529016017914,
+            0.0
+          ],
+          "max": [
+            0.4147513508796692,
+            0.2924529016017914,
+            1.5500000715255737
+          ]
+        },
+        "height_m": 1.5500000715255737,
+        "floor_z_m": 0.0,
+        "armatures": [],
+        "actions": []
+      },
+      "glb": {
+        "path": "owned-target-station-fixture-master.glb",
+        "bytes": 141724,
+        "sha256": "e2cd36883f44f5865eb0151d15bd6c98d91c165bedc9199700133910aa0f6547",
+        "vertices": 3646,
+        "triangles": 2892,
+        "primitive_count": 13,
+        "skins": 0,
+        "animations": [],
+        "textures": [],
+        "pbr_materials": [
+          {
+            "name": "Warm brass",
+            "pbr": {
+              "baseColorFactor": [
+                0.6399999856948853,
+                0.3499999940395355,
+                0.10499999672174454,
+                1
+              ],
+              "metallicFactor": 0.7799999713897705,
+              "roughnessFactor": 0.2800000011920929
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Satin stainless details",
+            "pbr": {
+              "baseColorFactor": [
+                0.3100000023841858,
+                0.3499999940395355,
+                0.38999998569488525,
+                1
+              ],
+              "metallicFactor": 0.8999999761581421,
+              "roughnessFactor": 0.27000001072883606
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Graphite | brushed sporting metal",
+            "pbr": {
+              "baseColorFactor": [
+                0.04500000178813934,
+                0.05400000140070915,
+                0.06400000303983688,
+                1
+              ],
+              "metallicFactor": 0.8199999928474426,
+              "roughnessFactor": 0.30000001192092896
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Target latch painted crimson",
+            "pbr": {
+              "baseColorFactor": [
+                0.5699999928474426,
+                0.04500000178813934,
+                0.027000000700354576,
+                1
+              ],
+              "metallicFactor": 0.11999999731779099,
+              "roughnessFactor": 0.3499999940395355
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Honey oak light edge",
+            "pbr": {
+              "baseColorFactor": [
+                0.5199999809265137,
+                0.30000001192092896,
+                0.10999999940395355,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.5
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Honey oak platform",
+            "pbr": {
+              "baseColorFactor": [
+                0.3799999952316284,
+                0.19499999284744263,
+                0.07500000298023224,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.550000011920929
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          }
+        ]
+      },
+      "renders": []
+    },
+    {
+      "name": "lod2k",
+      "reduction": {
+        "changed": true,
+        "budget_triangles": 2000,
+        "ratio": 0.6708160442600276,
+        "input_triangles": 2892,
+        "output_triangles": 1934,
+        "warning": "Automatic collapse needs visual review of feather edges, UV seams, eyes and skin weights."
+      },
+      "metrics": {
+        "vertices": 2579,
+        "triangles": 1934,
+        "mesh_count": 13,
+        "meshes": [
+          {
+            "name": "bolt_head",
+            "vertices": 143,
+            "triangles": 210,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "bolt_head.001",
+            "vertices": 143,
+            "triangles": 210,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "hinge_axle",
+            "vertices": 180,
+            "triangles": 254,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "hinge_mount",
+            "vertices": 213,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "hinge_mount.001",
+            "vertices": 213,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "latch",
+            "vertices": 160,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "folding_platform",
+            "vertices": 214,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_crossbar",
+            "vertices": 198,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_foot",
+            "vertices": 225,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_foot.001",
+            "vertices": 225,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_lower_brace",
+            "vertices": 199,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "upright",
+            "vertices": 233,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "upright.001",
+            "vertices": 233,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          }
+        ],
+        "bounds_blender_z_up": {
+          "min": [
+            -0.4147535562515259,
+            -0.2924529016017914,
+            0.0
+          ],
+          "max": [
+            0.41475358605384827,
+            0.2924529016017914,
+            1.5500000715255737
+          ]
+        },
+        "height_m": 1.5500000715255737,
+        "floor_z_m": 0.0,
+        "armatures": [],
+        "actions": []
+      },
+      "glb": {
+        "path": "owned-target-station-fixture-lod2k.glb",
+        "bytes": 117292,
+        "sha256": "4fd5e52fe1d39e2db69f41e60f9e4b4c2be7f789f867ad262606f0bdc3e99666",
+        "vertices": 3008,
+        "triangles": 1934,
+        "primitive_count": 13,
+        "skins": 0,
+        "animations": [],
+        "textures": [],
+        "pbr_materials": [
+          {
+            "name": "Warm brass",
+            "pbr": {
+              "baseColorFactor": [
+                0.6399999856948853,
+                0.3499999940395355,
+                0.10499999672174454,
+                1
+              ],
+              "metallicFactor": 0.7799999713897705,
+              "roughnessFactor": 0.2800000011920929
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Satin stainless details",
+            "pbr": {
+              "baseColorFactor": [
+                0.3100000023841858,
+                0.3499999940395355,
+                0.38999998569488525,
+                1
+              ],
+              "metallicFactor": 0.8999999761581421,
+              "roughnessFactor": 0.27000001072883606
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Graphite | brushed sporting metal",
+            "pbr": {
+              "baseColorFactor": [
+                0.04500000178813934,
+                0.05400000140070915,
+                0.06400000303983688,
+                1
+              ],
+              "metallicFactor": 0.8199999928474426,
+              "roughnessFactor": 0.30000001192092896
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Target latch painted crimson",
+            "pbr": {
+              "baseColorFactor": [
+                0.5699999928474426,
+                0.04500000178813934,
+                0.027000000700354576,
+                1
+              ],
+              "metallicFactor": 0.11999999731779099,
+              "roughnessFactor": 0.3499999940395355
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Honey oak light edge",
+            "pbr": {
+              "baseColorFactor": [
+                0.5199999809265137,
+                0.30000001192092896,
+                0.10999999940395355,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.5
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Honey oak platform",
+            "pbr": {
+              "baseColorFactor": [
+                0.3799999952316284,
+                0.19499999284744263,
+                0.07500000298023224,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.550000011920929
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          }
+        ]
+      },
+      "renders": []
+    },
+    {
+      "name": "lod1k",
+      "reduction": {
+        "changed": true,
+        "budget_triangles": 1000,
+        "ratio": 0.3354080221300138,
+        "input_triangles": 2892,
+        "output_triangles": 964,
+        "warning": "Automatic collapse needs visual review of feather edges, UV seams, eyes and skin weights."
+      },
+      "metrics": {
+        "vertices": 1767,
+        "triangles": 964,
+        "mesh_count": 13,
+        "meshes": [
+          {
+            "name": "bolt_head",
+            "vertices": 83,
+            "triangles": 104,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "bolt_head.001",
+            "vertices": 83,
+            "triangles": 104,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "hinge_axle",
+            "vertices": 115,
+            "triangles": 126,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "hinge_mount",
+            "vertices": 150,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "hinge_mount.001",
+            "vertices": 150,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "latch",
+            "vertices": 97,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "folding_platform",
+            "vertices": 151,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_crossbar",
+            "vertices": 135,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_foot",
+            "vertices": 162,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_foot.001",
+            "vertices": 162,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "station_lower_brace",
+            "vertices": 139,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "upright",
+            "vertices": 170,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          },
+          {
+            "name": "upright.001",
+            "vertices": 170,
+            "triangles": 63,
+            "materials": 1,
+            "uv_layers": 1,
+            "skin_groups": 0,
+            "morph_keys": 0
+          }
+        ],
+        "bounds_blender_z_up": {
+          "min": [
+            -0.4147513508796692,
+            -0.2924529016017914,
+            -0.0006467513740062714
+          ],
+          "max": [
+            0.4147513210773468,
+            0.2924529016017914,
+            1.5500000715255737
+          ]
+        },
+        "height_m": 1.55064682289958,
+        "floor_z_m": -0.0006467513740062714,
+        "armatures": [],
+        "actions": []
+      },
+      "glb": {
+        "path": "owned-target-station-fixture-lod1k.glb",
+        "bytes": 71484,
+        "sha256": "3d72698dc204d2c77fac82db91300f961ca3793ab8d646a9d0e34ea3f23039d5",
+        "vertices": 1703,
+        "triangles": 964,
+        "primitive_count": 13,
+        "skins": 0,
+        "animations": [],
+        "textures": [],
+        "pbr_materials": [
+          {
+            "name": "Warm brass",
+            "pbr": {
+              "baseColorFactor": [
+                0.6399999856948853,
+                0.3499999940395355,
+                0.10499999672174454,
+                1
+              ],
+              "metallicFactor": 0.7799999713897705,
+              "roughnessFactor": 0.2800000011920929
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Satin stainless details",
+            "pbr": {
+              "baseColorFactor": [
+                0.3100000023841858,
+                0.3499999940395355,
+                0.38999998569488525,
+                1
+              ],
+              "metallicFactor": 0.8999999761581421,
+              "roughnessFactor": 0.27000001072883606
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Graphite | brushed sporting metal",
+            "pbr": {
+              "baseColorFactor": [
+                0.04500000178813934,
+                0.05400000140070915,
+                0.06400000303983688,
+                1
+              ],
+              "metallicFactor": 0.8199999928474426,
+              "roughnessFactor": 0.30000001192092896
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Target latch painted crimson",
+            "pbr": {
+              "baseColorFactor": [
+                0.5699999928474426,
+                0.04500000178813934,
+                0.027000000700354576,
+                1
+              ],
+              "metallicFactor": 0.11999999731779099,
+              "roughnessFactor": 0.3499999940395355
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Honey oak light edge",
+            "pbr": {
+              "baseColorFactor": [
+                0.5199999809265137,
+                0.30000001192092896,
+                0.10999999940395355,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.5
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          },
+          {
+            "name": "Honey oak platform",
+            "pbr": {
+              "baseColorFactor": [
+                0.3799999952316284,
+                0.19499999284744263,
+                0.07500000298023224,
+                1
+              ],
+              "metallicFactor": 0,
+              "roughnessFactor": 0.550000011920929
+            },
+            "normal": null,
+            "occlusion": null,
+            "extensions": null
+          }
+        ]
+      },
+      "renders": []
+    }
+  ],
+  "technical_preparation_passed": true,
+  "elapsed_seconds": 0.451
+}

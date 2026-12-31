@@ -1,0 +1,114 @@
+{
+  "errors": [],
+  "limits": [
+    "Effect isolated in the real level scene; this verifies burst geometry and appearance, not the rejected hen artwork."
+  ],
+  "geometry": {
+    "strips": [
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.06138949640066566
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.07071682589675887
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.08004415539285206
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.08159548488894523
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.06398149640066568
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.07330882589675887
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.07486015539285207
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.08418748488894523
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.06657349640066568
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.06812482589675888
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.07745215539285207
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.08677948488894523
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.06138949640066566
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.07071682589675887
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.08004415539285206
+      },
+      {
+        "vertices": 80,
+        "triangles": 156,
+        "closed": true,
+        "depth": 0.08159548488894523
+      }
+    ],
+    "neck": 1,
+    "pressureRings": 0
+  },
+  "captures": [
+    "qa/v052/balloon-burst/burst-0ms.png",
+    "qa/v052/balloon-burst/burst-80ms.png",
+    "qa/v052/balloon-burst/burst-200ms.png"
+  ],
+  "passed": true
+}

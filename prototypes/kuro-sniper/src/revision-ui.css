@@ -130,6 +130,24 @@ button:disabled { cursor:default; }
 }
 /* The reflex parent is 32px, so centering must use percentages, not 18px-era offsets. */
 #reticle.red-dot i { left:50%; top:50%; transform:translate(-50%,-50%); }
+/* True field graduations remain legible on dark leaves and bright sky. */
+#mil-reticle .field-angular-marks,
+#mil-reticle .field-metre-marks,
+#mil-reticle .field-wind-marks { stroke:#18221c; fill:none; stroke-width:1; filter:drop-shadow(0 0 .55px #f7f3dc); }
+#mil-reticle text { stroke:none; fill:#152019; font:10px Onest,system-ui,sans-serif; font-variant-numeric:tabular-nums; paint-order:stroke; }
+#mil-reticle .central-chevron { stroke:#ff5637; stroke-width:1.6; filter:drop-shadow(0 0 1px #ffcf95); }
+#mil-reticle .field-metre-marks { opacity:.9; }
+#mil-reticle .field-wind-marks { opacity:.82; }
+#mil-reticle .field-scale-title { fill:#26372b; font-size:9px; letter-spacing:1.5px; }
+#shot-coach { position:absolute; z-index:8; left:50%; transform:translateX(-50%); bottom:154px; width:max-content; max-width:56%; padding:10px 16px; border:1px solid #d5dbc449; border-left:3px solid #b5d7ac; border-radius:7px; background:#14241fea; color:#e7ecd9; box-shadow:0 6px 22px #05120b3b; font-size:12px; line-height:1.5; text-align:center; pointer-events:none; }
+.duel-status.acquiring { border-color:#e4b46d; color:#f4d293; }
+.cover-observing #cover-shade.active { opacity:.12; }
+@media (max-height:600px) and (orientation:landscape) {
+  #shot-coach { bottom:90px; padding:6px 10px; font-size:10px; max-width:48%; }
+}
+@media (orientation:portrait) {
+  #shot-coach { top:222px; bottom:auto; max-width:88%; font-size:10px; padding:7px 10px; }
+}
 #flight-correction { font-size:14px; }
 @media (pointer:coarse),(max-width:900px),(max-height:600px) {
   #flight-correction { font-size:10px; }

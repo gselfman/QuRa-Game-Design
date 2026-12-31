@@ -1,0 +1,24 @@
+{
+  "errors": [],
+  "failedRequests": [],
+  "cover": {
+    "eyeY": 1.3414235785615711,
+    "topY": 1.09,
+    "frontZ": 1.4,
+    "meshes": 3,
+    "paintPosition": [
+      0.25,
+      0.9437473395571458,
+      1.39
+    ],
+    "physicalHit": true,
+    "physicalSurface": [
+      0.25,
+      0.9437473395571458,
+      1.4
+    ],
+    "paintGap": 0.010000000000000009,
+    "blockedTargets": []
+  },
+  "passed": true
+}

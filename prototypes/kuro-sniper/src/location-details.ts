@@ -9,6 +9,7 @@ import {
   VertexData,
   ShaderMaterial,
   Effect,
+  Matrix,
 } from "@babylonjs/core";
 import type { World } from "./world";
 const C = (s: string) => Color3.FromHexString(s);
@@ -402,7 +403,7 @@ export function dressLocation(w: World, level: any) {
   if (level.id === 2) {
     stableAccessories(w, root);
   }
-  if ([4, 5, 8].includes(level.id)) {
+  if (level.id >= 3 && level.id <= 10) {
     farmEquipment(w, root, level);
   }
   if (level.id >= 3) {
@@ -887,10 +888,48 @@ export function buildForestArena(w: World, level: any) {
     stone.scaling.set(1, 0.65, 0.72);
     stone.material = w.mat("arena-mossy-stone-" + i, "#737966", 0, 0.98);
   }
-  // Player barricade, with a central observation gap above it when standing.
-  w.box("player-cover-barricade", [0, 0.48, 1.9], [3.3, 0.96, 0.2], dark);
-  for (const x of [-1.6, 1.6])
-    w.box("player-cover-corner", [x, 0.67, 1.7], [0.13, 1.34, 0.4], wood);
+  // The actual front face is z=1.40, matching persistent paintCover impacts.
+  // Its low top leaves a clear observation lane even with the eye lowered.
+  const cover = new TransformNode("player-wood-cover-assembly", scene);
+  cover.parent = w.environment;
+  cover.metadata = { paintReceiver: true, frontZ: 1.4, topY: 1.09 };
+  for (let row = 0; row < 4; row++) {
+    const plank = w.box(
+      "player-cover-barricade",
+      [0, 0.13 + row * 0.26, 1.5],
+      [2.8, 0.25, 0.2],
+      row % 2 ? dark : wood,
+      cover,
+    );
+    plank.metadata = { paintReceiver: true };
+    for (const x of [-1.19, 1.19]) {
+      const bolt = MeshBuilder.CreateSphere(
+        "barricade-forged-bolt",
+        { diameter: 0.03, segments: 6 },
+        scene,
+      );
+      bolt.parent = cover;
+      bolt.position.set(x, plank.position.y, 1.392);
+      bolt.scaling.z = 0.4;
+      bolt.material = w.materials.metal;
+    }
+  }
+  w.box(
+    "barricade-weathered-top-cap",
+    [0, 1.045, 1.5],
+    [2.94, 0.09, 0.25],
+    dark,
+    cover,
+  );
+  for (const x of [-1.45, 1.45])
+    w.box(
+      "player-cover-corner",
+      [x, 0.54, 1.55],
+      [0.13, 1.08, 0.32],
+      wood,
+      cover,
+    );
+  mergeFarmParts(cover);
   for (let i = 0; i < 14; i++) {
     const bag = MeshBuilder.CreateSphere(
       "player-cover-sandbag",
@@ -898,7 +937,7 @@ export function buildForestArena(w: World, level: any) {
       scene,
     );
     bag.parent = w.environment;
-    bag.position.set(((i % 7) - 3) * 0.43, 0.2 + Math.floor(i / 7) * 0.3, 1.68);
+    bag.position.set(((i % 7) - 3) * 0.4, 0.2 + Math.floor(i / 7) * 0.3, 1.19);
     bag.scaling.set(1.35, 0.67, 0.8);
     bag.material = w.materials.clothCream;
   }
@@ -1041,18 +1080,23 @@ function stableAccessories(w: World, parent: TransformNode) {
 function farmEquipment(w: World, parent: TransformNode, level: any) {
   const scene = w.scene,
     root = new TransformNode("field-tractor-and-tools", scene);
+  const layout = farmLayout(level.id);
   root.parent = parent;
-  root.position.set(-7.3, 0, 18);
-  root.rotation.y = 0.28;
+  root.position.set(layout.x, 0, layout.z);
+  root.rotation.y = layout.parked ? layout.yaw : -Math.PI / 2;
+  root.scaling.setAll(layout.scale);
   root.metadata = {
-    baseX: -7.3,
-    amplitude: 2.2,
+    baseX: layout.x,
+    amplitude: layout.amplitude,
     frequency: 0.13,
     phase: level.id * 0.73,
     dust: [],
+    farmProp: "tractor",
+    parked: layout.parked,
+    layout: level.id,
   };
-  w.farmVehicles.push(root);
-  const paint = w.mat("aged-tractor-sage-paint", "#607d65", 0.18, 0.67),
+  if (!layout.parked) w.farmVehicles.push(root);
+  const paint = w.mat("aged-tractor-sage-paint", layout.paint, 0.12, 0.73),
     cream = w.mat("tractor-wheel-ivory", "#d4cbb2", 0.2, 0.63),
     rubber = w.mat("tractor-tire-rubber", "#232a25", 0, 0.96),
     glass = w.mat("tractor-dusty-cab-window", "#8caeac", 0.22, 0.3),
@@ -1191,7 +1235,8 @@ function farmEquipment(w: World, parent: TransformNode, level: any) {
   cloth.position.set(0.56, 2.4, 0.62);
   cloth.material = w.materials.clothRed;
   cloth.metadata = { vehicleCloth: true };
-  vehicleDust(w, root, parent);
+  if (!layout.parked) vehicleDust(w, root, parent);
+  farmContact(w, root, 0, 0, 2.4, 3.8);
   // Separate slow lanes keep farm traffic clear of every target's centreline.
   if (level.id === 8 || level.id === 5) {
     const r = new TransformNode("parked-combine-harvester", scene);
@@ -1245,7 +1290,21 @@ function farmEquipment(w: World, parent: TransformNode, level: any) {
     auger.position.set(2.4, 2.6, 0.4);
     auger.rotation.z = -1.38;
     auger.material = ochre;
+    mergeFarmParts(r);
   }
+  mergeFarmParts(root);
+  const scenery = buildHayCart(w, parent, level, layout);
+  parent.metadata = {
+    ...parent.metadata,
+    farmSet: {
+      level: level.id,
+      tractor: root.name,
+      cart: scenery.cart.name,
+      haystack: scenery.haystack.name,
+      parked: layout.parked,
+      clearFiringCorridor: true,
+    },
+  };
 }
 
 function vehicleDust(w: World, vehicle: TransformNode, parent: TransformNode) {
@@ -1290,4 +1349,457 @@ function vehicleDust(w: World, vehicle: TransformNode, parent: TransformNode) {
     puff.alphaIndex = 1;
     vehicle.metadata.dust.push(puff);
   }
+}
+
+// Different working areas, rather than a single harvest set repeated on one stage.
+function farmLayout(id: number) {
+  const layouts: Record<
+    number,
+    {
+      x: number;
+      z: number;
+      parked: boolean;
+      amplitude: number;
+      yaw: number;
+      scale: number;
+      paint: string;
+      cartX: number;
+      cartZ: number;
+      hayX: number;
+      hayZ: number;
+    }
+  > = {
+    3: {
+      x: -5.8,
+      z: 14,
+      parked: true,
+      amplitude: 0,
+      yaw: 0.36,
+      scale: 0.82,
+      paint: "#687f70",
+      cartX: 4.7,
+      cartZ: 10.5,
+      hayX: 5.7,
+      hayZ: 14.5,
+    },
+    4: {
+      x: -7.3,
+      z: 18,
+      parked: false,
+      amplitude: 1.55,
+      yaw: 0,
+      scale: 1,
+      paint: "#6b8067",
+      cartX: 5.6,
+      cartZ: 12.5,
+      hayX: -5.3,
+      hayZ: 9.5,
+    },
+    5: {
+      x: -8.3,
+      z: 22,
+      parked: false,
+      amplitude: 2.1,
+      yaw: 0,
+      scale: 1,
+      paint: "#66836f",
+      cartX: 5.2,
+      cartZ: 11.5,
+      hayX: -5.8,
+      hayZ: 10.5,
+    },
+    6: {
+      x: 7.6,
+      z: 19,
+      parked: true,
+      amplitude: 0,
+      yaw: -0.5,
+      scale: 0.92,
+      paint: "#a69763",
+      cartX: -5.4,
+      cartZ: 12,
+      hayX: 5.5,
+      hayZ: 10,
+    },
+    7: {
+      x: -9.2,
+      z: 23,
+      parked: false,
+      amplitude: 1.3,
+      yaw: 0,
+      scale: 0.94,
+      paint: "#65786b",
+      cartX: 6.7,
+      cartZ: 15,
+      hayX: -6,
+      hayZ: 13,
+    },
+    8: {
+      x: -7.3,
+      z: 18,
+      parked: false,
+      amplitude: 2.2,
+      yaw: 0,
+      scale: 1,
+      paint: "#838b66",
+      cartX: 5.7,
+      cartZ: 11.5,
+      hayX: -5.9,
+      hayZ: 10.5,
+    },
+    9: {
+      x: 9.3,
+      z: 28,
+      parked: true,
+      amplitude: 0,
+      yaw: -0.42,
+      scale: 0.88,
+      paint: "#697e7b",
+      cartX: -6.7,
+      cartZ: 16.5,
+      hayX: 7.4,
+      hayZ: 17,
+    },
+    10: {
+      x: -8.3,
+      z: 24,
+      parked: true,
+      amplitude: 0,
+      yaw: 0.42,
+      scale: 1.05,
+      paint: "#997757",
+      cartX: 6.6,
+      cartZ: 13.5,
+      hayX: -5.6,
+      hayZ: 12.5,
+    },
+  };
+  return layouts[id] || layouts[4];
+}
+
+/** Bake only static siblings of the same material; wheel and cloth joints stay live. */
+function mergeFarmParts(root: TransformNode) {
+  const parents = [...root.getChildTransformNodes().reverse(), root];
+  for (const parent of parents) {
+    if (parent.isDisposed()) continue;
+    parent.computeWorldMatrix(true);
+    const inverse = Matrix.Invert(parent.getWorldMatrix());
+    const groups = new Map<any, Mesh[]>();
+    for (const node of parent.getChildren(undefined, true)) {
+      if (
+        !(node instanceof Mesh) ||
+        !node.geometry ||
+        !node.material ||
+        node.metadata?.vehicleCloth ||
+        node.metadata?.keepSeparate
+      )
+        continue;
+      const a = groups.get(node.material) || [];
+      a.push(node);
+      groups.set(node.material, a);
+    }
+    let index = 0;
+    for (const [material, meshes] of groups) {
+      if (meshes.length < 2) continue;
+      const positions: number[] = [],
+        normals: number[] = [],
+        uvs: number[] = [],
+        indices: number[] = [];
+      for (const source of meshes) {
+        source.computeWorldMatrix(true);
+        const v = VertexData.ExtractFromMesh(source);
+        v.transform(source.getWorldMatrix().multiply(inverse));
+        const offset = positions.length / 3;
+        positions.push(...Array.from(v.positions || []));
+        normals.push(...Array.from(v.normals || []));
+        uvs.push(
+          ...Array.from(
+            v.uvs || new Float32Array(((v.positions?.length || 0) / 3) * 2),
+          ),
+        );
+        indices.push(...Array.from(v.indices || []).map((i) => i + offset));
+      }
+      if (normals.length !== positions.length) {
+        normals.length = 0;
+        VertexData.ComputeNormals(positions, indices, normals);
+      }
+      const data = new VertexData();
+      data.positions = positions;
+      data.normals = normals;
+      data.uvs = uvs;
+      data.indices = indices;
+      const merged = new Mesh(
+        parent.name + "-static-" + index++,
+        root.getScene(),
+      );
+      data.applyToMesh(merged);
+      merged.parent = parent;
+      merged.material = material;
+      merged.isPickable = false;
+      merged.receiveShadows = true;
+      merged.metadata = {
+        farmStatic: true,
+        mergedParts: meshes.length,
+        originalParts: meshes.map((m) => m.name),
+      };
+      for (const source of meshes) source.dispose(false, false);
+    }
+  }
+  root.metadata = {
+    ...root.metadata,
+    staticBatches: root.getChildMeshes().filter((m) => m.metadata?.farmStatic)
+      .length,
+  };
+}
+
+function farmContact(
+  w: World,
+  parent: TransformNode,
+  x: number,
+  z: number,
+  width: number,
+  depth: number,
+) {
+  let material = w.scene.getMaterialByName(
+    "farm-contact-shadow-v052",
+  ) as StandardMaterial;
+  if (!material) {
+    const t = new DynamicTexture(
+      "farm-ground-contact-mask",
+      { width: 64, height: 64 },
+      w.scene,
+      false,
+    );
+    const c = t.getContext() as CanvasRenderingContext2D,
+      g = c.createRadialGradient(32, 32, 1, 32, 32, 32);
+    g.addColorStop(0, "rgba(255,255,255,.37)");
+    g.addColorStop(0.58, "rgba(255,255,255,.2)");
+    g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g;
+    c.fillRect(0, 0, 64, 64);
+    t.update();
+    t.hasAlpha = true;
+    material = new StandardMaterial("farm-contact-shadow-v052", w.scene);
+    material.diffuseTexture = t;
+    material.useAlphaFromDiffuseTexture = true;
+    material.disableLighting = true;
+    material.emissiveColor = C("#20281a");
+    material.backFaceCulling = false;
+    material.transparencyMode = 2;
+    w.levelMaterials.push(material);
+  }
+  const m = MeshBuilder.CreatePlane(
+    "farm-soft-contact-shadow",
+    { width, height: depth },
+    w.scene,
+  );
+  m.parent = parent;
+  m.position.set(x, 0.012, z);
+  m.rotation.x = Math.PI / 2;
+  m.material = material;
+  m.isPickable = false;
+  m.metadata = { keepSeparate: true, contactShadow: true };
+  return m;
+}
+
+function buildHayCart(
+  w: World,
+  parent: TransformNode,
+  level: any,
+  layout: ReturnType<typeof farmLayout>,
+) {
+  const scene = w.scene,
+    cart = new TransformNode("weathered-wooden-hay-cart-L" + level.id, scene),
+    wood = w.materials.wood,
+    dark = w.materials.darkWood,
+    metal = w.materials.metal;
+  cart.parent = parent;
+  cart.position.set(layout.cartX, 0, layout.cartZ);
+  cart.rotation.y = (level.id % 2 ? -0.25 : 0.28) * (layout.cartX > 0 ? 1 : -1);
+  cart.metadata = {
+    farmProp: "cart",
+    parked: true,
+    loaded: [3, 5, 8, 10].includes(level.id),
+  };
+  const box = (n: string, p: number[], s: number[], m: any, r = cart) =>
+    w.box(n, p, s, m, r);
+  box("cart-oak-chassis", [0, 0.52, 0], [1.35, 0.17, 2.32], dark);
+  for (let i = 0; i < 8; i++)
+    box(
+      "cart-floor-plank",
+      [(i - 3.5) * 0.177, 0.65, 0],
+      [0.169, 0.1, 2.23],
+      wood,
+    );
+  for (const side of [-1, 1]) {
+    for (const y of [0.78, 0.98, 1.18])
+      box(
+        "cart-weathered-side-plank",
+        [side * 0.75, y, 0],
+        [0.065, 0.16, 2.28],
+        wood,
+      );
+    for (const z of [-1.11, 1.11]) {
+      box("cart-upright", [side * 0.77, 0.95, z], [0.09, 0.73, 0.09], dark);
+      box(
+        "cart-iron-corner-strap",
+        [side * 0.818, 0.95, z],
+        [0.012, 0.56, 0.11],
+        metal,
+      );
+    }
+    const shaft = box(
+      "cart-long-draw-shaft",
+      [side * 0.48, 0.6, -2.05],
+      [0.075, 0.075, 2.05],
+      wood,
+    );
+    shaft.rotation.x = 0.075;
+  }
+  for (const z of [-1.12, 1.12])
+    for (const y of [0.78, 0.98, 1.18])
+      box("cart-tailgate-plank", [0, y, z], [1.46, 0.16, 0.065], wood);
+  for (const z of [-0.75, 0.75]) {
+    box("cart-forged-axle", [0, 0.42, z], [1.95, 0.095, 0.095], metal);
+    for (const side of [-1, 1]) {
+      const rim = MeshBuilder.CreateTorus(
+        "cart-iron-wheel-band",
+        { diameter: 0.81, thickness: 0.035, tessellation: 28 },
+        scene,
+      );
+      rim.parent = cart;
+      rim.position.set(side * 0.94, 0.43, z);
+      rim.rotation.z = Math.PI / 2;
+      rim.material = metal;
+      const wooden = MeshBuilder.CreateTorus(
+        "cart-wooden-wheel",
+        { diameter: 0.74, thickness: 0.065, tessellation: 28 },
+        scene,
+      );
+      wooden.parent = cart;
+      wooden.position.copyFrom(rim.position);
+      wooden.rotation.copyFrom(rim.rotation);
+      wooden.material = dark;
+      for (let i = 0; i < 10; i++) {
+        const spoke = box(
+          "cart-wheel-oak-spoke",
+          [side * 0.94, 0.43, z],
+          [0.042, 0.71, 0.032],
+          wood,
+        );
+        spoke.rotation.x = (i * Math.PI) / 5;
+      }
+      const hub = MeshBuilder.CreateCylinder(
+        "cart-wheel-greased-hub",
+        { height: 0.18, diameter: 0.15, tessellation: 16 },
+        scene,
+      );
+      hub.parent = cart;
+      hub.position.set(side * 0.95, 0.43, z);
+      hub.rotation.z = Math.PI / 2;
+      hub.material = metal;
+    }
+  }
+  const hay = w.mat("cart-and-haystack-fibres-L" + level.id, "#ffffff", 0, 1),
+    tex = w.textures["/assets/materials/dry-hay-v1.png"].clone();
+  tex.uScale = 2.2;
+  tex.vScale = 1.4;
+  hay.albedoTexture = tex;
+  const rope = w.mat("field-cart-hemp-rope-L" + level.id, "#988662", 0, 1);
+  if (cart.metadata.loaded) {
+    for (const z of [-0.6, 0.18, 0.7]) {
+      box("cart-bound-straw-load", [0, 1.06, z], [1.15, 0.62, 0.56], hay);
+      for (const x of [-0.34, 0.34])
+        box("cart-bale-twine", [x, 1.382, z], [0.018, 0.012, 0.57], rope);
+    }
+  } else {
+    const tool = new TransformNode("cart-leaning-pitchfork", scene);
+    tool.parent = cart;
+    tool.position.set(-0.42, 1.02, 0.08);
+    tool.rotation.z = -0.22;
+    box("pitchfork-wood-handle", [0, 0, 0], [0.033, 1.65, 0.033], wood, tool);
+    box("pitchfork-shoulder", [0, -0.7, 0], [0.27, 0.045, 0.045], metal, tool);
+    for (const x of [-0.12, -0.04, 0.04, 0.12])
+      box(
+        "pitchfork-forged-tine",
+        [x, -0.84, -0.04],
+        [0.018, 0.31, 0.035],
+        metal,
+        tool,
+      );
+    box(
+      "cart-folded-canvas",
+      [0.26, 0.74, 0.5],
+      [0.6, 0.07, 0.45],
+      w.materials.clothCream,
+    );
+  }
+  for (let i = 0; i < 4; i++) {
+    const loop = MeshBuilder.CreateTorus(
+      "cart-hemp-coil",
+      { diameter: 0.27 + i * 0.008, thickness: 0.012, tessellation: 22 },
+      scene,
+    );
+    loop.parent = cart;
+    loop.position.set(0.82, 0.88, 0.24 + i * 0.02);
+    loop.rotation.z = Math.PI / 2;
+    loop.material = rope;
+  }
+  mergeFarmParts(cart);
+  farmContact(w, parent, layout.cartX, layout.cartZ, 2.35, 3.0);
+  const stack = new TransformNode("hand-built-haystack-L" + level.id, scene);
+  stack.parent = parent;
+  stack.position.set(layout.hayX, 0, layout.hayZ);
+  stack.rotation.y = level.id * 0.37;
+  stack.metadata = { farmProp: "haystack", parked: true };
+  const mound = MeshBuilder.CreateLathe(
+    "irregular-stacked-hay",
+    {
+      shape: [
+        new Vector3(0.84, 0.04, 0),
+        new Vector3(0.94, 0.17, 0),
+        new Vector3(0.81, 0.55, 0),
+        new Vector3(0.67, 0.97, 0),
+        new Vector3(0.51, 1.35, 0),
+        new Vector3(0.18, 1.73, 0),
+        new Vector3(0.04, 1.84, 0),
+      ],
+      tessellation: 36,
+      cap: Mesh.CAP_ALL,
+    },
+    scene,
+  );
+  mound.parent = stack;
+  mound.material = hay;
+  mound.scaling.z = 0.85;
+  const positions = mound.getVerticesData("position")!;
+  for (let i = 0; i < positions.length; i += 3) {
+    const a = Math.atan2(positions[i + 2], positions[i]),
+      h = positions[i + 1],
+      f =
+        1 + 0.038 * Math.sin(a * 9 + h * 4) + 0.022 * Math.cos(a * 17 - h * 6);
+    positions[i] *= f;
+    positions[i + 2] *= f;
+  }
+  mound.setVerticesData("position", positions);
+  const normals: number[] = [];
+  VertexData.ComputeNormals(positions, mound.getIndices()!, normals);
+  mound.setVerticesData("normal", normals);
+  mound.refreshBoundingInfo();
+  mound.receiveShadows = true;
+  for (let i = 0; i < 28; i++) {
+    const a = i * 2.399,
+      r = 0.75 + (i % 5) * 0.06,
+      m = box(
+        "loose-straw-at-haystack",
+        [Math.sin(a) * r, 0.025, Math.cos(a) * r],
+        [0.006, 0.005, 0.12 + (i % 4) * 0.03],
+        hay,
+        stack,
+      );
+    m.rotation.y = a;
+  }
+  mergeFarmParts(stack);
+  farmContact(w, parent, layout.hayX, layout.hayZ, 2.2, 2);
+  return { cart, haystack: stack };
 }

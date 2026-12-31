@@ -1,0 +1,15 @@
+{
+  "cases": 144,
+  "errors": [],
+  "limits": [
+    "Synthetic isolated SVG document, no game state or player profile.",
+    "Checks XML validity, browser SVG geometry finiteness, and renders representative scales. Physical label semantics are covered by reticle-advice.test.mjs."
+  ],
+  "validation": {
+    "parsed": 144,
+    "rendered": 144,
+    "finiteBoxes": 6626,
+    "invalid": []
+  },
+  "passed": true
+}

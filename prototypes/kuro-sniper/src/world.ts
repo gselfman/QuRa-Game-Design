@@ -34,6 +34,7 @@ import {
 import "@babylonjs/loaders/glTF";
 import { scopeFov, clamp } from "./game.mjs";
 import { CharacterRig } from "./character";
+import { setupAtmosphere } from "./atmosphere-v052";
 import { henMotion, groundMotions } from "./hen-motion.mjs";
 import {
   dressLocation,
@@ -44,6 +45,7 @@ import {
 import { WEAPON_SOUNDS } from "./audio";
 import { shotPointAt, flightPresentationSeconds } from "./bullet-flight.mjs";
 import { applyWeaponFinish } from "./weapon-finish";
+import { markPaperHole, paintHen, paintGround, paintCover } from "./impact-v052";
 
 type Actor = {
   root: TransformNode;
@@ -128,6 +130,8 @@ export class World {
   casingEjected = true;
   casings: any[] = [];
   displayMagnification = 1;
+  closedEye = false;
+  private opticMemory: Record<string, number> = {};
   bulletFollowEnabled = true;
   positionMode: "balanced" | "stable" | "high" = "balanced";
   positionOrigin = new Vector3(0, 1.5, 0);
@@ -141,6 +145,9 @@ export class World {
   private replay: any = null;
   private trail: any = null;
   private paintProjectiles = new Map<string, Mesh>();
+  lastShotNotice: any = null;
+  private lastMarkedShot: any = null;
+  private atmosphere: ReturnType<typeof setupAtmosphere> | null = null;
   private flightGun: TransformNode | null = null;
   private flightGunParts: { mesh: Mesh; source: Mesh }[] = [];
   private flightMarkers: Mesh[] = [];
@@ -149,6 +156,7 @@ export class World {
     return !!this.replay;
   }
   constructor(public canvas: HTMLCanvasElement) {
+    try { this.opticMemory = JSON.parse(localStorage.getItem("ks-optics-v1") || "{}"); } catch { this.opticMemory = {}; }
     this.engine = new Engine(canvas, true, {
       preserveDrawingBuffer: true,
       stencil: true,
@@ -245,7 +253,7 @@ export class World {
     this.overlay.activeCamera = ortho;
     Effect.ShadersStore.ksLensVertexShader =
       "precision highp float;attribute vec3 position;attribute vec2 uv;uniform mat4 worldViewProjection;varying vec2 vUV;void main(){vUV=uv;gl_Position=worldViewProjection*vec4(position,1.0);}";
-    Effect.ShadersStore.ksLensFragmentShader = `precision highp float;varying vec2 vUV;uniform sampler2D lensView;uniform float visible,time,fieldRadius;uniform vec2 fieldCenter;void main(){float d=length(vUV-0.5)*2.0;if(d>1.0||visible<0.01)discard;vec2 uv=vUV;if(fieldRadius>0.0001){vec2 delta=uv-fieldCenter;float r=length(delta)/max(.001,fieldRadius);float mask=(1.0-smoothstep(.6,1.0,r))*smoothstep(.08,.28,r)*step(.001,fieldRadius);uv+=vec2(-delta.y,delta.x)*sin(time*2.0+r*8.0)*.095*mask;uv+=normalize(delta+vec2(.00001))*sin(r*18.0-time*3.0)*fieldRadius*.018*mask;}vec3 col=texture2D(lensView,clamp(uv,vec2(0.001),vec2(0.999))).rgb;float edge=smoothstep(0.82,1.0,d);col*=1.0-edge*0.13;gl_FragColor=vec4(col,visible);}`;
+    Effect.ShadersStore.ksLensFragmentShader = `precision highp float;varying vec2 vUV;uniform sampler2D lensView;uniform float visible,time,fieldRadius;uniform vec2 fieldCenter;void main(){float d=length(vUV-0.5)*2.0;if(d>1.0||visible<0.01)discard;vec2 uv=vUV;if(fieldRadius>0.0001){vec2 delta=uv-fieldCenter;float r=length(delta)/max(.001,fieldRadius);float mask=(1.0-smoothstep(.6,1.0,r))*smoothstep(.08,.28,r)*step(.001,fieldRadius);uv+=vec2(-delta.y,delta.x)*sin(time*2.0+r*8.0)*.095*mask;uv+=normalize(delta+vec2(.00001))*sin(r*18.0-time*3.0)*fieldRadius*.018*mask;}vec2 edgeShift=(vUV-.5)*smoothstep(.76,1.0,d)*.0012;vec3 col=texture2D(lensView,clamp(uv,vec2(0.001),vec2(0.999))).rgb;col.r=texture2D(lensView,clamp(uv+edgeShift,vec2(0.001),vec2(0.999))).r;col.b=texture2D(lensView,clamp(uv-edgeShift,vec2(0.001),vec2(0.999))).b;float edge=smoothstep(0.82,1.0,d);col*=1.0-edge*0.13;gl_FragColor=vec4(col,visible);}`;
     this.lensShader = new ShaderMaterial(
       "lens-compositor",
       this.overlay,
@@ -470,29 +478,9 @@ export class World {
     return m;
   }
   async load(onProgress: (n: number) => void) {
-    this.rigRecipes = await fetch(assetUrl("/assets/rigs/rigs.json")).then(
-      (r) => r.json(),
-    );
-    await Promise.all(
-      Object.values(this.rigRecipes)
-        .flatMap((r: any) => r.layers)
-        .map(async (l: any) => {
-          this.textures[l.url] = await new Promise<Texture>(
-            (resolve, reject) => {
-              const t = new Texture(
-                assetUrl(l.url),
-                this.scene,
-                false,
-                true,
-                Texture.TRILINEAR_SAMPLINGMODE,
-                () => resolve(t),
-                (_, e) => reject(e),
-              );
-              t.hasAlpha = true;
-            },
-          );
-        }),
-    );
+    // Original cards remain portraits. The local 3D candidate no longer needs
+    // obsolete joint sprites. AI reconstruction has a separate visual gate.
+    this.rigRecipes = {};
     const woodland = await new Promise<Texture>((resolve, reject) => {
       const t = new Texture(
         assetUrl("/assets/materials/woodland-panorama-v1.png"),
@@ -701,6 +689,8 @@ export class World {
     });
   }
   setup(level: any, loadout: any, core: any, menu = false) {
+    this.lastShotNotice = null;
+    this.lastMarkedShot = null;
     this.cancelBulletCam();
     this.bulletRecord = null;
     for (const m of this.paintProjectiles.values()) m.dispose();
@@ -710,7 +700,7 @@ export class World {
     this.menu = menu;
     this.yaw = 0;
     this.pitch = Math.atan2(0.88 - 1.5, level.distanceM);
-    this.magnification = loadout.optic === "reflex" ? 1 : Math.min(2, loadout.maxMagnification);
+    this.magnification = loadout.optic === "reflex" ? 1 : level.mode === "paintball" ? clamp(Number(this.opticMemory[loadout.id]) || 4, 2, loadout.maxMagnification) : Math.min(2, loadout.maxMagnification);
     this.displayMagnification = this.magnification;
     this.recoil = 0;
     this.ads = 0;
@@ -725,6 +715,8 @@ export class World {
     this.scopeCamera.minZ = Math.max(0.1, level.distanceM * 0.04);
     this.bulbs = [];
     this.farmVehicles = [];
+    this.atmosphere?.dispose();
+    this.atmosphere = null;
     this.environment.dispose(false, false);
     const retained = new Set<any>([
       ...Object.values(this.textures),
@@ -748,6 +740,7 @@ export class World {
     this.particles = [];
     this.buildingEnvironment = true;
     this.buildEnvironment(level);
+    this.atmosphere = setupAtmosphere(this, level);
     this.buildingEnvironment = false;
     Object.values(this.guns).forEach((g) => g.setEnabled(false));
     this.gun = this.guns[loadout.family] || this.guns.airgun;
@@ -767,7 +760,7 @@ export class World {
     this.scene.clearColor = indoor
       ? new Color4(0.29, 0.24, 0.18, 1)
       : new Color4(0.65, 0.79, 0.86, 1);
-    this.scene.fogDensity = indoor ? 0 : level.id >= 9 ? 0.00008 : 0.00016;
+    this.scene.fogDensity = indoor ? 0 : level.id >= 9 ? 0.00022 : 0.00032;
     this.sun.intensity = level.id === 2 ? 1.65 : indoor ? 1.3 : 1.25;
     this.sun.diffuse = C(level.id === 9 ? "#ffce98" : "#ffe1b1");
     if (level.mode === "paintball") {
@@ -1406,11 +1399,7 @@ export class World {
       root.position.set(t.baseX, 1.47, this.level.distanceM - 0.12);
       const perchY = (FOOT_ANCHORS[t.code][0] / 760 - 0.5) * 1.62,
         cardY = (FOOT_ANCHORS[t.code][1] / 760 - 0.5) * 1.62;
-      const bird = MeshBuilder.CreatePlane(
-        t.id + "-canonical",
-        { width: 1.28, height: 1.62, sideOrientation: Mesh.DOUBLESIDE },
-        this.scene,
-      );
+      const bird = new Mesh(t.id + "-legacy-anchor", this.scene);
       bird.parent = root;
       bird.position.y = perchY;
       const m = new StandardMaterial(t.id + "-image", this.scene);
@@ -1620,7 +1609,7 @@ export class World {
       halo.setEnabled(false);
       for (const mesh of station.getChildMeshes())
         this.shadow.addShadowCaster(mesh);
-      this.shadow.addShadowCaster(bird);
+      for (const mesh of rig.meshes) if (!mesh.metadata?.detail) this.shadow.addShadowCaster(mesh);
       this.actors.push({
         id: t.id,
         code: t.code,
@@ -1952,7 +1941,7 @@ export class World {
   setAds(value: boolean) {
     this.cancelBulletCam();
     this.clampAim();
-    if (value && !this.ads) this.resetZoomForADS();
+    if (value && !this.ads && this.level?.mode !== "paintball") this.resetZoomForADS();
     this.ads = value ? 1 : 0;
     if (value) this.displayMagnification = this.magnification;
     this.resize();
@@ -1971,6 +1960,10 @@ export class World {
       this.minZoom,
       loadout.maxMagnification,
     );
+    if (this.level?.mode === "paintball") {
+      this.opticMemory[loadout.id] = this.magnification;
+      try { localStorage.setItem("ks-optics-v1", JSON.stringify(this.opticMemory)); } catch {}
+    }
   }
   zoomBy(factor: number) {
     this.setZoom(this.magnification * factor);
@@ -2317,6 +2310,25 @@ export class World {
       this.onReaction?.("bullet-flight");
     }
   }
+  recordImpact() {
+    const s=this.core?.lastShot;
+    if(!s?.resolved||this.lastMarkedShot===s)return;
+    this.lastMarkedShot=s;
+    this.lastShotNotice={result:s.result,debrief:s.debrief,arrivedAt:this.core.time};
+    const actor=this.actors.find(a=>a.id===s.result.targetId),p=new Vector3(s.point.x,s.point.y,s.point.z);
+    if(s.result.kind==="target"&&actor){
+      if(this.level.mode==="paintball") paintHen(this.scene,actor.root,p);
+      else if(this.level.mode!=="balloons") markPaperHole(this.scene,actor.target,s.debrief?.offsetX??0,s.debrief?.offsetY??0,this.level.targetDiameterM);
+    }else if(this.level.mode==="paintball"&&s.result.kind==="miss"){
+      let lo=1,hi=2;for(let i=0;i<18;i++){const f=(lo+hi)/2;if(shotPointAt(s,f).y>0)lo=f;else hi=f;}
+      const hit=shotPointAt(s,hi);paintGround(this.scene,this.environment,new Vector3(hit.x,0,hit.z));
+    }
+  }
+  incomingPaintImpact(point:any,covered=false) {
+    if(this.level?.mode!=="paintball")return;
+    const p=new Vector3(point?.x??0,point?.y??.8,point?.z??1.4);
+    if(covered)paintCover(this.scene,this.environment,p);else paintGround(this.scene,this.environment,new Vector3(p.x,0,Math.max(1,p.z)),"#e59e38");
+  }
   ejectCasing() {
     if (!this.gun) return;
     const mesh = MeshBuilder.CreateCylinder(
@@ -2405,62 +2417,89 @@ export class World {
           )[t.code];
     const name = "impact-fragments-" + t.code + "-" + this.level.mode;
     let material = this.scene.getMaterialByName(name) as PBRMaterial;
-    if (!material) material = this.mat(name, color, 0, 0.4);
+    if (!material) {
+      material = this.mat(name, color, 0, this.level.mode === "paintball" ? 0.22 : 0.64);
+      material.clearCoat.isEnabled = true;
+      material.clearCoat.intensity = this.level.mode === "paintball" ? 0.75 : 0.18;
+      material.metadata = { original: true, surface: this.level.mode === "paintball" ? "wet-paint" : "torn-latex" };
+    }
+    const radius = this.level.targetDiameterM * 0.5;
+    // Closed, curled latex strips have real thickness, a bent spine and torn edges.
+    const latexStrip = (i: number) => {
+      const mesh = new Mesh("curled-torn-latex-" + i, this.scene);
+      const positions: number[] = [], indices: number[] = [], normals: number[] = [];
+      const rows = 7, columns = 4, layerSize = (rows + 1) * (columns + 1);
+      const length = radius * (0.25 + (i % 4) * 0.035), width = radius * (0.105 + (i % 3) * 0.027);
+      const thickness = Math.max(0.0015, radius * 0.004);
+      for (let layer = 0; layer < 2; layer++) for (let y = 0; y <= rows; y++) {
+        const v = y / rows, curl = v * 3.8 - 1.2;
+        for (let x = 0; x <= columns; x++) {
+          const u = x / columns, edge = Math.abs(u - 0.5) * 2;
+          const taper = 0.48 + 0.52 * Math.sin(Math.PI * (0.1 + v * 0.8));
+          const tear = 1 + edge * Math.sin(y * 2.71 + i * 1.9) * 0.21;
+          positions.push((u - 0.5) * width * taper * tear, Math.sin(curl) * length * 0.44,
+            (1 - Math.cos(curl)) * length * 0.26 + edge * edge * width * 0.24 + (layer ? thickness : -thickness));
+        }
+      }
+      const quad = (a: number, b: number, c: number, d: number) => indices.push(a, b, c, a, c, d);
+      for (let y = 0; y < rows; y++) for (let x = 0; x < columns; x++) {
+        const a = y * (columns + 1) + x, b = a + 1, d = a + columns + 1, c = d + 1;
+        quad(a, d, c, b); quad(a + layerSize, b + layerSize, c + layerSize, d + layerSize);
+      }
+      const edgeLoop: number[] = [];
+      for (let x = 0; x <= columns; x++) edgeLoop.push(x);
+      for (let y = 1; y <= rows; y++) edgeLoop.push(y * (columns + 1) + columns);
+      for (let x = columns - 1; x >= 0; x--) edgeLoop.push(rows * (columns + 1) + x);
+      for (let y = rows - 1; y > 0; y--) edgeLoop.push(y * (columns + 1));
+      for (let j = 0; j < edgeLoop.length; j++) {
+        const a = edgeLoop[j], b = edgeLoop[(j + 1) % edgeLoop.length];
+        quad(a, b, b + layerSize, a + layerSize);
+      }
+      VertexData.ComputeNormals(positions, indices, normals);
+      const data = new VertexData(); data.positions = positions; data.indices = indices; data.normals = normals;
+      data.applyToMesh(mesh);
+      mesh.metadata = { original: true, closedGeometry: true, effect: "elastic-latex-recoil" };
+      return mesh;
+    };
     for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2,
+      const a = i * 2.39996323,
         paint = this.level.mode === "paintball";
       const mesh = paint
         ? MeshBuilder.CreateSphere(
             "paint-impact-droplet",
-            { diameter: 0.045 + (i % 3) * 0.008, segments: 5 },
+            { diameter: 0.019 + (i % 4) * 0.008, segments: 6 },
             this.scene,
           )
-        : MeshBuilder.CreatePlane(
-            "burst-latex-fragment",
-            {
-              width: 0.06 + (i % 3) * 0.02,
-              height: 0.05,
-              sideOrientation: Mesh.DOUBLESIDE,
-            },
-            this.scene,
-          );
+        : latexStrip(i);
       mesh.material = material;
       mesh.position.set(t.x, t.y, this.level.distanceM - 0.13);
-      mesh.rotation.z = a;
+      const depth = ((i * 7) % 16) / 15 * 1.5 - 0.75, radial = Math.sqrt(1 - depth * depth);
+      const direction = new Vector3(Math.cos(a) * radial, Math.sin(a) * radial, depth);
+      mesh.position.addInPlace(direction.scale(paint ? 0.025 : radius * 0.53));
+      mesh.rotation.set(a * 0.61, a * 1.23, a);
+      if (paint) { mesh.scaling.set(0.8, 1.5 + (i % 3) * 0.2, 0.8); mesh.metadata = { original: true, effect: "wet-paint-droplet" }; }
       mesh.isPickable = false;
       this.particles.push({
         mesh,
-        velocity: new Vector3(
-          Math.cos(a) * (paint ? 0.6 : 1.0),
-          Math.sin(a) * (paint ? 0.6 : 0.9) + 0.25,
-          -0.2 - (i % 3) * 0.12,
-        ),
+        velocity: direction.scale(paint ? 0.65 + (i % 4) * 0.16 : 1.25 + (i % 5) * 0.13).add(new Vector3(0, 0.3, paint ? -0.3 : -0.1)),
         age: 0,
-        life: paint ? 0.8 : 1.25,
-        spin: ((i % 3) - 1) * 6,
+        life: paint ? 0.7 + (i % 3) * 0.1 : 1.5 + (i % 4) * 0.15,
+        spin: (i % 2 ? -1 : 1) * (3 + (i % 5)),
       });
     }
     if (this.level.mode === "balloons") {
-      const ring = MeshBuilder.CreateTorus(
-        "balloon-pressure-wave",
-        {
-          diameter: this.level.targetDiameterM,
-          thickness: 0.015,
-          tessellation: 32,
-        },
-        this.scene,
-      );
-      ring.position.set(t.x, t.y, this.level.distanceM);
-      ring.rotation.x = Math.PI / 2;
-      ring.material = material;
-      ring.isPickable = false;
+      const knot = MeshBuilder.CreateCylinder("burst-latex-tied-neck", { height: radius * 0.13, diameterTop: radius * 0.045, diameterBottom: radius * 0.11, tessellation: 10 }, this.scene);
+      knot.position.set(t.x, t.y - radius * 1.18, this.level.distanceM - 0.13);
+      knot.rotation.z = 0.35;
+      knot.material = material;
+      knot.isPickable = false;
+      knot.metadata = { original: true, closedGeometry: true, effect: "torn-balloon-neck" };
       this.particles.push({
-        mesh: ring,
-        velocity: Vector3.Zero(),
+        mesh: knot,
+        velocity: new Vector3(0.08, -0.12, -0.1),
         age: 0,
-        life: 0.27,
-        spin: 0,
-        pressure: true,
+        life: 2.1,
+        spin: 1.7,
       });
     }
   }
@@ -2497,17 +2536,23 @@ export class World {
     const running = !this.core.paused && !this.cinematic;
     if (this.detailRoot && this.detailRoot.isEnabled() === this.low)
       this.detailRoot.setEnabled(!this.low);
+    const coverY = this.core.covered
+      ? this.positionOrigin.y - (this.ads ? 0.16 : 0.38)
+      : this.positionOrigin.y;
+    const previousEyeY = this.camera.position.y;
+    this.camera.position.y +=
+      (coverY - this.camera.position.y) * (1 - Math.exp(-dt * 12));
+    // Retain the aimed point on the target plane during a stance/ADS change.
+    this.pitch = Math.atan(Math.tan(this.pitch) +
+      (previousEyeY - this.camera.position.y) * Math.cos(this.yaw) /
+      Math.max(1, this.level.distanceM - this.camera.position.z));
     const sway = this.core.aimSway();
     const dir = new Vector3(
       Math.sin(this.yaw + sway.x) * Math.cos(this.pitch + sway.y),
       Math.sin(this.pitch + sway.y),
       Math.cos(this.yaw + sway.x) * Math.cos(this.pitch + sway.y),
     );
-    const coverY = this.core.covered
-      ? Math.min(0.64, this.positionOrigin.y - 0.55)
-      : this.positionOrigin.y;
-    this.camera.position.y +=
-      (coverY - this.camera.position.y) * (1 - Math.exp(-dt * 12));
+    this.atmosphere?.update(running ? dt : 0);
     this.displayMagnification +=
       (this.magnification - this.displayMagnification) *
       (1 - Math.exp(-dt * 10));
@@ -2584,12 +2629,13 @@ export class World {
       }
       this.recoil = Math.max(0, this.recoil - dt * 6);
       const breath = Math.sin(this.core.time * 1.57) * 0.0025;
+      const peripheralWeapon = this.ads && !this.closedEye && this.level.id !== 1;
       this.gun.position.set(
-        this.ads ? 0.02 : 0.31,
-        this.ads ? -0.19 : -0.3 + breath,
-        0.8 - this.recoil * 0.06,
+        peripheralWeapon ? 0.47 : this.ads ? 0.02 : 0.31,
+        peripheralWeapon ? -0.23 + breath : this.ads ? -0.19 : -0.3 + breath,
+        (peripheralWeapon ? 0.64 : 0.8) - this.recoil * 0.06,
       );
-      this.gun.rotation.set(this.recoil * 0.04, -0.05, -0.025);
+      this.gun.rotation.set(this.recoil * 0.04, peripheralWeapon ? -0.43 : -0.05, -0.025);
       this.gun.scaling.setAll(0.7);
     }
     const grounded = groundMotions(this.core.targets, this.core.time);
@@ -2610,10 +2656,11 @@ export class World {
         this.core.counter.phase === "warning";
       for (const n of a.root.getChildTransformNodes())
         if (n.metadata?.counterMarker) n.setEnabled(counter);
-      a.rig.root.setEnabled(!this.low);
-      a.bird.setEnabled(this.low);
+      a.rig.root.setEnabled(true);
+      a.rig.setLowDetail(this.low);
+      a.bird.setEnabled(false);
       if (!t.solved && this.level.mode !== "balloons") {
-        a.rig.root.scaling.x = 1;
+        a.rig.setFacing(0,0,dt);
         a.bird.scaling.x = 1;
       }
       a.root.position.set(t.x, 1.47, this.level.distanceM - 0.12);
@@ -2639,7 +2686,7 @@ export class World {
           speed,
           t.stepPhase,
         );
-        a.rig.root.scaling.x = (t.facing ?? 1) * (t.turnScale ?? 1);
+        a.rig.setFacing(t.facing ?? 1,speed,dt);
         a.bird.scaling.x = t.facing ?? 1;
         if (t.penaltyUntil)
           a.root.position.y +=
@@ -2677,7 +2724,7 @@ export class World {
         );
         a.root.rotation.z = t.aiming ? -0.025 : Math.sin(time * 1.6) * 0.012;
         a.rig.animate(time, t.solved ? "look" : t.aiming ? "fighter" : "idle");
-        a.rig.root.scaling.x = t.facing ?? 1;
+        a.rig.setFacing(0,0,dt);
         a.bird.scaling.x = t.facing ?? 1;
         a.targetRoot.setEnabled(!t.solved);
         a.halo.setEnabled(false);
@@ -2720,8 +2767,7 @@ export class World {
           pose.stepPhase,
         );
         if (Math.abs(pose.speed) > 0.03)
-          a.rig.root.scaling.x = Math.sign(pose.speed);
-        a.bird.scaling.x = a.rig.root.scaling.x;
+          a.rig.setFacing(Math.sign(pose.speed),pose.speed,dt);
         if (t.penaltyUntil)
           a.root.position.y +=
             Math.sin((1 - t.penaltyUntil / 1.8) * Math.PI) * 0.65;

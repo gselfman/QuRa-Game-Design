@@ -1,4 +1,7 @@
 import { getLocale } from "./i18n";
+import { fieldReticle } from "./reticle-v052.mjs";
+import { shotAdvice } from "./shot-advice.mjs";
+import { fieldText, threatText } from "./field-copy-v052";
 import { controlIcon } from "./control-icons";
 import {
   CONTRACTS,
@@ -107,6 +110,7 @@ export class ExpeditionUI {
     bulletCam: true,
     music: true,
     musicVolume: 28,
+    physiologyVolume: 85,
   };
   daily: any = null;
   pendingDaily: any = null;
@@ -141,6 +145,7 @@ export class ExpeditionUI {
     this.prefs.musicVolume = Number.isFinite(Number(this.prefs.musicVolume))
       ? Math.max(0, Math.min(100, Number(this.prefs.musicVolume)))
       : 28;
+    this.prefs.physiologyVolume = Number.isFinite(Number(this.prefs.physiologyVolume)) ? Math.max(0, Math.min(100, Number(this.prefs.physiologyVolume))) : 85;
     this.prefs.music = this.prefs.music !== false;
     this.prefs.bulletCam = this.prefs.bulletCam !== false;
     document.documentElement.style.setProperty(
@@ -183,12 +188,17 @@ export class ExpeditionUI {
       );
     q("settings").querySelector(".settings-card")!.insertAdjacentHTML(
       "beforeend",
+      '<label data-i18n-ignore="true"><span id="physiology-label"></span><input id="setting-physiology-volume" type="range" min="0" max="100"></label>',
+    );
+    q("settings").querySelector(".settings-card")!.insertAdjacentHTML(
+      "beforeend",
       `<div class="controls-reference"><h3>Управление</h3><div><kbd data-i18n-ignore="true">⇧ Shift</kbd><span>Удерживайте · задержать дыхание</span></div><div><kbd data-i18n-ignore="true">Q / RMB</kbd><span>ПРИЦЕЛ</span></div><div><kbd data-i18n-ignore="true">Space</kbd><span>ВЫСТРЕЛ</span></div><div><kbd data-i18n-ignore="true">C</kbd><span>УКРЫТИЕ</span></div><div><kbd data-i18n-ignore="true">R</kbd><span>ПЕРЕЗАРЯДКА</span></div><div><kbd data-i18n-ignore="true">F</kbd><span>ОБЗОР</span></div><p>Колесо — зум</p></div>`,
     );
     q("hud").insertAdjacentHTML(
       "beforeend",
       `<div id="scope-surround" class="hidden"></div><div class="field-instruments" id="field-instruments"><div class="instrument-heading"><span>Q / FIELD INSTRUMENTS</span><b id="run-dollars">$ 0</b></div><div class="wind-reader"><svg viewBox="0 0 64 64" class="anemometer" aria-hidden="true"><circle cx="32" cy="32" r="27"/><g id="wind-rotor"><path d="M32 32 32 10M32 32l19 11M32 32 13 43"/><circle cx="32" cy="10" r="7"/><circle cx="51" cy="43" r="7"/><circle cx="13" cy="43" r="7"/></g><circle cx="32" cy="32" r="4"/></svg><div><small>ВЕТЕР</small><strong id="wind-speed">— м/с</strong><span id="wind-bearing">По флажку</span></div></div><div class="range-reader"><span>ДАЛЬНОСТЬ</span><strong id="range-distance">— м</strong></div><div id="correction-readout">Поправки — по сетке MIL</div></div><div id="timing-window"><i></i><span>ВЫДОХ · МЕЖДУ УДАРАМИ</span></div><div class="duel-status hidden" id="duel-status"><b id="player-health">● ● ●</b><span id="incoming-warning">Ищите блики оптики</span></div><div class="duel-controls" id="duel-controls"><button id="cover-action" aria-label="Удерживайте C · укрытие" title="Удерживайте C · укрытие">${controlIcon("cover")}<span>УКРЫТИЕ</span><kbd class="key-hint" data-i18n-ignore="true">C</kbd></button><button id="reload-action" aria-label="Перезарядка · R">${controlIcon("reload")}<span id="reload-label">ПЕРЕЗАРЯДКА</span><kbd class="key-hint" data-i18n-ignore="true">R</kbd></button><button id="lure-action" aria-label="Приманка · G">${controlIcon("lure")}<span>ПРИМАНКА</span><kbd class="key-hint" data-i18n-ignore="true">G</kbd></button></div><div id="cover-shade"></div><div id="paint-hit-screen"></div><div id="bullet-cinematic" class="hidden"><span id="flight-phase">Q / FLIGHT CAMERA</span><div class="flight-result"><b id="flight-verdict">ПОЛЁТ ПУЛИ</b><small id="flight-correction"></small></div><button id="skip-bullet" aria-label="Пропустить">${controlIcon("skip")}<span>Пропустить</span><kbd data-i18n-ignore="true">B</kbd></button></div>`,
     );
+    q("hud").insertAdjacentHTML("beforeend", '<div id="shot-coach" class="hidden" data-i18n-ignore="true" role="status" aria-live="polite"></div>');
     q("scope-housing").insertAdjacentHTML(
       "beforeend",
       '<svg id="mil-reticle" aria-hidden="true"></svg>',
@@ -245,6 +255,10 @@ export class ExpeditionUI {
       this.renderVision();
     };
     addEventListener("languagechanged", () => this.renderVision());
+    const renderPhysiology=()=>{ q("physiology-label").innerHTML=fieldText(0)+'<small>'+fieldText(1)+'</small>'; q("setting-physiology-volume").setAttribute("aria-label",fieldText(0)); };
+    addEventListener("languagechanged",renderPhysiology);
+    renderPhysiology();
+    q("setting-physiology-volume").addEventListener("input",(e)=>{this.prefs.physiologyVolume=Number((e.target as HTMLInputElement).value);this.savePrefs();});
     this.renderVision();
     q("setting-music").addEventListener("change", (e) => {
       this.prefs.music = (e.target as HTMLInputElement).checked;
@@ -332,6 +346,8 @@ export class ExpeditionUI {
     const a = this.bridge.audio;
     a.setMusicEnabled(this.prefs.music);
     a.setMusicVolume(this.prefs.musicVolume / 100);
+    a.setPhysiologyVolume(this.prefs.physiologyVolume / 100);
+    (q("setting-physiology-volume") as HTMLInputElement).value=String(this.prefs.physiologyVolume);
     const w = this.bridge.world();
     if (w) w.bulletFollowEnabled = this.prefs.bulletCam;
     (q("setting-music") as HTMLInputElement).checked = this.prefs.music;
@@ -341,6 +357,7 @@ export class ExpeditionUI {
     (q("setting-bulletcam") as HTMLInputElement).checked = this.prefs.bulletCam;
   }
   renderVision() {
+    const world=this.bridge.world();if(world)world.closedEye=this.prefs.closedEye;
     const labels: any = {
       ru: ["Обзор в прицеле", "Оба глаза открыты", "Второй глаз закрыт"],
       en: ["Scope vision", "Both eyes open", "One eye closed"],
@@ -706,6 +723,11 @@ export class ExpeditionUI {
       "hidden",
       !this.prefs.closedEye || !w.ads || c.level.id === 1 || !!w.cinematic,
     );
+    const notice=w.lastShotNotice;
+    const coach=q("shot-coach");
+    const showCoach=!!notice&&!w.cinematic&&c.time-notice.arrivedAt<8;
+    coach.classList.toggle("hidden",!showCoach);
+    if(showCoach)coach.textContent=shotAdvice(notice,getLocale());
     const b = c.ballistics(),
       gear = c.equipment || {},
       paint = c.level.mode === "paintball";
@@ -745,13 +767,9 @@ export class ExpeditionUI {
     q("player-health").textContent =
       "● ".repeat(Math.max(0, c.playerHealth)) +
       "○ ".repeat(3 - Math.max(0, c.playerHealth));
-    q("incoming-warning").textContent = c.incoming.length
-      ? "КРАСКА ЛЕТИТ — В УКРЫТИЕ!"
-      : c.reloadRemaining > 0
-        ? "Перезаряжаем…"
-        : c.covered
-          ? "Вы в укрытии. Наблюдайте за сигналами."
-          : "Ищите блики оптики";
+    q("incoming-warning").textContent = threatText(c,w.yaw);
+    q("incoming-warning").setAttribute("data-i18n-ignore","true");
+    q("duel-status").classList.toggle("acquiring",!!c.paintThreat&&!c.covered);
     q("duel-status").classList.toggle("danger", c.incoming.length > 0);
     q("cover-action").classList.toggle("active", c.covered);
     q("cover-shade").classList.toggle("active", c.covered);
@@ -828,45 +846,17 @@ export class ExpeditionUI {
       !!gear.optic,
       w.canvas.clientHeight,
       w.camera.fov,
+      b.distanceM,
+      b.flightTimeS.toFixed(2),
+      getLocale(),
     ].join(":");
     if (stamp === this.reticleStamp) return;
     this.reticleStamp = stamp;
-    const fov = scopeFov(
-        w.camera.fov,
-        w.canvas.clientHeight || innerHeight,
-        d,
-        mag,
-      ),
-      px = (d / (2 * Math.tan(fov / 2))) * 0.001,
-      mid = d / 2;
-    // Keep true angular positions; only reduce display density at low zoom.
-    const tickStep = Math.max(1, Math.ceil(3 / (0.5 * px))),
-      labelStep =
-        [1, 2, 4, 8, 10, 20, 40].find((step) => step * 0.5 * px >= 18) || 40;
-    let ticks = "";
-    for (let n = -20; n <= 20; n++) {
-      if (!n || mag <= 4) continue;
-      const pos = n * 0.5 * px;
-      if (Math.abs(pos) > d * 0.42) continue;
-      const labelled = n % labelStep === 0;
-      if (n % tickStep !== 0 && !labelled) continue;
-      const size = n % 2 === 0 ? 5 : 3;
-      ticks += `<path d="M${mid + pos} ${mid - size}v${size * 2}M${mid - size} ${mid + pos}h${size * 2}"/>`;
-      if (labelled)
-        ticks += `<text x="${mid + pos + 2}" y="${mid + 14}">${Math.abs(n * 0.5)}</text><text x="${mid + 9}" y="${mid + pos + 3}">${Math.abs(n * 0.5)}</text>`;
-    }
-    const drift = (b.driftM / b.distanceM) * 1000 * px,
-      drop = (b.dropM / b.distanceM) * 1000 * px;
-    let ghost = "";
-    if (
-      gear.optic &&
-      gear.rangefinder &&
-      gear.anemometer &&
-      Math.hypot(drift, drop) < d * 0.42
-    )
-      ghost = `<circle class="impact-ghost" cx="${mid + drift}" cy="${mid + drop}" r="5"/><path class="impact-trace" d="M${mid} ${mid}Q${mid + drift * 0.3} ${mid + drop * 0.15} ${mid + drift} ${mid + drop}"/>`;
-    q("mil-reticle").setAttribute("viewBox", `0 0 ${d} ${d}`);
-    q("mil-reticle").innerHTML =
-      `<g class="mil-ticks">${ticks}</g>${ghost}<text class="mil-label" x="${mid}" y="${d * 0.83}" text-anchor="middle">MIL / ${gear.optic ? "BALLISTIC ASSIST" : "MANUAL"}</text>`;
+    const fov=scopeFov(w.camera.fov,w.canvas.clientHeight||innerHeight,d,mag);
+    const result=fieldReticle({diameter:d,fov,distanceM:b.distanceM,flightTimeS:b.flightTimeS,windCoupling:this.bridge.core().level.mode==='paintball'?.35:.23,driftM:b.driftM,dropM:b.dropM,assist:!!(gear.optic&&gear.rangefinder&&gear.anemometer),unit:getLocale()==='ru'?'м':getLocale()==='zh'?'米':'m'});
+    q("mil-reticle").setAttribute("viewBox",`0 0 ${d} ${d}`);
+    q("mil-reticle").innerHTML=result.svg;
+    q("mil-reticle").dataset.metreStep=String(result.metreStep);
+    q("mil-reticle").dataset.range=String(b.distanceM);
   }
 }

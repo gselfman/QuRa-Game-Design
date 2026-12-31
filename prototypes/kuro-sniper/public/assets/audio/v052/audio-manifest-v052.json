@@ -1,0 +1,52 @@
+{
+  "version": "0.5.2",
+  "source": "Original OpenAI Sound generation for QuRa: three healthy, irritated domestic hen reactions with silence between; no borrowed recordings or protected music.",
+  "originalWAVAndMatchingContinuationSavedPrivately": true,
+  "subjectiveListening": "unverified: the tool explicitly reports that this model cannot receive audio input; duration, levels, decoding and event routing are measured.",
+  "files": [
+    {
+      "file": "hen-complaint-1.wav",
+      "source": "music-12s-9472fa80b1fb.wav",
+      "sourceStartS": 0,
+      "durationS": 2.7,
+      "bytes": 238218,
+      "sha256": "85594bb6014c70a86e3556e42e7bb8e50e513960399a292610dc25e0bbbfd1dc",
+      "peak": 0.53692626953125,
+      "rms": 0.06417628394410714,
+      "edit": "Cut the requested isolated performance;110Hzhighpass/9.5kHzlowpass, loudness normalization and4ms/35msfades. No pitch shifting in asset."
+    },
+    {
+      "file": "hen-complaint-2.wav",
+      "source": "music-12s-9472fa80b1fb.wav",
+      "sourceStartS": 4,
+      "durationS": 2.7,
+      "bytes": 238218,
+      "sha256": "cf214eb59fb832534376444227ff81e0f144d4193b3f045aec19ad4a09a7ab0e",
+      "peak": 0.74908447265625,
+      "rms": 0.06430055558537726,
+      "edit": "Cut the requested isolated performance;110Hzhighpass/9.5kHzlowpass, loudness normalization and4ms/35msfades. No pitch shifting in asset."
+    },
+    {
+      "file": "hen-complaint-3.wav",
+      "source": "music-12s-9472fa80b1fb.wav",
+      "sourceStartS": 8,
+      "durationS": 2.7,
+      "bytes": 238218,
+      "sha256": "2c49e6fbf419ae430e37cdefee9b7190975b3941d12c3e9209ec9303186fa95d",
+      "peak": 0.748748779296875,
+      "rms": 0.07132232919839562,
+      "edit": "Cut the requested isolated performance;110Hzhighpass/9.5kHzlowpass, loudness normalization and4ms/35msfades. No pitch shifting in asset."
+    },
+    {
+      "file": "hen-idle.wav",
+      "source": "music-12s-9472fa80b1fb.wav",
+      "sourceStartS": 1.05,
+      "durationS": 1.4,
+      "bytes": 123558,
+      "sha256": "5e99f0365368a65c1b5a16377c593309ac3e1c75ed5a3713926a8b7aa6abd5e9",
+      "peak": 0.362396240234375,
+      "rms": 0.06820783046720467,
+      "edit": "Cut the requested isolated performance;110Hzhighpass/9.5kHzlowpass, loudness normalization and4ms/35msfades. No pitch shifting in asset."
+    }
+  ]
+}

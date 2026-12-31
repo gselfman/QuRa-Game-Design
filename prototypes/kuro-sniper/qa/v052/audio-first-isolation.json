@@ -1,0 +1,32 @@
+{
+  "base": "http://127.0.0.1:5195/",
+  "checks": [
+    {
+      "name": "new hen reactions and physiology bus unlock and decode",
+      "passed": true,
+      "result": {
+        "state": "running",
+        "files": [
+          "hen-idle",
+          "hen-complaint-2",
+          "hen-complaint-3",
+          "hen-complaint-1"
+        ],
+        "physiologyBus": true,
+        "physiologyVolume": 0.85,
+        "failures": [],
+        "durations": [
+          2.7,
+          2.7,
+          2.7
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "subjectiveListening": "unverified: Sound audition explicitly reports that this model cannot receive audio input",
+  "syntheticContext": true,
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(dynamics.newMuted.tailRMS<.00001)\n"
+}

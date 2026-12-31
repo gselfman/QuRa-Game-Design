@@ -1,0 +1,582 @@
+{
+  "base": "http://127.0.0.1:5195/",
+  "levels": [
+    {
+      "level": 3,
+      "props": [
+        {
+          "type": "tractor",
+          "position": [
+            -5.8,
+            0,
+            14
+          ],
+          "parked": true,
+          "meshes": 20,
+          "batches": 14
+        },
+        {
+          "type": "cart",
+          "position": [
+            4.7,
+            0,
+            10.5
+          ],
+          "parked": true,
+          "meshes": 5,
+          "batches": 5
+        },
+        {
+          "type": "haystack",
+          "position": [
+            5.7,
+            0,
+            14.5
+          ],
+          "parked": true,
+          "meshes": 1,
+          "batches": 1
+        }
+      ],
+      "activeVehicles": 0,
+      "wheelJoints": 4,
+      "clothJoints": 1,
+      "staticBatches": 20,
+      "originalStaticParts": 241,
+      "atmosphericQuads": 10,
+      "effectQuads": 13,
+      "atmosphere": {
+        "atmosphere": true,
+        "version": "0.5.2",
+        "quads": 10,
+        "mistQuads": 4,
+        "lowDetailQuads": 0,
+        "centralFiringCorridorClear": true,
+        "modifiesGlobalFog": false
+      },
+      "blocked": [],
+      "hayPhoto": "/assets/materials/dry-hay-v1.png"
+    },
+    {
+      "level": 4,
+      "props": [
+        {
+          "type": "tractor",
+          "position": [
+            -6.959335401051068,
+            0.0017582688978009355,
+            18
+          ],
+          "parked": false,
+          "meshes": 20,
+          "batches": 14
+        },
+        {
+          "type": "cart",
+          "position": [
+            5.6,
+            0,
+            12.5
+          ],
+          "parked": true,
+          "meshes": 7,
+          "batches": 5
+        },
+        {
+          "type": "haystack",
+          "position": [
+            -5.3,
+            0,
+            9.5
+          ],
+          "parked": true,
+          "meshes": 1,
+          "batches": 1
+        }
+      ],
+      "activeVehicles": 1,
+      "wheelJoints": 4,
+      "clothJoints": 1,
+      "staticBatches": 20,
+      "originalStaticParts": 237,
+      "atmosphericQuads": 10,
+      "effectQuads": 18,
+      "atmosphere": {
+        "atmosphere": true,
+        "version": "0.5.2",
+        "quads": 10,
+        "mistQuads": 4,
+        "lowDetailQuads": 0,
+        "centralFiringCorridorClear": true,
+        "modifiesGlobalFog": false
+      },
+      "blocked": [],
+      "hayPhoto": "/assets/materials/dry-hay-v1.png"
+    },
+    {
+      "level": 5,
+      "props": [
+        {
+          "type": "tractor",
+          "position": [
+            -9.322251962176969,
+            -0.003894293189245595,
+            22
+          ],
+          "parked": false,
+          "meshes": 20,
+          "batches": 14
+        },
+        {
+          "type": "cart",
+          "position": [
+            5.2,
+            0,
+            11.5
+          ],
+          "parked": true,
+          "meshes": 5,
+          "batches": 5
+        },
+        {
+          "type": "haystack",
+          "position": [
+            -5.8,
+            0,
+            10.5
+          ],
+          "parked": true,
+          "meshes": 1,
+          "batches": 1
+        }
+      ],
+      "activeVehicles": 2,
+      "wheelJoints": 8,
+      "clothJoints": 1,
+      "staticBatches": 20,
+      "originalStaticParts": 241,
+      "atmosphericQuads": 10,
+      "effectQuads": 23,
+      "atmosphere": {
+        "atmosphere": true,
+        "version": "0.5.2",
+        "quads": 10,
+        "mistQuads": 4,
+        "lowDetailQuads": 0,
+        "centralFiringCorridorClear": true,
+        "modifiesGlobalFog": false
+      },
+      "blocked": [],
+      "hayPhoto": "/assets/materials/dry-hay-v1.png"
+    },
+    {
+      "level": 6,
+      "props": [
+        {
+          "type": "tractor",
+          "position": [
+            7.6,
+            0,
+            19
+          ],
+          "parked": true,
+          "meshes": 20,
+          "batches": 14
+        },
+        {
+          "type": "cart",
+          "position": [
+            -5.4,
+            0,
+            12
+          ],
+          "parked": true,
+          "meshes": 7,
+          "batches": 5
+        },
+        {
+          "type": "haystack",
+          "position": [
+            5.5,
+            0,
+            10
+          ],
+          "parked": true,
+          "meshes": 1,
+          "batches": 1
+        }
+      ],
+      "activeVehicles": 0,
+      "wheelJoints": 4,
+      "clothJoints": 1,
+      "staticBatches": 20,
+      "originalStaticParts": 237,
+      "atmosphericQuads": 10,
+      "effectQuads": 13,
+      "atmosphere": {
+        "atmosphere": true,
+        "version": "0.5.2",
+        "quads": 10,
+        "mistQuads": 4,
+        "lowDetailQuads": 0,
+        "centralFiringCorridorClear": true,
+        "modifiesGlobalFog": false
+      },
+      "blocked": [],
+      "hayPhoto": "/assets/materials/dry-hay-v1.png"
+    },
+    {
+      "level": 7,
+      "props": [
+        {
+          "type": "tractor",
+          "position": [
+            -10.39858528081268,
+            -0.007375909420385733,
+            23
+          ],
+          "parked": false,
+          "meshes": 20,
+          "batches": 14
+        },
+        {
+          "type": "cart",
+          "position": [
+            6.7,
+            0,
+            15
+          ],
+          "parked": true,
+          "meshes": 7,
+          "batches": 5
+        },
+        {
+          "type": "haystack",
+          "position": [
+            -6,
+            0,
+            13
+          ],
+          "parked": true,
+          "meshes": 1,
+          "batches": 1
+        }
+      ],
+      "activeVehicles": 1,
+      "wheelJoints": 4,
+      "clothJoints": 1,
+      "staticBatches": 20,
+      "originalStaticParts": 237,
+      "atmosphericQuads": 10,
+      "effectQuads": 18,
+      "atmosphere": {
+        "atmosphere": true,
+        "version": "0.5.2",
+        "quads": 10,
+        "mistQuads": 4,
+        "lowDetailQuads": 0,
+        "centralFiringCorridorClear": true,
+        "modifiesGlobalFog": false
+      },
+      "blocked": [],
+      "hayPhoto": "/assets/materials/dry-hay-v1.png"
+    },
+    {
+      "level": 8,
+      "props": [
+        {
+          "type": "tractor",
+          "position": [
+            -8.24340226493347,
+            -0.0034305536906671674,
+            18
+          ],
+          "parked": false,
+          "meshes": 20,
+          "batches": 14
+        },
+        {
+          "type": "cart",
+          "position": [
+            5.7,
+            0,
+            11.5
+          ],
+          "parked": true,
+          "meshes": 5,
+          "batches": 5
+        },
+        {
+          "type": "haystack",
+          "position": [
+            -5.9,
+            0,
+            10.5
+          ],
+          "parked": true,
+          "meshes": 1,
+          "batches": 1
+        }
+      ],
+      "activeVehicles": 2,
+      "wheelJoints": 8,
+      "clothJoints": 1,
+      "staticBatches": 20,
+      "originalStaticParts": 241,
+      "atmosphericQuads": 10,
+      "effectQuads": 23,
+      "atmosphere": {
+        "atmosphere": true,
+        "version": "0.5.2",
+        "quads": 10,
+        "mistQuads": 4,
+        "lowDetailQuads": 0,
+        "centralFiringCorridorClear": true,
+        "modifiesGlobalFog": false
+      },
+      "blocked": [],
+      "hayPhoto": "/assets/materials/dry-hay-v1.png"
+    },
+    {
+      "level": 9,
+      "props": [
+        {
+          "type": "tractor",
+          "position": [
+            9.3,
+            0,
+            28
+          ],
+          "parked": true,
+          "meshes": 20,
+          "batches": 14
+        },
+        {
+          "type": "cart",
+          "position": [
+            -6.7,
+            0,
+            16.5
+          ],
+          "parked": true,
+          "meshes": 7,
+          "batches": 5
+        },
+        {
+          "type": "haystack",
+          "position": [
+            7.4,
+            0,
+            17
+          ],
+          "parked": true,
+          "meshes": 1,
+          "batches": 1
+        }
+      ],
+      "activeVehicles": 0,
+      "wheelJoints": 4,
+      "clothJoints": 1,
+      "staticBatches": 20,
+      "originalStaticParts": 237,
+      "atmosphericQuads": 10,
+      "effectQuads": 13,
+      "atmosphere": {
+        "atmosphere": true,
+        "version": "0.5.2",
+        "quads": 10,
+        "mistQuads": 4,
+        "lowDetailQuads": 0,
+        "centralFiringCorridorClear": true,
+        "modifiesGlobalFog": false
+      },
+      "blocked": [],
+      "hayPhoto": "/assets/materials/dry-hay-v1.png"
+    },
+    {
+      "level": 10,
+      "props": [
+        {
+          "type": "tractor",
+          "position": [
+            -8.3,
+            0,
+            24
+          ],
+          "parked": true,
+          "meshes": 20,
+          "batches": 14
+        },
+        {
+          "type": "cart",
+          "position": [
+            6.6,
+            0,
+            13.5
+          ],
+          "parked": true,
+          "meshes": 5,
+          "batches": 5
+        },
+        {
+          "type": "haystack",
+          "position": [
+            -5.6,
+            0,
+            12.5
+          ],
+          "parked": true,
+          "meshes": 1,
+          "batches": 1
+        }
+      ],
+      "activeVehicles": 0,
+      "wheelJoints": 4,
+      "clothJoints": 1,
+      "staticBatches": 20,
+      "originalStaticParts": 241,
+      "atmosphericQuads": 10,
+      "effectQuads": 13,
+      "atmosphere": {
+        "atmosphere": true,
+        "version": "0.5.2",
+        "quads": 10,
+        "mistQuads": 4,
+        "lowDetailQuads": 0,
+        "centralFiringCorridorClear": true,
+        "modifiesGlobalFog": false
+      },
+      "blocked": [],
+      "hayPhoto": "/assets/materials/dry-hay-v1.png"
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "qa/v052/location-03-overview.png",
+    "qa/v052/location-06-overview.png",
+    "qa/v052/location-09-overview.png",
+    "qa/v052/farm-cart-detail.png",
+    "qa/v052/farm-tractor-detail.png",
+    "qa/v052/farm-haystack-detail.png"
+  ],
+  "lowDetail": {
+    "atmosphereEnabled": false,
+    "detailEnabled": false,
+    "liveEffectQuads": 0
+  },
+  "motion": {
+    "before": [
+      [
+        -5.751883185217003,
+        0.14306251131431014,
+        8.423693500796894
+      ],
+      [
+        5.9199508969631065,
+        0.16076230609119696,
+        8.520036848217453
+      ],
+      [
+        -10.16086844311514,
+        0.22308829837767438,
+        24.07838524346694
+      ],
+      [
+        9.911251594911368,
+        0.2067178409916697,
+        23.988095312762038
+      ],
+      [
+        -1.9198329856165468,
+        1.3188371046890408,
+        4.862133658621884
+      ],
+      [
+        3.1274348396055753,
+        0.6656867784301511,
+        2.9272206451465457
+      ],
+      [
+        -4.294262276713028,
+        1.4919363352127957,
+        6.5823154292021036
+      ],
+      [
+        1.9614545704343689,
+        0.6556451197614508,
+        4.526673450791188
+      ],
+      [
+        -3.0462870854445687,
+        1.598084668943526,
+        8.25032716328981
+      ],
+      [
+        4.13307468845779,
+        0.9197697060685568,
+        6.259456130088895
+      ]
+    ],
+    "after": [
+      [
+        -5.739291765693366,
+        0.14361290469389762,
+        8.42494992598597
+      ],
+      [
+        5.9193026665110215,
+        0.16118112434356996,
+        8.523773171981073
+      ],
+      [
+        -10.173127565566949,
+        0.22277726553513602,
+        24.07751644718572
+      ],
+      [
+        9.918184118982843,
+        0.20612126308386602,
+        23.984268854798348
+      ],
+      [
+        -1.9109758927085436,
+        1.32304951819386,
+        4.8632603070350395
+      ],
+      [
+        3.1218949711696067,
+        0.6671425311247998,
+        2.9294339492255377
+      ],
+      [
+        -4.294956729319938,
+        1.4874086321825435,
+        6.579382274822132
+      ],
+      [
+        1.9680176701802288,
+        0.6551699850968827,
+        4.52685419682908
+      ],
+      [
+        -3.0552629387492263,
+        1.602715277490257,
+        8.25311279216751
+      ],
+      [
+        4.13973693201532,
+        0.9192419352420115,
+        6.257001744727484
+      ]
+    ],
+    "materialAlpha": [
+      0.085,
+      0.085,
+      0.085,
+      0.085
+    ],
+    "changesGlobalFog": false
+  },
+  "passed": true
+}

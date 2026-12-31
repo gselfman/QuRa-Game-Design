@@ -1,17 +1,20 @@
 {
-  "version": "0.5.1",
+  "version": "0.5.2",
   "legacySamples": [
     {
       "file": "hen-cluck.wav",
-      "source": "Existing authorized QuRa prototype asset retained unchanged"
+      "source": "Existing authorized QuRa prototype asset retained unchanged",
+      "usedAtRuntime": false
     },
     {
       "file": "glamour-jazz.wav",
-      "source": "Existing original QuRa prototype asset retained unchanged"
+      "source": "Existing original QuRa prototype asset retained unchanged",
+      "usedAtRuntime": false
     },
     {
       "file": "gravity-field.wav",
-      "source": "Existing original QuRa prototype asset retained unchanged"
+      "source": "Existing original QuRa prototype asset retained unchanged",
+      "usedAtRuntime": true
     }
   ],
   "effects": {
@@ -59,14 +62,29 @@
     "bulletCameraDucking": 0.42,
     "dynamicCompressor": true,
     "pauseCancelsScheduledEffects": true,
-    "userGestureRequiredForAudioContext": true
+    "userGestureRequiredForAudioContext": true,
+    "independentPhysiologyVolume": true,
+    "physiologyDefault": 0.85,
+    "aimedMusicFactor": 0.38,
+    "unscopedActiveMusicFactor": 0.72,
+    "breathHoldFadesAirAndRetainsPulse": true,
+    "heartbeatFundamentalsHz": [
+      38,
+      58
+    ],
+    "quietSpeakerPartialsHz": [
+      82,
+      128
+    ],
+    "physiologyMute": "60mslinear fade to exactzero; SFX/music stay independent"
   },
   "verification": {
-    "browserReport": "qa/v051/audio-runtime.json",
-    "subjectiveListening": "unverified: model does not support audio input",
+    "browserReport": "qa/v052/audio-runtime.json",
+    "subjectiveListening": "unverified: the audition tool explicitly reported that this model cannot receive audio input",
     "passed": true,
-    "checks": 5,
-    "runtimeErrors": []
+    "checks": 4,
+    "runtimeErrors": [],
+    "scope": "Isolated real Chrome AudioContext plus OfflineAudioContext baselinecomparison; not a physicalphone/headphone or human listening certification."
   },
   "supersededMusicV050": {
     "file": "qura-field-theme.mp3",
@@ -85,5 +103,12 @@
     "source": "Original OpenAI Sound suite and separate paintball theme",
     "runtimeThemes": 11,
     "oldFieldThemeAndGlamourJingleUsed": false
+  },
+  "hens": {
+    "currentManifest": "v052/audio-manifest-v052.json",
+    "source": "Original OpenAI Sound healthy annoyed domestic hen performances; no cartoon oscillators or pitch-caricature fallback",
+    "reactionVariants": 3,
+    "idleCluck": true,
+    "trigger": "Explicit play(hen-complaint, characterCode) once per actual target hit; deduplicated150ms; land/idle use a separate quiet cluck."
   }
 }

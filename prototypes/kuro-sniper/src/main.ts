@@ -9,6 +9,7 @@ import balance from "./balance.json";
 import { GameCore, CAST, clamp } from "./game.mjs";
 import { World } from "./world";
 import { AudioDirector } from "./audio";
+import { fieldText } from "./field-copy-v052";
 import "./revision-ui.css";
 import {
   shotReward,
@@ -232,7 +233,6 @@ function findYard() {
   );
 }
 function setAds(value: boolean) {
-  if (core.covered) value = false;
   ads = value;
   const reflex = core.level.id === 1;
   world.setAds(value);
@@ -292,6 +292,8 @@ function event(e: any) {
     setTimeout(() => $("#fire").classList.remove("firing"), 120);
   }
   if (e.type === "hit") {
+    world.recordImpact();
+    audio.play("hen-complaint", core.target(e.targetId)?.code);
     const dollars = expedition?.checkpoint() || 0;
     audio.play("cash");
     const checkpoint = settleAttempt(progress, {
@@ -313,12 +315,14 @@ function event(e: any) {
     scoreTimer = 1.3;
   }
   if (e.type === "hen") {
+    world.recordImpact();
     world.featherBurst(e.targetId);
     toast("В мишень, а не в курочку!");
     $("#hit-marker").className = "penalty";
     setTimeout(() => ($("#hit-marker").className = ""), 450);
   }
   if (e.type === "miss") {
+    world.recordImpact();
     toast(
       `Мимо · +0 XP · коэффициент точности ${Math.round(shotReward(core.level.id, 0, core.mistakes).accuracyFactor * 100)}%`,
     );
@@ -344,6 +348,7 @@ function event(e: any) {
       "Неожиданный ответный выстрел! Защита — укрытие, каска или камуфляж.",
     );
   if (e.type === "paint-fire") audio.play("paint-shot");
+  if (e.type === "paint-miss" || e.type === "paint-dodge") world.incomingPaintImpact(e.point,e.type === "paint-dodge");
   if (e.type === "counter-shot") audio.play("countershot");
   if (e.type === "armor-block")
     toast("Каска приняла попадание. Защита использована.");
@@ -357,7 +362,6 @@ function event(e: any) {
   }
   if (e.type === "reload") audio.play("reload");
   if (e.type === "cover" && e.covered) {
-    if (ads) setAds(false);
     audio.play("cover");
   }
   if (e.type === "lure")
@@ -484,7 +488,7 @@ function start(levelId: number, training: boolean) {
   const level = core.level,
     loadout = core.loadout;
   core.quiet = qaFreeze;
-  world.setZoom(world.minZoom);
+  world.setZoom(core.level.mode === "paintball" ? world.magnification : world.minZoom);
   setAds(false);
   audio.setEnvironment(level.environmentId);
   audio.setLevelTheme(level.id, level.mode);
@@ -675,6 +679,7 @@ function shoot() {
     view !== "game"
   )
     return;
+  if (core.covered) { toast(fieldText(2)); return; }
   audio.start();
   const ray = world.currentShotRay();
   const blocked = core.targets.some(
@@ -734,6 +739,7 @@ function updateHUD() {
     !!core.shot ||
       core.cooldown > 0 ||
       core.wiping > 0 ||
+      core.covered ||
       core.state !== "playing",
   );
   $("#wipe").classList.toggle("hidden", core.water < 0.06 || !ads);
@@ -788,7 +794,7 @@ function frame(dt: number) {
   if (!core) return;
   audio.updatePhysiology(core.pulse, core.holding, core.breath, inGame && !core.paused && core.state === "playing" && !document.hidden);
   expedition?.updateCinematic();
-  if (core.covered && ads) setAds(false);
+  $("#hud").classList.toggle("cover-observing", core.covered && ads);
   if (inGame && !qaFreeze) {
     if (world.cinematic) {
       // Slow motion may turn one 1/120s physics tick into several video

@@ -14,7 +14,7 @@ export function flightPresentationSeconds(distanceM) {
 }
 
 export function shotDebrief(point, targets, result) {
-  const candidates = targets.filter(t => !t.solved || t.id === result.targetId);
+  const candidates = targets.filter(t => (!t.solved || t.id === result.targetId) && (!t.paintball || !t.hidden || t.id === result.targetId));
   const reference = candidates.slice().sort((a, b) =>
     Math.hypot(point.x - a.x, point.y - a.y) - Math.hypot(point.x - b.x, point.y - b.y)
   )[0];

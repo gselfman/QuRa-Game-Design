@@ -41,7 +41,7 @@ test("Expert clones the stage at 130% distance, preserves source and applies tru
   assert.equal(g.ballistics().dropM, 0);
   assert.equal(g.ballistics().driftM, 0);
 });
-test("crosswind grows with flight time, changes sign, freezes for the launched capsule, and match ammo lowers drift", () => {
+test("prevailing crosswind varies in strength, freezes for the launched capsule, and match ammo lowers drift", () => {
   const { g } = game(9);
   g.time = 2;
   const prediction = g.ballistics();
@@ -60,7 +60,8 @@ test("crosswind grows with flight time, changes sign, freezes for the launched c
   assert(g.shot.path.length > 3);
   assert(g.shot.point.y > t.y);
   g.time = 12;
-  assert(g.windMps * prediction.windMps < 0);
+  assert(g.windMps * prediction.windMps > 0);
+  assert.notEqual(g.windMps, prediction.windMps);
 });
 test("the same ballistic correction lands a true Expert projectile at the target, rather than a UI-only marker", () => {
   const { g } = game(9, { difficulty: "expert" });

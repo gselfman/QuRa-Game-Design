@@ -1,0 +1,339 @@
+{
+  "url": "http://127.0.0.1:5195/?qa=1",
+  "errors": [],
+  "shots": [
+    {
+      "before": {
+        "time": 3.108333333333325,
+        "ammo": 12,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 4.775000000000027,
+        "ammo": 11,
+        "health": 3,
+        "mag": 10,
+        "hits": 1,
+        "last": {
+          "kind": "target",
+          "targetId": "C04",
+          "center": true,
+          "radius": 0.08664072802531778,
+          "paintball": true
+        },
+        "state": "playing"
+      }
+    },
+    {
+      "before": {
+        "time": 7.925000000000184,
+        "ammo": 12,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 9.558333333333431,
+        "ammo": 11,
+        "health": 3,
+        "mag": 10,
+        "hits": 2,
+        "last": {
+          "kind": "target",
+          "targetId": "C01",
+          "center": true,
+          "radius": 0.012649377143430453,
+          "paintball": true
+        },
+        "state": "playing"
+      }
+    },
+    {
+      "before": {
+        "time": 10.275000000000057,
+        "ammo": 11,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 11.924999999999963,
+        "ammo": 10,
+        "health": 3,
+        "mag": 10,
+        "hits": 3,
+        "last": {
+          "kind": "target",
+          "targetId": "C06",
+          "center": true,
+          "radius": 0.067656374968386,
+          "paintball": true
+        },
+        "state": "playing"
+      }
+    },
+    {
+      "before": {
+        "time": 12.391666666666604,
+        "ammo": 10,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 14.04166666666651,
+        "ammo": 9,
+        "health": 3,
+        "mag": 10,
+        "hits": 4,
+        "last": {
+          "kind": "target",
+          "targetId": "C02",
+          "center": true,
+          "radius": 0.05150407224557239,
+          "paintball": true
+        },
+        "state": "playing"
+      }
+    },
+    {
+      "before": {
+        "time": 17.141666666666335,
+        "ammo": 9,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 18.774999999999576,
+        "ammo": 8,
+        "health": 3,
+        "mag": 10,
+        "hits": 5,
+        "last": {
+          "kind": "target",
+          "targetId": "C03",
+          "center": true,
+          "radius": 0.09972070813194332,
+          "paintball": true
+        },
+        "state": "won"
+      }
+    }
+  ],
+  "zoomChecks": [
+    {
+      "name": "covered observation",
+      "mag": 10,
+      "ads": 1,
+      "covered": true
+    },
+    {
+      "name": "optic re-entry under cover",
+      "mag": 10,
+      "ads": 1,
+      "covered": true
+    },
+    {
+      "name": "ordinary retry retains saved zoom",
+      "mag": 10,
+      "ads": 1,
+      "covered": true
+    },
+    {
+      "name": "page reload and new duel retain saved zoom",
+      "mag": 10,
+      "ads": 1,
+      "covered": true
+    }
+  ],
+  "focalChecks": [
+    {
+      "name": "covered ADS to panorama",
+      "point": {
+        "x": -10.8,
+        "y": 0.7799999999999996
+      },
+      "driftM": 1.1102230246251565e-16,
+      "ads": 0,
+      "covered": true,
+      "mag": 10
+    },
+    {
+      "name": "covered panorama to ADS",
+      "point": {
+        "x": -10.8,
+        "y": 0.7799999999999998
+      },
+      "driftM": 1.1102230246251565e-16,
+      "ads": 1,
+      "covered": true,
+      "mag": 10
+    },
+    {
+      "name": "covered to standing ADS",
+      "point": {
+        "x": -10.8,
+        "y": 0.7799999999999997
+      },
+      "driftM": 0,
+      "ads": 1,
+      "covered": false,
+      "mag": 10
+    },
+    {
+      "name": "standing to covered ADS",
+      "point": {
+        "x": -10.8,
+        "y": 0.7799999999999998
+      },
+      "driftM": 1.1102230246251565e-16,
+      "ads": 1,
+      "covered": true,
+      "mag": 10
+    }
+  ],
+  "reloadChecks": [
+    {
+      "name": "weapon reload while observing under cover",
+      "ammo": 12,
+      "reserve": 23,
+      "mag": 10,
+      "ads": 1,
+      "covered": true
+    }
+  ],
+  "warningChecks": [
+    {
+      "name": "natural enemy acquisition after emerging",
+      "time": 8.27500000000017,
+      "health": 3,
+      "remainingS": 1.6416666666666666,
+      "warning": "ПРОТИВНИК ЦЕЛИТСЯ · впереди · 1.6 s",
+      "expectedDirection": "впереди",
+      "targetId": "C01"
+    },
+    {
+      "name": "actual C input cancels acquisition before launch",
+      "health": 3,
+      "covered": true,
+      "incoming": 0
+    }
+  ],
+  "screenshots": [
+    "cover-10x.png",
+    "first-tag.png",
+    "completed-duel.png",
+    "persisted-10x.png",
+    "natural-warning.png"
+  ],
+  "limits": [
+    "Fresh synthetic browser profile. Read-only QA telemetry supplies aim positions and wind, so this is not a human discovery/fun test.",
+    "No quiet/freeze/resolve/start/aim QA writes, no altered target positions/health/clock/ammunition, ordinary game time.",
+    "All changes use actual UI buttons, pointer drags, Shift/C/Q/Space/R.",
+    "Development candidate validates controls and physical completion; its current hen art is not approved release artwork."
+  ],
+  "final": {
+    "level": 11,
+    "state": "won",
+    "time": 18.774999999999576,
+    "covered": true,
+    "ads": 1,
+    "mag": 10,
+    "health": 3,
+    "ammo": 8,
+    "reserve": 23,
+    "training": false,
+    "quiet": false,
+    "equipment": {},
+    "shots": 5,
+    "hits": 5,
+    "reloading": 0,
+    "shot": false,
+    "last": {
+      "kind": "target",
+      "targetId": "C03",
+      "center": true,
+      "radius": 0.09972070813194332,
+      "paintball": true
+    },
+    "threat": null,
+    "warning": "Наблюдение из укрытия · C — выйти",
+    "targets": [
+      {
+        "id": "C01",
+        "baseX": -10.8,
+        "x": -10.566911941519018,
+        "y": 0.8244307162081642,
+        "hidden": true,
+        "solved": true,
+        "glint": 0
+      },
+      {
+        "id": "C03",
+        "baseX": -5.4,
+        "x": -5.4046119624187705,
+        "y": 0.8087362002717398,
+        "hidden": false,
+        "solved": true,
+        "glint": 0
+      },
+      {
+        "id": "C04",
+        "baseX": 0,
+        "x": -0.23807176633985927,
+        "y": 0.7850096620945296,
+        "hidden": false,
+        "solved": true,
+        "glint": 0
+      },
+      {
+        "id": "C02",
+        "baseX": 5.4,
+        "x": 5.147350513787717,
+        "y": 0.7750651714561237,
+        "hidden": false,
+        "solved": true,
+        "glint": 0
+      },
+      {
+        "id": "C06",
+        "baseX": 10.8,
+        "x": 10.765057566386064,
+        "y": 0.7880456471881043,
+        "hidden": true,
+        "solved": true,
+        "glint": 0
+      }
+    ],
+    "incoming": [],
+    "width": 1440,
+    "height": 900,
+    "eye": {
+      "x": 0,
+      "y": 1.3400000400703616,
+      "z": 0
+    },
+    "yaw": -0.04079232825033457,
+    "pitch": -0.004385803129499947,
+    "fov": 0.8726646259971648,
+    "distance": 120,
+    "ballistics": {
+      "windMps": -1.0408092518517869,
+      "windBearingDeg": 270,
+      "direction": "←",
+      "distanceM": 120,
+      "driftM": -0.46628254482960046,
+      "dropM": 0,
+      "fullDrop": 12.556800000000003,
+      "zeroDrop": 12.556800000000003,
+      "flightTimeS": 1.6,
+      "holdMilX": 3.885687873580004,
+      "holdMilY": 0,
+      "velocityMps": 75
+    }
+  },
+  "passed": true
+}

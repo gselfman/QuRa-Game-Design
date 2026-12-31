@@ -1,0 +1,514 @@
+TAP version 13
+# Subtest: new concealment suits have permanent earned prices and one shared equipment slot
+ok 1 - new concealment suits have permanent earned prices and one shared equipment slot
+  ---
+  duration_ms: 0.955791
+  type: 'test'
+  ...
+# Subtest: legacy camouflage saves are preserved and corrupt multi-equipped suits collapse to one
+ok 2 - legacy camouflage saves are preserved and corrupt multi-equipped suits collapse to one
+  ---
+  duration_ms: 0.141167
+  type: 'test'
+  ...
+# Subtest: a detection decision is sampled once per warned volley, never once per render frame
+ok 3 - a detection decision is sampled once per warned volley, never once per render frame
+  ---
+  duration_ms: 5.808542
+  type: 'test'
+  ...
+# Subtest: seeded volley frequencies track 100%, 50%, 35%, 15% and a rare but nonzero 2%
+ok 4 - seeded volley frequencies track 100%, 50%, 35%, 15% and a rare but nonzero 2%
+  ---
+  duration_ms: 248.477167
+  type: 'test'
+  ...
+# Subtest: all camouflage levels protect against the rare countershot without changing ballistic power
+ok 5 - all camouflage levels protect against the rare countershot without changing ballistic power
+  ---
+  duration_ms: 1.36825
+  type: 'test'
+  ...
+# Subtest: premium concealment cannot drop from a cheap opening-stage chest
+ok 6 - premium concealment cannot drop from a cheap opening-stage chest
+  ---
+  duration_ms: 17.5625
+  type: 'test'
+  ...
+# Subtest: contracts require actual relevant achievements and never pay for practice or item trials
+ok 7 - contracts require actual relevant achievements and never pay for practice or item trials
+  ---
+  duration_ms: 0.7075
+  type: 'test'
+  ...
+# Subtest: contract rewards are once per profile across attempts, reloads and repeated clicks
+ok 8 - contract rewards are once per profile across attempts, reloads and repeated clicks
+  ---
+  duration_ms: 0.420208
+  type: 'test'
+  ...
+# Subtest: forest and Expert contracts unlock independently and preserve existing wallet inventory
+ok 9 - forest and Expert contracts unlock independently and preserve existing wallet inventory
+  ---
+  duration_ms: 0.112666
+  type: 'test'
+  ...
+# Subtest: daily selection uses the UTC date, fixed empty gear, balanced position and reproducible seed
+ok 10 - daily selection uses the UTC date, fixed empty gear, balanced position and reproducible seed
+  ---
+  duration_ms: 11.313292
+  type: 'test'
+  ...
+# Subtest: daily records remain local, separate, retain the best run and reject modified loadouts
+ok 11 - daily records remain local, separate, retain the best run and reject modified loadouts
+  ---
+  duration_ms: 0.8035
+  type: 'test'
+  ...
+# Subtest: cosmetic finishes require saved money, switch exclusively and do not alter ballistics or sway
+ok 12 - cosmetic finishes require saved money, switch exclusively and do not alter ballistics or sway
+  ---
+  duration_ms: 0.433833
+  type: 'test'
+  ...
+# Subtest: positions adjust the full breath and heartbeat sway while the profile defaults remain balanced
+ok 13 - positions adjust the full breath and heartbeat sway while the profile defaults remain balanced
+  ---
+  duration_ms: 0.957125
+  type: 'test'
+  ...
+# Subtest: steady-hit contracts count the trigger heartbeat window, not the later arrival phase
+ok 14 - steady-hit contracts count the trigger heartbeat window, not the later arrival phase
+  ---
+  duration_ms: 1.532291
+  type: 'test'
+  ...
+# Subtest: Expert clones the stage at 130% distance, preserves source and applies true residual drop
+ok 15 - Expert clones the stage at 130% distance, preserves source and applies true residual drop
+  ---
+  duration_ms: 5.747041
+  type: 'test'
+  ...
+# Subtest: prevailing crosswind varies in strength, freezes for the launched capsule, and match ammo lowers drift
+ok 16 - prevailing crosswind varies in strength, freezes for the launched capsule, and match ammo lowers drift
+  ---
+  duration_ms: 1.189084
+  type: 'test'
+  ...
+# Subtest: the same ballistic correction lands a true Expert projectile at the target, rather than a UI-only marker
+ok 17 - the same ballistic correction lands a true Expert projectile at the target, rather than a UI-only marker
+  ---
+  duration_ms: 0.746709
+  type: 'test'
+  ...
+# Subtest: breath and heartbeat create an identifiable quiet interval while holding never erases heartbeat
+ok 18 - breath and heartbeat create an identifiable quiet interval while holding never erases heartbeat
+  ---
+  duration_ms: 0.441083
+  type: 'test'
+  ...
+# Subtest: paintball contestants offer discoverable glints and exposed hit windows; concealed bodies cannot be tagged
+ok 19 - paintball contestants offer discoverable glints and exposed hit windows; concealed bodies cannot be tagged
+  ---
+  duration_ms: 0.930084
+  type: 'test'
+  ...
+# Subtest: cover protects from the actual incoming capsule and blocks the player trigger; exposure costs health
+ok 20 - cover protects from the actual incoming capsule and blocks the player trigger; exposure costs health
+  ---
+  duration_ms: 2.151
+  type: 'test'
+  ...
+# Subtest: paintball reload consumes finite reserve, freezes on pause, and cannot duplicate ammunition
+ok 21 - paintball reload consumes finite reserve, freezes on pause, and cannot duplicate ammunition
+  ---
+  duration_ms: 1.928833
+  type: 'test'
+  ...
+# Subtest: paintball can be completed through five integrated trajectories; misses are not a three-shot campaign loss
+ok 22 - paintball can be completed through five integrated trajectories; misses are not a three-shot campaign loss
+  ---
+  duration_ms: 8.060792
+  type: 'test'
+  ...
+# Subtest: lure requires owned gear, is finite, and actually exposes hidden opponents
+ok 23 - lure requires owned gear, is finite, and actually exposes hidden opponents
+  ---
+  duration_ms: 5.354625
+  type: 'test'
+  ...
+# Subtest: rare countershot is a seeded 1% attempt roll and a helmet or camouflage counters it once
+ok 24 - rare countershot is a seeded 1% attempt roll and a helmet or camouflage counters it once
+  ---
+  duration_ms: 60.881334
+  type: 'test'
+  ...
+# Subtest: cash checkpoints survive retries and loss without duplicate credit; practice cannot print dollars
+ok 25 - cash checkpoints survive retries and loss without duplicate credit; practice cannot print dollars
+  ---
+  duration_ms: 0.389625
+  type: 'test'
+  ...
+# Subtest: shop spends real saved cash, equips owned items, rejects overdraft/duplicates, and preserves unrelated ownership
+ok 26 - shop spends real saved cash, equips owned items, rejects overdraft/duplicates, and preserves unrelated ownership
+  ---
+  duration_ms: 0.15925
+  type: 'test'
+  ...
+# Subtest: stage chests have deterministic previews, one claim and one opening per stage, and no training payouts
+ok 27 - stage chests have deterministic previews, one claim and one opening per stage, and no training payouts
+  ---
+  duration_ms: 0.227167
+  type: 'test'
+  ...
+# Subtest: old, corrupt and fresh wallet fixtures are safe and never erase the separate XP save
+ok 28 - old, corrupt and fresh wallet fixtures are safe and never erase the separate XP save
+  ---
+  duration_ms: 0.163542
+  type: 'test'
+  ...
+# Subtest: clean first-level earnings afford instruments but premium optics still require more play
+ok 29 - clean first-level earnings afford instruments but premium optics still require more play
+  ---
+  duration_ms: 0.079
+  type: 'test'
+  ...
+# Subtest: paintball glint/cover duel is winnable with physical crosswind, finite magazines and no automatic target assistance
+ok 30 - paintball glint/cover duel is winnable with physical crosswind, finite magazines and no automatic target assistance
+  ---
+  duration_ms: 11.324375
+  type: 'test'
+  ...
+# Subtest: flight sampler is identical to integrated physics at every step including Expert wind/drop
+ok 31 - flight sampler is identical to integrated physics at every step including Expert wind/drop
+  ---
+  duration_ms: 7.212542
+  type: 'test'
+  ...
+# Subtest: miss debrief uses actual target position at crossing and reverses the signed error
+ok 32 - miss debrief uses actual target position at crossing and reverses the signed error
+  ---
+  duration_ms: 0.390583
+  type: 'test'
+  ...
+# Subtest: a hit freezes its exact reference for the camera before hens fall or next round starts
+ok 33 - a hit freezes its exact reference for the camera before hens fall or next round starts
+  ---
+  duration_ms: 2.095875
+  type: 'test'
+  ...
+# Subtest: flight camera pacing is observable at 10m and bounded at long distance
+ok 34 - flight camera pacing is observable at 10m and bounded at long distance
+  ---
+  duration_ms: 0.086792
+  type: 'test'
+  ...
+# Subtest: normal forest encounter never launches an opening volley before eight seconds
+ok 35 - normal forest encounter never launches an opening volley before eight seconds
+  ---
+  duration_ms: 6.064042
+  type: 'test'
+  ...
+# Subtest: normal lens hits are sampled once at fifty percent, Expert splashes every unprotected hit
+ok 36 - normal lens hits are sampled once at fifty percent, Expert splashes every unprotected hit
+  ---
+  duration_ms: 38.178958
+  type: 'test'
+  ...
+# Subtest: normal paintball lens gets a five second clean recovery window without hiding health damage
+ok 37 - normal paintball lens gets a five second clean recovery window without hiding health damage
+  ---
+  duration_ms: 0.581375
+  type: 'test'
+  ...
+# Subtest: all nine levels are completable through actual projectile integration, with 15 hits and correct score
+ok 38 - all nine levels are completable through actual projectile integration, with 15 hits and correct score
+  ---
+  duration_ms: 46.356375
+  type: 'test'
+  ...
+# Subtest: third error fails exactly once; a bird costs one error and the level-scaled penalty
+ok 39 - third error fails exactly once; a bird costs one error and the level-scaled penalty
+  ---
+  duration_ms: 0.242792
+  type: 'test'
+  ...
+# Subtest: a solved target is idempotent and cannot grant another score or mistake
+ok 40 - a solved target is idempotent and cannot grant another score or mistake
+  ---
+  duration_ms: 0.1835
+  type: 'test'
+  ...
+# Subtest: pause freezes projectiles, abilities, breathing and time; resume completes same shot
+ok 41 - pause freezes projectiles, abilities, breathing and time; resume completes same shot
+  ---
+  duration_ms: 0.305541
+  type: 'test'
+  ...
+# Subtest: breath hold is limited and resource recovers; a low resource cannot restart immediately
+ok 42 - breath hold is limited and resource recovers; a low resource cannot restart immediately
+  ---
+  duration_ms: 0.829625
+  type: 'test'
+  ...
+# Subtest: one projectile in flight and a cooldown prevent repeated trigger spam
+ok 43 - one projectile in flight and a cooldown prevent repeated trigger spam
+  ---
+  duration_ms: 0.141125
+  type: 'test'
+  ...
+# Subtest: training permits mistakes without ending the session
+ok 44 - training permits mistakes without ending the session
+  ---
+  duration_ms: 0.069542
+  type: 'test'
+  ...
+# Subtest: target disk and hen have separate collision regions
+ok 45 - target disk and hen have separate collision regions
+  ---
+  duration_ms: 0.061375
+  type: 'test'
+  ...
+# Subtest: lens-only FOV has correct apparent magnification, independent of lens size
+ok 46 - lens-only FOV has correct apparent magnification, independent of lens size
+  ---
+  duration_ms: 0.322208
+  type: 'test'
+  ...
+# Subtest: wind and Professor field affect trajectory deterministically and remain frozen for each shot
+ok 47 - wind and Professor field affect trajectory deterministically and remain frozen for each shot
+  ---
+  duration_ms: 0.549209
+  type: 'test'
+  ...
+# Subtest: water substantially obstructs the lens for seconds and can be wiped with a deliberate action
+ok 48 - water substantially obstructs the lens for seconds and can be wiped with a deliberate action
+  ---
+  duration_ms: 7.6335
+  type: 'test'
+  ...
+# Subtest: finale is one round with five moving balloons, twelve cartridges and safe hens below
+ok 49 - finale is one round with five moving balloons, twelve cartridges and safe hens below
+  ---
+  duration_ms: 11.012958
+  type: 'test'
+  ...
+# Subtest: moving finale rewards leading the balloon through full projectile flight
+ok 50 - moving finale rewards leading the balloon through full projectile flight
+  ---
+  duration_ms: 10.284083
+  type: 'test'
+  ...
+# Subtest: a hen remains protected after its balloon has burst
+ok 51 - a hen remains protected after its balloon has burst
+  ---
+  duration_ms: 0.168959
+  type: 'test'
+  ...
+# Subtest: hen falls with gravity, lands above floor and then walks and pecks
+ok 52 - hen falls with gravity, lands above floor and then walks and pecks
+  ---
+  duration_ms: 0.387667
+  type: 'test'
+  ...
+# Subtest: a walking hen is a protected collision region at its actual floor position
+ok 53 - a walking hen is a protected collision region at its actual floor position
+  ---
+  duration_ms: 0.116375
+  type: 'test'
+  ...
+# Subtest: grounded hens keep body separation instead of walking through each other
+ok 54 - grounded hens keep body separation instead of walking through each other
+  ---
+  duration_ms: 0.085875
+  type: 'test'
+  ...
+# Subtest: clock expires once, freezes on pause, and training has no deadline
+ok 55 - clock expires once, freezes on pause, and training has no deadline
+  ---
+  duration_ms: 31.96175
+  type: 'test'
+  ...
+# Subtest: finale permits six mistakes and fails on seventh
+ok 56 - finale permits six mistakes and fails on seventh
+  ---
+  duration_ms: 0.117916
+  type: 'test'
+  ...
+# Subtest: every balloon has stable shot windows, limited speed and correct facing
+ok 57 - every balloon has stable shot windows, limited speed and correct facing
+  ---
+  duration_ms: 6.755333
+  type: 'test'
+  ...
+# Subtest: clean series increases points and XP, misses reduce future coefficients
+ok 58 - clean series increases points and XP, misses reduce future coefficients
+  ---
+  duration_ms: 0.099917
+  type: 'test'
+  ...
+# Subtest: Per-attempt XP checkpoints and milestone chest are idempotent and training cannot award them
+ok 59 - Per-attempt XP checkpoints and milestone chest are idempotent and training cannot award them
+  ---
+  duration_ms: 0.250042
+  type: 'test'
+  ...
+# Subtest: records sort by points, accuracy, fewer errors, then time
+ok 60 - records sort by points, accuracy, fewer errors, then time
+  ---
+  duration_ms: 0.052208
+  type: 'test'
+  ...
+# Subtest: assisted record category is sticky during a run and resets on a fresh standard run
+ok 61 - assisted record category is sticky during a run and resets on a fresh standard run
+  ---
+  duration_ms: 0.116333
+  type: 'test'
+  ...
+# Subtest: MIL and metre ruler correspond to known target-plane geometry, not viewport percent decorations
+ok 62 - MIL and metre ruler correspond to known target-plane geometry, not viewport percent decorations
+  ---
+  duration_ms: 2.641375
+  type: 'test'
+  ...
+# Subtest: changing FOV and lens diameter scales the physical projection without changing a metre into an angular label
+ok 63 - changing FOV and lens diameter scales the physical projection without changing a metre into an angular label
+  ---
+  duration_ms: 0.944958
+  type: 'test'
+  ...
+# Subtest: wind speed marks follow frozen flight time squared and the matching ammunition coupling
+ok 64 - wind speed marks follow frozen flight time squared and the matching ammunition coupling
+  ---
+  duration_ms: 1.424584
+  type: 'test'
+  ...
+# Subtest: actual supported FOV/range/lens combinations produce only finite SVG coordinates and bounded marks
+ok 65 - actual supported FOV/range/lens combinations produce only finite SVG coordinates and bounded marks
+  ---
+  duration_ms: 15.08525
+  type: 'test'
+  ...
+# Subtest: high-zoom angular labels state the actual MIL distance of each tick without rounding distinct marks together
+ok 66 - high-zoom angular labels state the actual MIL distance of each tick without rounding distinct marks together
+  ---
+  duration_ms: 0.544291
+  type: 'test'
+  ...
+# Subtest: high-zoom metre labels describe each physical tick with correct sign and sufficient precision
+ok 67 - high-zoom metre labels describe each physical tick with correct sign and sufficient precision
+  ---
+  duration_ms: 0.3915
+  type: 'test'
+  ...
+# Subtest: predicted impact ghost has physical drift/drop signs and never appears without assistance or outside the lens
+ok 68 - predicted impact ghost has physical drift/drop signs and never appears without assistance or outside the lens
+  ---
+  duration_ms: 0.407791
+  type: 'test'
+  ...
+# Subtest: wind marks state the lateral speed that produces their physical offset at the current range and zoom
+ok 69 - wind marks state the lateral speed that produces their physical offset at the current range and zoom
+  ---
+  duration_ms: 3.727583
+  type: 'test'
+  ...
+# Subtest: all seven locales express left/right and higher/lower corrections with the same signed meaning
+ok 70 - all seven locales express left/right and higher/lower corrections with the same signed meaning
+  ---
+  duration_ms: 2.816875
+  type: 'test'
+  ...
+# Subtest: friendly-hen warning and a real bullseye take priority over numeric feedback
+ok 71 - friendly-hen warning and a real bullseye take priority over numeric feedback
+  ---
+  duration_ms: 0.383375
+  type: 'test'
+  ...
+# Subtest: missing records stay silent, missing references advise searching, and tiny errors stay inside the feedback deadband
+ok 72 - missing records stay silent, missing references advise searching, and tiny errors stay inside the feedback deadband
+  ---
+  duration_ms: 0.188875
+  type: 'test'
+  ...
+# Subtest: a hidden unsolved paintball opponent cannot become the reference for a miss even when nearest
+ok 73 - a hidden unsolved paintball opponent cannot become the reference for a miss even when nearest
+  ---
+  duration_ms: 0.504417
+  type: 'test'
+  ...
+# Subtest: if every unsolved opponent is hidden, the debrief gives no coordinates and every locale asks the player to search
+ok 74 - if every unsolved opponent is hidden, the debrief gives no coordinates and every locale asks the player to search
+  ---
+  duration_ms: 0.079958
+  type: 'test'
+  ...
+# Subtest: an actual hit may retain its own reference after hiding, but cannot reveal a different closer hidden opponent
+ok 75 - an actual hit may retain its own reference after hiding, but cannot reveal a different closer hidden opponent
+  ---
+  duration_ms: 0.118125
+  type: 'test'
+  ...
+# Subtest: already solved unrelated targets are ignored while ordinary campaign disks remain valid references
+ok 76 - already solved unrelated targets are ignored while ordinary campaign disks remain valid references
+  ---
+  duration_ms: 0.042834
+  type: 'test'
+  ...
+# Subtest: prevailing wind never reverses during a full stage, while seeded gusts remain observable
+ok 77 - prevailing wind never reverses during a full stage, while seeded gusts remain observable
+  ---
+  duration_ms: 36.054916
+  type: 'test'
+  ...
+# Subtest: a normal forest launch is telegraphed, is singular, and permits at least 2.9s until a new capsule reaches the player
+ok 78 - a normal forest launch is telegraphed, is singular, and permits at least 2.9s until a new capsule reaches the player
+  ---
+  duration_ms: 7.940375
+  type: 'test'
+  ...
+# Subtest: cover observation still shows glints and exposed hens, without acquiring the protected player
+ok 79 - cover observation still shows glints and exposed hens, without acquiring the protected player
+  ---
+  duration_ms: 11.907041
+  type: 'test'
+  ...
+# Subtest: cover cancels acquisition, not an already airborne physical capsule or health damage after unsafe re-exposure
+ok 80 - cover cancels acquisition, not an already airborne physical capsule or health damage after unsafe re-exposure
+  ---
+  duration_ms: 0.347708
+  type: 'test'
+  ...
+# Subtest: an attacker that hides or is solved abandons its pending shot rather than firing through cover
+ok 81 - an attacker that hides or is solved abandons its pending shot rather than firing through cover
+  ---
+  duration_ms: 0.184292
+  type: 'test'
+  ...
+# Subtest: ordinary enemy accuracy produces real lateral near misses, not a cosmetic coin flip on lens opacity
+ok 82 - ordinary enemy accuracy produces real lateral near misses, not a cosmetic coin flip on lens opacity
+  ---
+  duration_ms: 49.841917
+  type: 'test'
+  ...
+# Subtest: normal natural volleys never overlap, use readable warnings and leave clean recovery gaps
+ok 83 - normal natural volleys never overlap, use readable warnings and leave clean recovery gaps
+  ---
+  duration_ms: 8.4185
+  type: 'test'
+  ...
+# Subtest: a player can finish the no-gear moving forest duel with finite physical projectiles and human-sized peek timings
+ok 84 - a player can finish the no-gear moving forest duel with finite physical projectiles and human-sized peek timings
+  ---
+  duration_ms: 12.938
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 84
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 335.099417

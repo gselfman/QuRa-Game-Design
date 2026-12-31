@@ -1,0 +1,213 @@
+{
+  "base": "http://127.0.0.1:5195/",
+  "checks": [
+    {
+      "name": "new hen reactions and physiology bus unlock and decode",
+      "passed": true,
+      "result": {
+        "state": "running",
+        "files": [
+          "hen-complaint-2",
+          "hen-idle",
+          "hen-complaint-3",
+          "hen-complaint-1"
+        ],
+        "physiologyBus": true,
+        "physiologyVolume": 0.85,
+        "failures": [],
+        "durations": [
+          2.7,
+          2.7,
+          2.7
+        ]
+      }
+    },
+    {
+      "name": "measurably audible breath and heartbeat, including 100Hz speaker proxy; hold and independent mute work",
+      "passed": true,
+      "result": {
+        "oldCalm": {
+          "rms": 0.0009777710580843196,
+          "tailRMS": 0.0009664158013769934,
+          "peak": 0.0077775875106453896,
+          "breaths": 3,
+          "heartbeats": 15
+        },
+        "newCalm": {
+          "rms": 0.005371196605688338,
+          "tailRMS": 0.0052988420063275485,
+          "peak": 0.052482105791568756,
+          "breaths": 3,
+          "heartbeats": 15
+        },
+        "oldHeld": {
+          "rms": 0.0004967745559994058,
+          "tailRMS": 0.000490215944573995,
+          "peak": 0.0045760334469377995,
+          "breaths": 0,
+          "heartbeats": 15
+        },
+        "newHeld": {
+          "rms": 0.0024324668259830705,
+          "tailRMS": 0.0024002895683768615,
+          "peak": 0.022798163816332817,
+          "breaths": 0,
+          "heartbeats": 15
+        },
+        "newStress": {
+          "rms": 0.010896380116820335,
+          "tailRMS": 0.010824203063422475,
+          "peak": 0.10966149717569351,
+          "breaths": 5,
+          "heartbeats": 24
+        },
+        "newPhoneHeld": {
+          "rms": 0.00143625021700331,
+          "tailRMS": 0.0014174318100401387,
+          "peak": 0.016489552333950996,
+          "breaths": 0,
+          "heartbeats": 15
+        },
+        "newPhoneBreath": {
+          "rms": 0.005420482011505975,
+          "tailRMS": 0.005369486947022966,
+          "peak": 0.05076473578810692,
+          "breaths": 3,
+          "heartbeats": 15
+        },
+        "newMuted": {
+          "rms": 0.0002658014644105609,
+          "tailRMS": 0,
+          "peak": 0.011538904160261154,
+          "breaths": 3,
+          "heartbeats": 15
+        }
+      }
+    },
+    {
+      "name": "one natural complaint per explicit impact, three variations and no double hit cluck",
+      "passed": true,
+      "result": {
+        "before": 0,
+        "hitAlone": 0,
+        "immediate": 1,
+        "after": 3,
+        "samples": [
+          "hen-complaint-1",
+          "hen-complaint-2",
+          "hen-complaint-3"
+        ],
+        "active": 5
+      }
+    },
+    {
+      "name": "music yields to aimed physiology; breath fades on hold; separate slider does not mute music; master pause resumes cleanly",
+      "passed": true,
+      "result": {
+        "aimed": {
+          "music": 0.11409823596477509,
+          "physiology": 0.8500000238418579,
+          "breathNodes": 1
+        },
+        "heldNodes": 0,
+        "muted": 0,
+        "musicAfter": 0.11400000005960464,
+        "stopped": {
+          "active": 0,
+          "running": false
+        },
+        "resumed": {
+          "running": true,
+          "context": "running",
+          "physiologyVolume": 0.85,
+          "music": true
+        },
+        "failures": []
+      }
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "subjectiveListening": "unverified: Sound audition explicitly reports that this model cannot receive audio input",
+  "syntheticContext": true,
+  "offlineMeasurements": {
+    "oldCalm": {
+      "rms": 0.0009777710580843196,
+      "tailRMS": 0.0009664158013769934,
+      "peak": 0.0077775875106453896,
+      "breaths": 3,
+      "heartbeats": 15
+    },
+    "newCalm": {
+      "rms": 0.005371196605688338,
+      "tailRMS": 0.0052988420063275485,
+      "peak": 0.052482105791568756,
+      "breaths": 3,
+      "heartbeats": 15
+    },
+    "oldHeld": {
+      "rms": 0.0004967745559994058,
+      "tailRMS": 0.000490215944573995,
+      "peak": 0.0045760334469377995,
+      "breaths": 0,
+      "heartbeats": 15
+    },
+    "newHeld": {
+      "rms": 0.0024324668259830705,
+      "tailRMS": 0.0024002895683768615,
+      "peak": 0.022798163816332817,
+      "breaths": 0,
+      "heartbeats": 15
+    },
+    "newStress": {
+      "rms": 0.010896380116820335,
+      "tailRMS": 0.010824203063422475,
+      "peak": 0.10966149717569351,
+      "breaths": 5,
+      "heartbeats": 24
+    },
+    "newPhoneHeld": {
+      "rms": 0.00143625021700331,
+      "tailRMS": 0.0014174318100401387,
+      "peak": 0.016489552333950996,
+      "breaths": 0,
+      "heartbeats": 15
+    },
+    "newPhoneBreath": {
+      "rms": 0.005420482011505975,
+      "tailRMS": 0.005369486947022966,
+      "peak": 0.05076473578810692,
+      "breaths": 3,
+      "heartbeats": 15
+    },
+    "newMuted": {
+      "rms": 0.0002658014644105609,
+      "tailRMS": 0,
+      "peak": 0.011538904160261154,
+      "breaths": 3,
+      "heartbeats": 15
+    }
+  },
+  "realtimeMeasurements": {
+    "aimed": {
+      "music": 0.11409823596477509,
+      "physiology": 0.8500000238418579,
+      "breathNodes": 1
+    },
+    "heldNodes": 0,
+    "muted": 0,
+    "musicAfter": 0.11400000005960464,
+    "stopped": {
+      "active": 0,
+      "running": false
+    },
+    "resumed": {
+      "running": true,
+      "context": "running",
+      "physiologyVolume": 0.85,
+      "music": true
+    },
+    "failures": []
+  },
+  "passed": true
+}

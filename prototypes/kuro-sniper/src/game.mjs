@@ -117,6 +117,13 @@ export class GameCore {
     this.stageCount = 0;
     this.playerHealth = 3;
     this.lensShieldUntil = 0;
+    this.windProfile = {
+      sign: 1, bearingDeg: 90, phase: 0, slowPhase: 1.4, base: 0.72,
+    };
+    this.paintThreat = null;
+    this.enemyNextAt = 0;
+    this.exposedAt = 0;
+    this.enemyVolleySerial = 0;
     this.covered = false;
     this.incoming = [];
     this.reloadRemaining = 0;
@@ -211,6 +218,21 @@ export class GameCore {
     this.lureUsed = false;
     this.helmetUsed = false;
     this.detectionSeed = this.seed ?? crypto.randomUUID();
+    const weather = randomSeeded(
+      `qura-weather:${this.detectionSeed}:${this.level.id}`,
+    );
+    const windSign = weather() < 0.5 ? -1 : 1;
+    this.windProfile = {
+      sign: windSign,
+      bearingDeg: windSign > 0 ? 90 : 270,
+      phase: weather() * Math.PI * 2,
+      slowPhase: weather() * Math.PI * 2,
+      base: 0.64 + weather() * 0.16,
+    };
+    this.paintThreat = null;
+    this.enemyNextAt = this.difficulty === "expert" ? 0 : 8;
+    this.exposedAt = 0;
+    this.enemyVolleySerial = 0;
     const rng = randomSeeded(this.seed ?? crypto.randomUUID());
     this.counter =
       rng() < 0.01
@@ -330,10 +352,34 @@ export class GameCore {
     ).reduce((a, b) => a + b, 0);
   }
   get wind() {
-    return this.quiet
-      ? 0
-      : this.level.windStrength *
-          Math.sin(this.time * 0.32 + this.level.id * 0.73);
+    if (this.quiet) return 0;
+    const w = this.windProfile;
+    // Sample one prevailing crosswind per attempt. Gusts change its strength,
+    // rather than reversing a sine wave's direction every ten seconds.
+    const gust = Math.pow(Math.max(0, Math.sin(this.time * 0.095 + w.phase)), 6);
+    const magnitude = clamp(
+      w.base +
+        Math.sin(this.time * 0.071 + w.slowPhase) * 0.08 +
+        Math.sin(this.time * 0.29 + w.phase) * 0.045 +
+        gust * 0.16,
+      0.42,
+      1,
+    );
+    return this.level.windStrength * w.sign * magnitude;
+  }
+  get windBearingDeg() {
+    // Direction of travel/screen drift: 90° right, 270° left.
+    return this.windProfile.bearingDeg;
+  }
+  get peekGraceRemaining() {
+    if (this.level.mode !== "paintball" || this.covered) return 0;
+    return Math.max(
+      0,
+      this.exposedAt + (this.difficulty === "expert" ? 0.7 : 1.65) - this.time,
+    );
+  }
+  get enemyHitProbability() {
+    return this.difficulty === "expert" ? 0.85 : 0.5;
   }
   get effectiveCamouflage() {
     return (
@@ -381,6 +427,7 @@ export class GameCore {
       dropM = fullDrop - zeroDrop;
     return {
       windMps: this.windMps,
+      windBearingDeg: this.windBearingDeg,
       direction: this.windDirection,
       distanceM: this.level.distanceM,
       driftM,
@@ -400,7 +447,17 @@ export class GameCore {
       this.paused
     )
       return false;
-    this.covered = !!value;
+    const next = !!value;
+    if (next === this.covered) return true;
+    this.covered = next;
+    if (next) {
+      if (this.paintThreat)
+        this.emit("paint-lost", {
+          targetId: this.paintThreat.targetId,
+          reason: "cover",
+        });
+      this.paintThreat = null;
+    } else this.exposedAt = this.time;
     this.hold(false);
     this.emit("cover", { covered: this.covered });
     return true;
@@ -703,6 +760,8 @@ export class GameCore {
       this.state = "lost";
       this.failReason = "timeout";
       this.shot = null;
+      this.paintThreat = null;
+      this.incoming = [];
       this.hold(false);
       this.emit("lost", { reason: "timeout" });
     }
@@ -725,55 +784,100 @@ export class GameCore {
     t.hidden = !revealed && phase < 5.7;
     t.exposure = t.solved ? 0 : t.hidden ? 0 : 1;
     t.facing = index % 2 ? 1 : -1;
+    t.cyclePhase = phase;
+    if (this.paintThreat?.targetId === t.id && !t.solved && !t.hidden) {
+      t.aiming = true;
+      t.telegraph = clamp(
+        1 - this.paintThreat.remaining / this.paintThreat.duration,
+        0,
+        1,
+      );
+      t.glint = Math.max(t.glint, 0.25 + 0.35 * Math.sin(t.telegraph * Math.PI));
+    }
     if (
       !this.quiet &&
       !t.solved &&
       this.state === "playing" &&
       phase >= 5.7 &&
-      phase < 7.7 &&
-      t.warningLap !== lap
+      phase < (this.difficulty === "expert" ? 10 : 9) &&
+      t.lastVolley !== lap &&
+      !this.covered &&
+      !this.paintThreat &&
+      this.time >= this.enemyNextAt &&
+      this.incoming.length < (this.difficulty === "expert" ? 2 : 1)
     ) {
-      t.warningLap = lap;
+      const duration =
+        (this.difficulty === "expert" ? 0.7 : 1.65) +
+        (this.effectiveCamouflage ? 0.7 : 0);
+      const remaining = Math.max(duration, this.peekGraceRemaining);
+      this.paintThreat = {
+        targetId: t.id, lap, phase: "aiming",
+        duration: remaining, remaining, fireAt: this.time + remaining,
+        sourceX: t.x, sourceY: 1, sourceZ: this.level.distanceM,
+      };
       this.emit("paint-warning", {
-        targetId: t.id,
-        duration: 2 + (this.effectiveCamouflage ? 0.7 : 0),
+        targetId: t.id, duration: remaining, remaining,
+        sourceX: t.x, sourceY: 1, sourceZ: this.level.distanceM,
+        fireAt: this.time + remaining,
       });
     }
+  }
+  updatePaintballThreat(dt) {
+    const threat = this.paintThreat;
+    if (!threat) return;
+    const t = this.target(threat.targetId);
+    const index = this.targets.indexOf(t);
+    const phase = (this.time + Math.max(0, index) * 2.45) % 13.2;
+    const lap = Math.floor((this.time + Math.max(0, index) * 2.45) / 13.2);
     if (
-      !this.quiet &&
-      !t.solved &&
-      phase >= 7.7 + (this.effectiveCamouflage ? 0.7 : 0) &&
-      phase < 10.7 &&
-      t.lastVolley !== lap
+      !t || t.solved || this.covered ||
+      (this.lureRemaining <= 0 && (phase < 5.7 || lap !== threat.lap))
     ) {
-      t.lastVolley = lap;
-      // The first normal encounter offers an observation/first-shot window.
-      // Expert retains the immediate multi-angle pressure of the old duel.
-      if (this.difficulty !== "expert" && this.time < 8) return;
-      const probability = this.enemyAttackProbability;
-      if (
-        probability < 1 &&
-        randomSeeded(`qura-detection:${this.detectionSeed}:${t.id}:${lap}`)() >=
-          probability
-      ) {
-        this.emit("concealment", {
-          targetId: t.id,
-          camouflage: this.effectiveCamouflage,
-          attackProbability: probability,
-        });
-        return;
-      }
-      const flightS = 1.15;
-      this.incoming.push({
-        id: `${t.id}:${lap}`,
-        targetId: t.id,
-        remaining: flightS,
-        flightS,
-        from: { x: t.x, y: 1, z: this.level.distanceM },
-        point: { x: t.x, y: 1, z: this.level.distanceM },
+      this.paintThreat = null;
+      this.emit("paint-lost", {
+        targetId: threat.targetId,
+        reason: this.covered ? "cover" : t?.solved ? "solved" : "concealed",
       });
-      this.emit("paint-fire", { targetId: t.id, flightS });
+      return;
     }
+    threat.remaining = Math.max(0, threat.remaining - dt);
+    threat.sourceX = t.x;
+    if (threat.remaining > 0) return;
+    this.paintThreat = null;
+    t.lastVolley = threat.lap;
+    this.enemyNextAt = this.time + (this.difficulty === "expert" ? 1.8 : 4.8);
+    const probability = this.enemyAttackProbability;
+    if (
+      probability < 1 &&
+      randomSeeded(`qura-detection:${this.detectionSeed}:${t.id}:${threat.lap}`)() >= probability
+    ) {
+      this.emit("concealment", {
+        targetId: t.id,
+        camouflage: this.effectiveCamouflage,
+        attackProbability: probability,
+      });
+      return;
+    }
+    const rng = randomSeeded(
+      `qura-paint-aim:${this.detectionSeed}:${t.id}:${threat.lap}`,
+    );
+    const willHit = rng() < this.enemyHitProbability;
+    const missSide = rng() < 0.5 ? -1 : 1;
+    const to = willHit
+      ? { x: 0, y: 1.45, z: 0 }
+      : { x: missSide * (1.25 + rng() * 0.85), y: 0.55 + rng() * 0.65, z: -0.5 };
+    const from = { x: t.x, y: 1, z: this.level.distanceM };
+    const flightS = this.difficulty === "expert" ? 0.9 : 1.35;
+    const id = `${t.id}:${threat.lap}:${this.enemyVolleySerial++}`;
+    this.incoming.push({
+      id, targetId: t.id, remaining: flightS, flightS,
+      willHit, from, to, point: { ...from },
+    });
+    this.emit("paint-fire", {
+      id, targetId: t.id, flightS, willHit,
+      from: { ...from }, to: { ...to },
+      sourceX: from.x, sourceY: from.y, sourceZ: from.z,
+    });
   }
   updateTactics(dt) {
     this.lureRemaining = Math.max(0, this.lureRemaining - dt);
@@ -786,16 +890,15 @@ export class GameCore {
         this.emit("reloaded", { ammo: this.ammo });
       }
     }
+    this.updatePaintballThreat(dt);
     for (const shot of this.incoming) {
       shot.remaining -= dt;
       const f = clamp(1 - shot.remaining / shot.flightS, 0, 1);
-      shot.point = {
-        x: shot.from.x * (1 - f),
-        y: shot.from.y + (1.45 - shot.from.y) * f,
-        z: shot.from.z * (1 - f),
-      };
+      const to = shot.to ?? { x: 0, y: 1.45, z: 0 };
+      shot.point = { x: lerp(shot.from.x, to.x, f), y: lerp(shot.from.y, to.y, f), z: lerp(shot.from.z, to.z, f) };
       if (shot.remaining <= 0) {
-        if (!this.covered && !this.quiet && !this.training) {
+        if (shot.willHit === false) this.emit("paint-miss", { targetId: shot.targetId, point: { ...shot.point } });
+        else if (!this.covered && !this.quiet && !this.training) {
           if (this.equipment.helmet && !this.helmetUsed) {
             this.helmetUsed = true;
             this.emit("armor-block");
@@ -811,7 +914,7 @@ export class GameCore {
             this.emit("player-hit", { health: this.playerHealth, lensHit });
             if (this.playerHealth <= 0) this.lose("paintball");
           }
-        } else this.emit("paint-dodge");
+        } else this.emit("paint-dodge", { targetId: shot.targetId, point: { ...shot.point } });
       }
     }
     this.incoming = this.incoming.filter((s) => s.remaining > 0);
@@ -853,6 +956,8 @@ export class GameCore {
     this.state = "lost";
     this.failReason = reason;
     this.shot = null;
+    this.paintThreat = null;
+    this.incoming = [];
     this.hold(false);
     this.emit("lost", { reason });
   }
@@ -967,6 +1072,8 @@ export class GameCore {
           ["balloons", "paintball"].includes(this.level.mode)
         ) {
           this.state = "won";
+          this.paintThreat = null;
+          this.incoming = [];
           this.hold(false);
           this.emit("won", { score: this.score });
         } else {

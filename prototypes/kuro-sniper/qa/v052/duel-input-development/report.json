@@ -1,0 +1,244 @@
+{
+  "url": "http://127.0.0.1:5195/?qa=1",
+  "errors": [],
+  "shots": [
+    {
+      "before": {
+        "time": 1.5166666666666637,
+        "ammo": 12,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 3.1833333333333247,
+        "ammo": 11,
+        "health": 3,
+        "mag": 10,
+        "hits": 1,
+        "last": {
+          "kind": "target",
+          "targetId": "C04",
+          "center": false,
+          "radius": 0.6156459433445706,
+          "paintball": true
+        },
+        "state": "playing"
+      }
+    },
+    {
+      "before": {
+        "time": 4.225,
+        "ammo": 11,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 5.866666666666748,
+        "ammo": 10,
+        "health": 3,
+        "mag": 10,
+        "hits": 2,
+        "last": {
+          "kind": "target",
+          "targetId": "C03",
+          "center": false,
+          "radius": 0.5863802592549724,
+          "paintball": true
+        },
+        "state": "playing"
+      }
+    },
+    {
+      "before": {
+        "time": 6.5750000000001165,
+        "ammo": 10,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 8.21666666666684,
+        "ammo": 9,
+        "health": 3,
+        "mag": 10,
+        "hits": 3,
+        "last": {
+          "kind": "target",
+          "targetId": "C01",
+          "center": false,
+          "radius": 0.5017482044072442,
+          "paintball": true
+        },
+        "state": "playing"
+      }
+    },
+    {
+      "before": {
+        "time": 9.941666666666743,
+        "ammo": 9,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 11.583333333333316,
+        "ammo": 8,
+        "health": 3,
+        "mag": 10,
+        "hits": 4,
+        "last": {
+          "kind": "target",
+          "targetId": "C06",
+          "center": false,
+          "radius": 0.572714017814921,
+          "paintball": true
+        },
+        "state": "playing"
+      }
+    },
+    {
+      "before": {
+        "time": 12.32499999999994,
+        "ammo": 8,
+        "health": 3,
+        "mag": 10,
+        "covered": false
+      },
+      "after": {
+        "time": 13.966666666666514,
+        "ammo": 7,
+        "health": 3,
+        "mag": 10,
+        "hits": 5,
+        "last": {
+          "kind": "target",
+          "targetId": "C02",
+          "center": false,
+          "radius": 0.5929679576616721,
+          "paintball": true
+        },
+        "state": "won"
+      }
+    }
+  ],
+  "zoomChecks": [
+    {
+      "name": "covered observation",
+      "mag": 10,
+      "ads": 1,
+      "covered": true
+    },
+    {
+      "name": "optic re-entry under cover",
+      "mag": 10,
+      "ads": 1,
+      "covered": true
+    }
+  ],
+  "screenshots": [
+    "cover-10x.png",
+    "first-tag.png",
+    "completed-duel.png"
+  ],
+  "limits": [
+    "Fresh synthetic browser profile. Read-only QA telemetry supplies aim positions and wind, so this is not a human discovery/fun test.",
+    "No quiet/freeze/resolve/start/aim QA writes, no altered target positions/health/clock/ammunition, ordinary game time.",
+    "All changes use actual UI buttons, pointer drags, Shift/C/Q/Space."
+  ],
+  "final": {
+    "level": 11,
+    "state": "won",
+    "time": 13.974999999999847,
+    "covered": true,
+    "ads": 1,
+    "mag": 10,
+    "health": 3,
+    "ammo": 7,
+    "reserve": 24,
+    "training": false,
+    "quiet": false,
+    "equipment": {},
+    "shots": 5,
+    "hits": 5,
+    "reloading": 0,
+    "shot": false,
+    "last": {
+      "kind": "target",
+      "targetId": "C02",
+      "center": false,
+      "radius": 0.5929679576616721,
+      "paintball": true
+    },
+    "targets": [
+      {
+        "id": "C01",
+        "baseX": -10.8,
+        "x": -10.803691779037406,
+        "y": 0.8093031066260505,
+        "hidden": true,
+        "solved": true
+      },
+      {
+        "id": "C03",
+        "baseX": -5.4,
+        "x": -5.166403281519984,
+        "y": 0.7855005150857121,
+        "hidden": true,
+        "solved": true
+      },
+      {
+        "id": "C04",
+        "baseX": 0,
+        "x": 0.2561174703133718,
+        "y": 0.7750286831077694,
+        "hidden": true,
+        "solved": true
+      },
+      {
+        "id": "C02",
+        "baseX": 5.4,
+        "x": 5.443165001086843,
+        "y": 0.7875153647194155,
+        "hidden": false,
+        "solved": true
+      },
+      {
+        "id": "C06",
+        "baseX": 10.8,
+        "x": 10.590526828926674,
+        "y": 0.8114803624321857,
+        "hidden": false,
+        "solved": true
+      }
+    ],
+    "incoming": [],
+    "width": 1440,
+    "height": 900,
+    "eye": {
+      "x": 0,
+      "y": 1.3400000268704275,
+      "z": 0
+    },
+    "yaw": 0.04932043448171742,
+    "pitch": -0.0029161756819021086,
+    "fov": 0.8726646259971648,
+    "distance": 120,
+    "ballistics": {
+      "windMps": -0.9674435316691381,
+      "windBearingDeg": 270,
+      "direction": "←",
+      "distanceM": 120,
+      "driftM": -0.4334147021877739,
+      "dropM": 0,
+      "fullDrop": 12.556800000000003,
+      "zeroDrop": 12.556800000000003,
+      "flightTimeS": 1.6,
+      "holdMilX": 3.611789184898116,
+      "holdMilY": 0,
+      "velocityMps": 75
+    }
+  },
+  "passed": true
+}

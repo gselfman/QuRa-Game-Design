@@ -1,0 +1,210 @@
+{
+  "base": "http://127.0.0.1:5195/?qa=1",
+  "errors": [],
+  "models": [
+    {
+      "code": "ryaba",
+      "metadata": {
+        "quraCharacterGeometry": "closed-volumetric-3d",
+        "frontAxis": "-Z",
+        "footAnchorY": 0,
+        "nominalHeightM": 1.55,
+        "nominalWidthM": 1.2,
+        "nominalDepthM": 0.9,
+        "canonicalCharacter": "ryaba",
+        "bodyCards": false,
+        "planes": 0,
+        "meshes": 29,
+        "vertices": 45680
+      },
+      "meshes": 29,
+      "highMeshes": 28,
+      "lowMeshes": 19,
+      "lowVolumetric": true,
+      "vertices": 45680,
+      "depth": 1.2722575508092053,
+      "height": 1.585090805298991,
+      "width": 1.164082262091418,
+      "planes": 0,
+      "materials": 8,
+      "rightX": 0.9999999999534261,
+      "leftX": -0.9999999998137057,
+      "scaleX": 1,
+      "timing": {
+        "constructionMs": 46.5,
+        "readyMs": 157.39999999850988
+      }
+    },
+    {
+      "code": "fool",
+      "metadata": {
+        "quraCharacterGeometry": "closed-volumetric-3d",
+        "frontAxis": "-Z",
+        "footAnchorY": 0,
+        "nominalHeightM": 1.55,
+        "nominalWidthM": 1.2,
+        "nominalDepthM": 0.9,
+        "canonicalCharacter": "fool",
+        "bodyCards": false,
+        "planes": 0,
+        "meshes": 26,
+        "vertices": 47062
+      },
+      "meshes": 26,
+      "highMeshes": 25,
+      "lowMeshes": 16,
+      "lowVolumetric": true,
+      "vertices": 47062,
+      "depth": 1.269091282117607,
+      "height": 1.5115711401809746,
+      "width": 1.168383275255266,
+      "planes": 0,
+      "materials": 7,
+      "rightX": 0.9999999999534261,
+      "leftX": -0.9999999998137057,
+      "scaleX": 1,
+      "timing": {
+        "constructionMs": 43.30000000447035,
+        "readyMs": 43.600000001490116
+      }
+    },
+    {
+      "code": "professor",
+      "metadata": {
+        "quraCharacterGeometry": "closed-volumetric-3d",
+        "frontAxis": "-Z",
+        "footAnchorY": 0,
+        "nominalHeightM": 1.55,
+        "nominalWidthM": 1.2,
+        "nominalDepthM": 0.9,
+        "canonicalCharacter": "professor",
+        "bodyCards": false,
+        "planes": 0,
+        "meshes": 29,
+        "vertices": 38199
+      },
+      "meshes": 29,
+      "highMeshes": 28,
+      "lowMeshes": 19,
+      "lowVolumetric": true,
+      "vertices": 38199,
+      "depth": 1.2724187791335462,
+      "height": 1.5309309806742304,
+      "width": 1.1639570770633791,
+      "planes": 0,
+      "materials": 8,
+      "rightX": 0.9999999999534261,
+      "leftX": -0.9999999998137057,
+      "scaleX": 1,
+      "timing": {
+        "constructionMs": 29.600000001490116,
+        "readyMs": 29.600000001490116
+      }
+    },
+    {
+      "code": "fighter",
+      "metadata": {
+        "quraCharacterGeometry": "closed-volumetric-3d",
+        "frontAxis": "-Z",
+        "footAnchorY": 0,
+        "nominalHeightM": 1.55,
+        "nominalWidthM": 1.2,
+        "nominalDepthM": 0.9,
+        "canonicalCharacter": "fighter",
+        "bodyCards": false,
+        "planes": 0,
+        "meshes": 31,
+        "vertices": 39455
+      },
+      "meshes": 31,
+      "highMeshes": 30,
+      "lowMeshes": 20,
+      "lowVolumetric": true,
+      "vertices": 39455,
+      "depth": 1.2604142552976239,
+      "height": 1.4804699574283529,
+      "width": 1.1630381946610522,
+      "planes": 0,
+      "materials": 8,
+      "rightX": 0.9999999999534261,
+      "leftX": -0.9999999998137057,
+      "scaleX": 1,
+      "timing": {
+        "constructionMs": 28.200000002980232,
+        "readyMs": 28.299999997019768
+      }
+    },
+    {
+      "code": "glamour",
+      "metadata": {
+        "quraCharacterGeometry": "closed-volumetric-3d",
+        "frontAxis": "-Z",
+        "footAnchorY": 0,
+        "nominalHeightM": 1.55,
+        "nominalWidthM": 1.2,
+        "nominalDepthM": 0.9,
+        "canonicalCharacter": "glamour",
+        "bodyCards": false,
+        "planes": 0,
+        "meshes": 25,
+        "vertices": 51972
+      },
+      "meshes": 25,
+      "highMeshes": 24,
+      "lowMeshes": 15,
+      "lowVolumetric": true,
+      "vertices": 51972,
+      "depth": 1.2741256329589188,
+      "height": 1.5595285442928177,
+      "width": 1.1777886656424592,
+      "planes": 0,
+      "materials": 8,
+      "rightX": 0.9999999999534261,
+      "leftX": -0.9999999998137057,
+      "scaleX": 1,
+      "timing": {
+        "constructionMs": 73.40000000596046,
+        "readyMs": 73.40000000596046
+      }
+    }
+  ],
+  "captures": [
+    "qa/v052/hens-3d/ryaba-front.png",
+    "qa/v052/hens-3d/ryaba-side.png",
+    "qa/v052/hens-3d/ryaba-rear.png",
+    "qa/v052/hens-3d/ryaba-three-quarter.png",
+    "qa/v052/hens-3d/fool-front.png",
+    "qa/v052/hens-3d/professor-front.png",
+    "qa/v052/hens-3d/fighter-front.png",
+    "qa/v052/hens-3d/glamour-front.png",
+    "qa/v052/hens-3d/ryaba-fall.png",
+    "qa/v052/hens-3d/ryaba-walk.png",
+    "qa/v052/hens-3d/ryaba-peck.png",
+    "qa/v052/hens-3d/ryaba-dance.png"
+  ],
+  "limits": [
+    "Actual model in an isolated development studio with the game engine/HDR, not a physical-device performance certification.",
+    "Earlier room-based orbit frames were invalid because adjacent hens and the booth wall occluded the camera; replaced by these controlled studio frames."
+  ],
+  "geometryCache": [
+    {
+      "constructionMs": 11.899999998509884,
+      "meshes": 29,
+      "shared": true,
+      "all3D": true
+    },
+    {
+      "constructionMs": 9.899999998509884,
+      "meshes": 29,
+      "shared": true,
+      "all3D": true
+    },
+    {
+      "constructionMs": 24.299999997019768,
+      "meshes": 29,
+      "shared": true,
+      "all3D": true
+    }
+  ],
+  "passed": true
+}

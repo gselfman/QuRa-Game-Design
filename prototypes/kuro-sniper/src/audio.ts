@@ -79,11 +79,14 @@ export class AudioDirector {
   output: GainNode | null = null;
   musicBus: GainNode | null = null;
   ambienceBus: GainNode | null = null;
+  physiologyBus: GainNode | null = null;
   enabled = true;
   volume = 0.38;
   musicEnabled = true;
   musicVolume = 0.3;
   ambienceVolume = 0.55;
+  physiologyVolume = 0.85;
+  aiming = false;
   lastBeat = -1;
   lastChirp = 0;
   lastRustle = 0;
@@ -109,10 +112,16 @@ export class AudioDirector {
   themeKey = "theme-01";
   physiology = { pulse: 72, holding: false, breath: 100, active: false };
   physiologyEvents = { heartbeats: 0, breaths: 0 };
+  henEvents = { complaints: 0, idle: 0 };
   private themeLoads = new Set<string>();
   private lastBreathAt = -10;
   private heldLastFrame = false;
   private breathNodes = new Set<AudioBufferSourceNode>();
+  private breathGains = new Map<AudioBufferSourceNode, GainNode>();
+  private complaintIndex = 0;
+  private lastComplaintAt = -10;
+  private pendingComplaint: {code: string; until: number} | null = null;
+  private musicGainTarget = -1;
   private ambientBuffer: AudioBuffer | null = null;
 
   start() {
@@ -122,6 +131,7 @@ export class AudioDirector {
       this.master = this.ctx.createGain();
       this.musicBus = this.ctx.createGain();
       this.ambienceBus = this.ctx.createGain();
+      this.physiologyBus = this.ctx.createGain();
       const limiter = this.ctx.createDynamicsCompressor();
       limiter.threshold.value = -12;
       limiter.knee.value = 9;
@@ -131,19 +141,29 @@ export class AudioDirector {
       this.master.connect(this.output);
       this.musicBus.connect(this.output);
       this.ambienceBus.connect(this.output);
+      this.physiologyBus.connect(this.output);
       this.output.connect(limiter);
       limiter.connect(this.ctx.destination);
       this.output.gain.value = this.enabled ? this.volume : 0;
       this.musicBus.gain.value = this.musicEnabled ? this.musicVolume : 0;
       this.ambienceBus.gain.value = this.ambienceVolume;
+      this.physiologyBus.gain.value = this.physiologyVolume;
       this.makeAmbientBuffer();
     }
-    void this.ctx.resume();
+    void this.ctx.resume().catch(() => { /* A later trusted gesture may unlock audio. */ });
     this.running = true;
     if (!this.loaded) {
       this.loaded = true;
-      for (const name of ["hen-cluck", "gravity-field"])
+      for (const name of ["gravity-field"])
         void this.loadSample(name, `/assets/audio/${name}.wav`);
+      for (const name of ["hen-complaint-1", "hen-complaint-2", "hen-complaint-3", "hen-idle"])
+        void this.loadSample(name, `/assets/audio/v052/${name}.wav`).then(ok => {
+          if (ok && this.pendingComplaint && this.running && this.ctx && this.ctx.currentTime <= this.pendingComplaint.until) {
+            const pending = this.pendingComplaint;
+            this.pendingComplaint = null;
+            this.henDisgruntled(pending.code);
+          }
+        });
       void this.loadSample("nature", "/assets/audio/v051/nature-forest.mp3")
         .then((ok) => {
           if (!ok) return;
@@ -234,6 +254,15 @@ export class AudioDirector {
     this.musicEnabled = enabled;
     this.updateMusicBus();
   }
+  setPhysiologyVolume(value: number) {
+    this.physiologyVolume = Number.isFinite(value) ? clamp(value) : 0.85;
+    if (this.ctx && this.physiologyBus) {
+      const gain=this.physiologyBus.gain,now=this.ctx.currentTime;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(gain.value,now);
+      gain.linearRampToValueAtTime(this.physiologyVolume,now+0.06);
+    }
+  }
   setEnvironment(id: string) {
     if (this.environment === id) return;
     this.environment = id;
@@ -281,10 +310,8 @@ export class AudioDirector {
       pulse: clamp(pulse, 50, 150), holding,
       breath: clamp(breath, 0, 100), active,
     };
-    if ((!active || holding || this.bulletCam) && this.breathNodes.size) {
-      for (const source of this.breathNodes) { try { source.stop(); } catch {} }
-      this.breathNodes.clear();
-    }
+    if ((!active || holding || this.bulletCam) && this.breathNodes.size) this.stopBreaths();
+    this.updateMusicBus();
     if (!active || !this.ctx || !this.enabled || !this.running || this.bulletCam) {
       this.heldLastFrame = holding;
       return;
@@ -306,8 +333,19 @@ export class AudioDirector {
     // pitched oscillator: this is respiration, not a rising electronic cue.
     const inhale = 0.9 - effort * 0.28;
     const exhale = 1.35 - effort * 0.35;
-    this.airEnvelope(inhale, 0.018 + effort * 0.042, 780 + effort * 260, 0, -0.07);
-    this.airEnvelope(exhale, 0.025 + effort * 0.055, 490 + effort * 230, inhale + 0.13, 0.07);
+    this.airEnvelope(inhale, 0.14 + effort * 0.17, 1350 + effort * 550, 0, -0.06);
+    this.airEnvelope(exhale, 0.18 + effort * 0.21, 1000 + effort * 450, inhale + 0.13, 0.06);
+  }
+  private stopBreaths() {
+    if (!this.ctx) return;
+    const now=this.ctx.currentTime;
+    for (const source of this.breathNodes) {
+      const gain=this.breathGains.get(source);
+      if (gain) {gain.gain.cancelScheduledValues(now);gain.gain.setTargetAtTime(0.0001,now,0.008);}
+      try {source.stop(now+0.035);} catch {}
+    }
+    this.breathNodes.clear();
+    this.breathGains.clear();
   }
   private airEnvelope(duration: number, level: number, cutoff: number, delay = 0, pan = 0) {
     if (!this.ctx || !this.master || !this.enabled) return;
@@ -329,10 +367,11 @@ export class AudioDirector {
     filter.type = "lowpass"; filter.frequency.value = cutoff;
     highpass.type = "highpass"; highpass.frequency.value = 140;
     gain.gain.value = level; panner.pan.value = pan;
-    source.connect(highpass); highpass.connect(filter); filter.connect(gain); gain.connect(panner); panner.connect(this.master);
+    source.connect(highpass); highpass.connect(filter); filter.connect(gain); gain.connect(panner); panner.connect(this.physiologyBus || this.master);
     source.start(this.ctx.currentTime + delay);
     this.breathNodes.add(source);
-    this.track(source, () => { this.breathNodes.delete(source); filter.disconnect(); highpass.disconnect(); gain.disconnect(); panner.disconnect(); });
+    this.breathGains.set(source,gain);
+    this.track(source, () => { this.breathNodes.delete(source);this.breathGains.delete(source); filter.disconnect(); highpass.disconnect(); gain.disconnect(); panner.disconnect(); });
   }
   setWind(speed: number) {
     this.windSpeed = clamp(Math.abs(speed), 0, 15);
@@ -358,12 +397,16 @@ export class AudioDirector {
     this.updateMusicBus();
   }
   private updateMusicBus() {
-    if (this.musicBus && this.ctx)
+    const duck=this.bulletCam ? 0.42 : this.physiology.active ? (this.aiming ? 0.38 : 0.72) : 1;
+    const target=this.musicEnabled ? this.musicVolume*duck : 0;
+    if (this.musicBus && this.ctx && Math.abs(target-this.musicGainTarget)>0.0001) {
+      this.musicGainTarget=target;
       this.musicBus.gain.setTargetAtTime(
-        this.musicEnabled ? this.musicVolume * (this.bulletCam ? 0.42 : 1) : 0,
+        target,
         this.ctx.currentTime,
         0.12,
       );
+    }
   }
   stop() {
     this.generation++;
@@ -373,6 +416,10 @@ export class AudioDirector {
     this.heldLastFrame = false;
     this.physiology.active = false;
     this.breathNodes.clear();
+    this.breathGains.clear();
+    this.pendingComplaint=null;
+    this.lastComplaintAt=-10;
+    this.aiming=false;
     this.bulletCam = false;
     this.musicStem = null;
     this.gravityStem = null;
@@ -402,6 +449,7 @@ export class AudioDirector {
     type: OscillatorType = "sine",
     end?: number,
     delay = 0,
+    bus: GainNode | null = this.master,
   ) {
     if (!this.ctx || !this.master || !this.enabled) return;
     const now = this.ctx.currentTime + delay,
@@ -421,7 +469,7 @@ export class AudioDirector {
     );
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     o.connect(gain);
-    gain.connect(this.master);
+    gain.connect(bus || this.master);
     o.start(now);
     o.stop(now + duration + 0.01);
     this.track(o, () => gain.disconnect());
@@ -638,6 +686,22 @@ export class AudioDirector {
       this.noise(0.015, 0.06, 4400, unlock + 0.4, "highpass");
     }
   }
+  /** Healthy, irritated poultry reaction; one event per actual hit/fall cue. */
+  henDisgruntled(code = "ryaba") {
+    if (!this.ctx || !this.enabled || !this.running) return false;
+    const now=this.ctx.currentTime;
+    if (now-this.lastComplaintAt<0.15) return false;
+    const choices=["hen-complaint-1","hen-complaint-2","hen-complaint-3"].filter(name=>!!this.samples[name]);
+    if (!choices.length) {
+      this.pendingComplaint={code,until:now+1.5};
+      return false;
+    }
+    const rate=({ryaba:0.99,fool:1.04,professor:0.97,fighter:0.95,glamour:1.03} as Record<string,number>)[code]||1;
+    const name=choices[this.complaintIndex++%choices.length];
+    const played=this.sample(name,0.84,rate,0.015,0);
+    if(played){this.lastComplaintAt=now;this.henEvents.complaints++;}
+    return played;
+  }
   play(name: string, family = "airgun") {
     if (name === "fire") this.weapon(family);
     if (name === "hit") {
@@ -648,13 +712,10 @@ export class AudioDirector {
       this.noise(0.07, 0.08, 3600, 0.13, "highpass");
       this.noise(0.045, 0.045, 2600, 0.2, "bandpass");
       this.noise(0.19, 0.14, 520, 0.23);
-      this.sample("hen-cluck", 0.46, 1.04, 0.23);
     }
+    if (name === "hen-complaint") this.henDisgruntled(family);
     if (name === "hen") {
-      if (!this.sample("hen-cluck", 0.58, 1.17)) {
-        this.tone(420, 0.18, 0.13, "triangle", 240);
-        this.tone(560, 0.2, 0.1, "triangle", 320, 0.16);
-      }
+      this.henDisgruntled(family);
       this.noise(0.35, 0.07, 1200);
     }
     if (name === "miss") {
@@ -665,20 +726,20 @@ export class AudioDirector {
       this.noise(0.14, 0.08, 650);
       this.tone(85, 0.11, 0.06, "triangle", 40);
       this.noise(0.2, 0.04, 2700, 0.09, "highpass");
-      this.sample("hen-cluck", 0.28, 1.02, 0.1);
+      this.sample("hen-idle", 0.36, 1, 0.1);
     }
     if (name === "cluck") {
       const rate =
         (
           {
             ryaba: 1,
-            fool: 1.16,
-            professor: 0.92,
-            fighter: 0.84,
-            glamour: 1.12,
+            fool: 1.04,
+            professor: 0.98,
+            fighter: 0.96,
+            glamour: 1.03,
           } as Record<string, number>
         )[family] || 1;
-      this.sample("hen-cluck", 0.24, rate, 0, (Math.random() - 0.5) * 0.8);
+      if(this.ctx && this.ctx.currentTime-this.lastComplaintAt>1 && this.sample("hen-idle", 0.28, rate, 0, (Math.random() - 0.5) * 0.8))this.henEvents.idle++;
     }
     if (name === "gravity") {
       this.tone(86, 0.85, 0.035, "triangle", 40);
@@ -697,7 +758,7 @@ export class AudioDirector {
       this.noise(0.65, 0.08, 2800);
       this.noise(0.4, 0.055, 1300, 0.55);
     }
-    if (name === "breath" || name === "exhale") this.airEnvelope(0.65, 0.038, 520);
+    if (name === "breath" || name === "exhale") this.airEnvelope(0.65, 0.14, 1100);
     if (name === "click") this.noise(0.018, 0.065, 1300, 0, "bandpass");
     if (name === "pop") {
       this.noise(0.045, 0.36, 4800);
@@ -771,6 +832,7 @@ export class AudioDirector {
     gravity = false,
   ) {
     if (!this.ctx || !this.enabled) return;
+    this.aiming=ads;
     this.running = true;
     this.ensureBeds();
     this.abilityMusic(time, sensory, gravity, ads);
@@ -780,9 +842,14 @@ export class AudioDirector {
       if (this.physiology.active && !this.bulletCam) {
         this.physiologyEvents.heartbeats++;
         const effort = clamp((pulse - 64) / 58);
-        const gain = (ads ? 1 : 0.65) * (0.012 + effort * 0.008);
-        this.tone(53, 0.09, gain, "sine", 42);
-        this.tone(47, 0.1, gain * 0.63, "sine", 37, 0.14);
+        const gain = (ads ? 1 : 0.8) * (0.065 + effort * 0.045);
+        const bus=this.physiologyBus||this.master;
+        this.tone(58, 0.11, gain, "sine", 43, 0, bus);
+        this.tone(51, 0.11, gain * 0.68, "sine", 38, 0.14, bus);
+        // Quiet higher partials carry the pulse on laptop/phone speakers;
+        // the fundamental remains a low, soft double beat rather than a ping.
+        this.tone(128,0.065,gain*0.40,"sine",91,0.006,bus);
+        this.tone(112,0.07,gain*0.25,"sine",82,0.147,bus);
       }
     }
     if (this.ambientStem) {

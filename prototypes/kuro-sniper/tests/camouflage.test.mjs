@@ -79,6 +79,10 @@ test("a detection decision is sampled once per warned volley, never once per ren
     g.time = 8.6;
     const t = g.targets[0];
     g.updatePaintballTarget(t, 0);
+    assert(g.paintThreat, "selection telegraphs a real acquisition instead of an instant volley");
+    const duration = g.paintThreat.remaining;
+    g.time += duration;
+    g.updatePaintballThreat(duration);
     const incoming = g.incoming.length;
     for (let frame = 0; frame < 1000; frame++) g.updatePaintballTarget(t, 0);
     assert.equal(g.incoming.length, incoming);
@@ -103,6 +107,9 @@ test("seeded volley frequencies track 100%, 50%, 35%, 15% and a rare but nonzero
       );
       g.time = 8.6;
       g.updatePaintballTarget(g.targets[0], 0);
+      const duration = g.paintThreat.remaining;
+      g.time += duration;
+      g.updatePaintballThreat(duration);
       count += g.incoming.length;
     }
     observed[id] = count / samples;
