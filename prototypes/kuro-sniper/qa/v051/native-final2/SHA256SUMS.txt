@@ -1,0 +1,5 @@
+a97c608acebe39cfb19d352886bc2e8a4b9f463decc1a954881cc00a0dca9d66  QuRa-Sniper-0.5.1-macOS-AppleSilicon.zip
+d4f90cc30d5b53944946345c77f7e871cb4a7ad2c9889b1e0bfb9eb2cccafb87  QuRa-Sniper-0.5.1-Windows-x64.zip
+07cacb72764199c8f7cd9ddedf96d25fade40b80db623046b13d7fccb6cdcb9f  QuRa-Sniper-0.5.1-iOS-UnsignedDevice.zip
+bf52e68e6c649a3ed11c6b96ee8810c592327c6ca3f012976dd6beaa2734d80a  QuRa-Sniper-0.5.1-iOS-Simulator-ARM64.zip
+f80be9ac79938ab19eaf1ef981fa23e092ed306e6b7450c727b3cc298f25c412  QuRa-Sniper-0.5.1-iOS-Xcode-Project.zip

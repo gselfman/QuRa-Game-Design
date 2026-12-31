@@ -1,0 +1,20 @@
+{
+  "snapshotJs": "assets/index-BzddHEsM.js",
+  "snapshotJsSha256": "3bb306d70fcde4e1116b22efa15a7ebc912758a16a90bd8f8ede80804f3d8828",
+  "device": "iPhone 16 Pro",
+  "runtime": "iOS18.4 Simulator",
+  "qaHooks": false,
+  "physicalDevice": false,
+  "scope": "Normal launch/home screen only; gameplay/touch/FPS on physical iPhone/iPad not tested.",
+  "passed": true,
+  "screenshot": "/private/tmp/qura-v051-desktop-ios/ios-native-home.png",
+  "size": [
+    1206,
+    2622
+  ],
+  "entropy": 4.991632187950525,
+  "version": "0.5.1",
+  "build": "501",
+  "sha256": "995ca6535d43327c58597ca325801ef3f6dadb1a764e81393c72928bc1b9d5d3",
+  "shutdownAfterTest": true
+}
