@@ -4,7 +4,10 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 const base=process.env.QURA_LIVE_URL||'https://gselfman.github.io/QuRa-Game-Design/sniper/';
 const out=process.env.QURA_LIVE_REPORT||'qa/v051/live-final';fs.mkdirSync(out,{recursive:true});
-const r={base,expectedEntry:'assets/index-B-pQamBE.js',errors:[],screenshots:[],scopes:[]};
+const expectedBuild=process.env.QURA_EXPECTED_BUILD_DIR||'/private/tmp/qura-v051-pages-ci/site/sniper';
+const expectedHTML=fs.readFileSync(expectedBuild+'/index.html','utf8');
+const expectedEntry=expectedHTML.match(/src="[^"]*\/sniper\/([^"]+\.js)"/)[1];
+const r={base,expectedEntry,expectedBuild,ciRun:52923719977,sourceCommit:'6006a0ef68baa4c66975a0f4391e9f8af4f2fbd4',errors:[],screenshots:[],scopes:[]};
 const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--ignore-gpu-blocklist']});
 try{
  const ctx=await b.newContext({viewport:{width:1440,height:900},locale:'ru-RU'});const p=await ctx.newPage();p.on('pageerror',e=>r.errors.push(String(e)));p.on('response',x=>{if(x.status()>=400)r.errors.push(`${x.status()} ${x.url()}`)});
@@ -12,7 +15,7 @@ try{
  assert.equal(await p.evaluate(()=>typeof window.__KS_QA__),'undefined');assert.match(await p.locator('.mode-tag').innerText(),/0\.5\.1/);
  const entry=await p.locator('script[type=module]').getAttribute('src');assert(entry.endsWith(r.expectedEntry));
  const bytes=await (await p.request.get(new URL(entry,base).href)).body();r.jsSha256=crypto.createHash('sha256').update(bytes).digest('hex');
- const local=fs.readFileSync('/private/tmp/qura-v051-pages-final/'+r.expectedEntry);assert.equal(r.jsSha256,crypto.createHash('sha256').update(local).digest('hex'));
+ const local=fs.readFileSync(expectedBuild+'/'+r.expectedEntry);assert.equal(r.jsSha256,crypto.createHash('sha256').update(local).digest('hex'));
  await p.locator('#start').click();await p.keyboard.down('Shift');assert(await p.locator('#breath').evaluate(e=>e.classList.contains('active')));await p.keyboard.press('q');
  await p.keyboard.press('Space');await p.locator('#bullet-cinematic:not(.hidden)').waitFor();await p.keyboard.up('Shift');
  await p.waitForFunction(()=>document.querySelector('#ammo').textContent==='17');

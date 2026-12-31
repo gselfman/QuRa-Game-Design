@@ -1,0 +1,11 @@
+{
+  "run": 52923719977,
+  "sourceCommit": "6006a0ef68baa4c66975a0f4391e9f8af4f2fbd4",
+  "artifact": 18311873308,
+  "entry": "assets/index-BGPRCqZS.js",
+  "entrySha256": "144ba21aa55870883ff49035cdaf21752cab29eb36e3766ecef806c4954bc7b6",
+  "liveByteIdenticalToCIPayload": true,
+  "localCompiledCodeEqualAfterChunkFilenameHashNormalization": true,
+  "cssByteIdentical": true,
+  "note": "Vite/Rollup circular chunk filename hashes differ between local and CI build; exact non-hash code and actual CI deployment payload were compared. The first local filename assertion was not a gameplay failure; preserved separately."
+}

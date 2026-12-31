@@ -1,0 +1,55 @@
+{
+  "base": "https://gselfman.github.io/QuRa-Game-Design/sniper/",
+  "expectedEntry": "assets/index-BGPRCqZS.js",
+  "expectedBuild": "/private/tmp/qura-v051-pages-ci/site/sniper",
+  "ciRun": 52923719977,
+  "sourceCommit": "6006a0ef68baa4c66975a0f4391e9f8af4f2fbd4",
+  "errors": [],
+  "screenshots": [
+    "normal-shot.png",
+    "level2-scope.png",
+    "level9-scope.png",
+    "level10-scope.png",
+    "level11-scope.png"
+  ],
+  "scopes": [
+    {
+      "level": 2,
+      "sd": 57.999275925563424,
+      "frames": 33,
+      "min": 2,
+      "zoom": 2,
+      "version": "ДОБРЫЙ ТИР · 0.5.1"
+    },
+    {
+      "level": 9,
+      "sd": 59.64493504597398,
+      "frames": 75,
+      "min": 2,
+      "zoom": 100,
+      "version": "ДОБРЫЙ ТИР · 0.5.1"
+    },
+    {
+      "level": 10,
+      "sd": 59.74323725906465,
+      "frames": 116,
+      "min": 2,
+      "zoom": 100,
+      "version": "ДОБРЫЙ ТИР · 0.5.1"
+    },
+    {
+      "level": 11,
+      "sd": 50.43165987234996,
+      "frames": 157,
+      "min": 2,
+      "zoom": 16,
+      "version": "ДОБРЫЙ ТИР · 0.5.1"
+    }
+  ],
+  "jsSha256": "144ba21aa55870883ff49035cdaf21752cab29eb36e3766ecef806c4954bc7b6",
+  "normalShot": {
+    "ammo": "17",
+    "score": "13"
+  },
+  "passed": true
+}

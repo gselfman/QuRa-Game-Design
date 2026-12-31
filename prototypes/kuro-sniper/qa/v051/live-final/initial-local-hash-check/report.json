@@ -1,0 +1,9 @@
+{
+  "base": "https://gselfman.github.io/QuRa-Game-Design/sniper/",
+  "expectedEntry": "assets/index-B-pQamBE.js",
+  "errors": [],
+  "screenshots": [],
+  "scopes": [],
+  "passed": false,
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(entry.endsWith(r.expectedEntry))\n"
+}
