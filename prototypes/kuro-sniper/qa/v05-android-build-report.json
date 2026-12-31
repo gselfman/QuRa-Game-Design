@@ -1,7 +1,7 @@
 {
   "snapshotJs": "assets/index-rZxcU1jb.js",
   "snapshotSha256": "ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61",
-  "releaseStatus": "verified-final-local-build; physical-device-test-pending",
+  "releaseStatus": "verified-final-local-build; emulator-smoke-passed-with-gpu-warnings; physical-device-test-pending",
   "version": "0.5.0",
   "applicationId": "com.qura.sniper",
   "compileSdk": 36,
@@ -23,7 +23,7 @@
     "apk": {
       "file": "QuRa-Sniper-v0.5.0-debug.apk",
       "bytes": 61613165,
-      "sha256": "062683ed533f6955c02e911fd988e6e0e88cbe85ef58c557125e4b50da731fe8",
+      "sha256": "1ace22782431d3229c5b3a1b211a732aa3053af68d7655d5c0c4b9bd1b3ce7c4",
       "webAssetsVerified": [
         {
           "file": "assets/index-rZxcU1jb.js",
@@ -74,8 +74,8 @@
     },
     "aab": {
       "file": "QuRa-Sniper-v0.5.0-unsigned.aab",
-      "bytes": 58687362,
-      "sha256": "cedc2851537a7febcc682e320ebeb365e79dbebe796e96dd82fede34f3560a77",
+      "bytes": 58687316,
+      "sha256": "d293e67673c6a1720d8105640666b18a97eae57ec495d9f04bc542da3ff290f9",
       "webAssetsVerified": [
         {
           "file": "assets/index-rZxcU1jb.js",
@@ -125,12 +125,89 @@
       "exactPayloadMatch": true
     }
   },
-  "initialBuild": "3m51s;211 executed",
-  "finalIncrementalBuild": "1m31s;65 executed,146 up-to-date",
-  "legalFiles": [
-    "Capacitor-MIT.txt",
-    "BabylonJS-Apache-2.0.txt",
-    "THIRD_PARTY_NOTICES.txt",
-    "Onest-OFL.txt"
-  ]
+  "androidEmulatorTested": true,
+  "emulatorRuntime": {
+    "status": "passed-functional-smoke-with-emulator-gpu-warnings",
+    "androidEmulatorTested": true,
+    "physicalDeviceTested": false,
+    "androidApi": 35,
+    "systemImage": "system-images;android-35;google_apis;arm64-v8a revision9",
+    "webView": "com.google.android.webview 124.0.6367.219",
+    "gpu": "official emulator host GPU / Apple Metal via MoltenVK, HVF acceleration",
+    "avd": "isolated qura_api35_smoke, 2cores,1536MB,780x1688,density320",
+    "actualAppPid": 3047,
+    "ordinaryUiOnly": true,
+    "gameQaFlagsOrHooks": false,
+    "renderer": "Babylon.js8.56.2 WebGL2",
+    "lowGraphics": true,
+    "cases": {
+      "home": "passed",
+      "start": "passed",
+      "portraitADS": "passed",
+      "portraitShot": {
+        "ammoBefore": 18,
+        "ammoAfter": 17,
+        "targets": "1/1",
+        "score": 13,
+        "xp": 11,
+        "dollars": 14
+      },
+      "sensorRotation": "passed to landscape viewport776x342",
+      "level2World": "passed actual screen with barn,wood,horse props",
+      "level2Scope": "passed actual enlarged hen/target/wood visible in lens at2x",
+      "level2Shot": {
+        "ammoBefore": 18,
+        "ammoAfter": 17,
+        "targets": "1/1",
+        "score": 13,
+        "xp": 12,
+        "dollars": 15
+      }
+    },
+    "safeAreaAfterLoad": {
+      "documentReady": "complete",
+      "documentElementPresent": true,
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px",
+      "note": "WebView bounds already exclude native system bars"
+    },
+    "warnings": {
+      "safeAreaInjectionTypeErrorsBeforePatch": 3,
+      "safeAreaInjectionTypeErrorsAfterPatch": 0,
+      "fatalExceptions": 0,
+      "GL_INVALID_FRAMEBUFFER_OPERATION": {
+        "uniqueChromiumMessages": 42,
+        "CapacitorConsoleDuplicateMessages": 42,
+        "totalLogMessages": 84
+      },
+      "GL_INVALID_ENUM": {
+        "uniqueChromiumMessages": 1,
+        "CapacitorConsoleDuplicateMessages": 1,
+        "totalLogMessages": 2
+      },
+      "attribution": "Every saved app log line is PID3047; GPU messages from chromium and duplicated Capacitor/Console, not SystemUI/global logs",
+      "qualifiedCleanGraphics": false,
+      "warningSuppressionOrDriverFlagsChanged": false
+    },
+    "fpsMeasured": false,
+    "audioSubjectivelyTested": false,
+    "shutdownConfirmed": true,
+    "dedicatedAdbServerStopped": true,
+    "limitations": "No physical Android device was tested. Emulator GPU warnings remain; performance/audio and broad device compatibility are not certified."
+  },
+  "capacitorSdkPatch": {
+    "capacitorVersion": "8.7.2",
+    "script": "release-native/patch-capacitor-android.mjs",
+    "scriptSha256": "cc1665efea2a55e7819b1b3045917f94b62270069b8ab0516f8ece0fa5b1bffa",
+    "postinstall": "node patch-capacitor-android.mjs",
+    "compiledGuardDex": "classes4.dex",
+    "safetyTests": "7cases passed: exact source,check,no-modification/idempotence,nullDOM,fourloadedDOMwrites,changedsource,versionreject",
+    "startupTypeErrorFixed": true,
+    "gamePayloadChanged": false,
+    "buildSeconds": 19,
+    "gradleExecutedTasks": 31,
+    "gradleUpToDateTasks": 180
+  }
 }

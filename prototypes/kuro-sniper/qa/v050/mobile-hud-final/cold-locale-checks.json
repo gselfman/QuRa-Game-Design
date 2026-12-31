@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "saved": "auto",
+      "expected": "en",
+      "name": "auto-en",
+      "settings": {
+        "label": "Scope vision",
+        "options": [
+          "Both eyes open",
+          "One eye closed"
+        ],
+        "value": "open",
+        "events": [
+          {
+            "locale": "en",
+            "selection": "auto"
+          }
+        ]
+      },
+      "initialCaption": "Both eyes open",
+      "toggleClosedCaption": "One eye closed",
+      "toggleBackCaption": "Both eyes open",
+      "normalQaHooksAbsent": true,
+      "passed": true
+    },
+    {
+      "saved": "en",
+      "expected": "en",
+      "name": "saved-en",
+      "settings": {
+        "label": "Scope vision",
+        "options": [
+          "Both eyes open",
+          "One eye closed"
+        ],
+        "value": "open",
+        "events": [
+          {
+            "locale": "en",
+            "selection": "en"
+          }
+        ]
+      },
+      "initialCaption": "Both eyes open",
+      "toggleClosedCaption": "One eye closed",
+      "toggleBackCaption": "Both eyes open",
+      "normalQaHooksAbsent": true,
+      "passed": true
+    },
+    {
+      "saved": "fr",
+      "expected": "fr",
+      "name": "saved-fr",
+      "settings": {
+        "label": "Vue dans la lunette",
+        "options": [
+          "Deux yeux ouverts",
+          "Un œil fermé"
+        ],
+        "value": "open",
+        "events": [
+          {
+            "locale": "fr",
+            "selection": "fr"
+          }
+        ]
+      },
+      "initialCaption": "Deux yeux ouverts",
+      "toggleClosedCaption": "Un œil fermé",
+      "toggleBackCaption": "Deux yeux ouverts",
+      "normalQaHooksAbsent": true,
+      "passed": true
+    },
+    {
+      "saved": "zh",
+      "expected": "zh",
+      "name": "saved-zh",
+      "settings": {
+        "label": "瞄准视野",
+        "options": [
+          "双眼睁开",
+          "闭上一只眼"
+        ],
+        "value": "open",
+        "events": [
+          {
+            "locale": "zh",
+            "selection": "zh"
+          }
+        ]
+      },
+      "initialCaption": "双眼睁开",
+      "toggleClosedCaption": "闭上一只眼",
+      "toggleBackCaption": "双眼睁开",
+      "normalQaHooksAbsent": true,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "manualSetLocaleUsed": false,
+  "passed": true
+}

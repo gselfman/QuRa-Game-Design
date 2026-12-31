@@ -61,6 +61,7 @@ jobs:
           info.hosting = 'github-pages';
           fs.writeFileSync(file, JSON.stringify(info, null, 2) + '\n');
           NODE
+          node tools/prepare-pwa.mjs dist
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:

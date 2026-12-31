@@ -1,0 +1,55 @@
+{
+  "directory": "/private/tmp/qura-v05-mobile-final-dist",
+  "fileCount": 199,
+  "uncompressedBytes": 67570517,
+  "entryJavaScript": "assets/index-CA9ZhDZF.js",
+  "entryJavaScriptSHA256": "15bf4075bf2300e1f68b60010a11c1cb6e52ff8121b4c7cae2442ef5c47ce855",
+  "stylesheet": "assets/index-CccRHf_c.css",
+  "stylesheetSHA256": "b98df54a376a41de3c5ccb7789e030f5aa90ea27884a3d74b67b01d234f36be5",
+  "treeSHA256": "16cacc72040b14c808d7d68b3df7d27f02086a151408497c69af779367104783",
+  "treeHashDefinition": "SHA256 of sorted path + NUL + file SHA256 lines, UTF-8, no trailing newline",
+  "pwaRevision": "qura-sniper-v050-e4f7e8852fbd",
+  "typecheckAndBuildPassed": true,
+  "frontendChangesOnly": [
+    "src/mobile.css",
+    "src/expedition-ui.ts reticle display density",
+    "src/i18n.ts initial languagechanged event"
+  ],
+  "parentMaintenanceIncluded": [
+    "public/sw.js",
+    "tools/prepare-pwa.mjs"
+  ],
+  "oldFrozenCandidateUnchanged": true,
+  "emptyOutDir": true,
+  "latestSourceAndMirrorMatch": true,
+  "latestParentServiceWorkerIncluded": true,
+  "serviceWorkerSourceSHA256": "73dfbf0128927e0f3dd223d2870eb685301164e0ac5c5f3348bd52204125b5cd",
+  "preparePwaSourceSHA256": "9b76cf0cab3709a5aaad2531c5b9aa386efb1cc711d7c69297f1214228f5a4e8",
+  "info": {
+    "id": "qura-kuro-sniper-prototype",
+    "version": "0.5.0",
+    "mode": "local-only",
+    "rewards": false,
+    "localRewards": true,
+    "accountRewards": false,
+    "displayName": "QuRa. Снайпер"
+  },
+  "responsiveChecksPassed": true,
+  "additionalLocaleChecksPassed": true,
+  "coldLocaleChecksPassed": true,
+  "coldLocaleCases": [
+    "auto-en",
+    "saved-en",
+    "saved-fr",
+    "saved-zh"
+  ],
+  "manualSetLocaleUsed": false,
+  "sourceFreezeReady": true,
+  "treeSHA256BeforeMarketingRefresh": "368cb37dd93bff9227a0c1e7c5b0362ae253bb89237defaa6948d25778da8bbf",
+  "marketingRefresh": {
+    "file": "landing/screens/forest.webp",
+    "origin": "Actual normal game StoreKit landscape capture, post-wipe visual fix",
+    "formatOnly": "WebP export 1280x720",
+    "gameOrPrecacheContentChanged": false
+  }
+}

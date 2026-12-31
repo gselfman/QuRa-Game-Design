@@ -1,0 +1,17 @@
+{
+  "tool": "built-in ImageGen",
+  "purpose": "Promotional key art, not a gameplay screenshot",
+  "source": "marketing/source/qura-feature-original.png",
+  "export": "marketing/qura-feature-1024x500.jpg",
+  "prompt": "Create a polished promotional feature graphic for the original videogame QuRa, using the supplied images only as authorized reference material. Supporting reference 1 is an actual screenshot of our game's alpine meadow and wood-and-metal sporting equipment; reference 2 is the owner's canonical Ryaba hen character. Preserve her recognizable design, straw hat, spectacles, cream and brown feathers, leather waistcoat and friendly expressive face. This is promotional key art, not a fabricated gameplay screenshot. Wide landscape approximately 2.048:1 composition suitable for final 1024x500 export. Rich green meadow, layered forest and blue alpine mountains under luminous clouds; rustic wooden perch with a small red-and-cream circular target hanging UNDER the hen's platform, one bright tied balloon to reinforce the friendly target game. The hen sits comfortably and unharmed, wings slightly open, charming and lively. At lower left a cropped detailed sporting scope and walnut rifle as a still-life prop, pointing safely towards the separate circular target below the platform, no person aiming at an animal, no muzzle flash or projectile. Elegant warm sunshine, realistic tactile wood, grass and metal, cinematic depth, high production-quality feather detail matching the provided character, natural color grading. Readable warm gold title 'QuRa' only, near the central upper third with generous breathing room. Keep character, title and target comfortably inside central 80% safe area. No interface HUD, no phone frame, no screenshot labels, no store logos, no badges, no prices, no fake awards, no extra typography, no watermark. Opaque full-bleed background.",
+  "conversion": "JPEG export at 1024x500, opaque, via sips; generated original retained",
+  "references": [
+    "Actual v0.5.0 field game screenshot",
+    "Owner-provided canonical Ryaba perch artwork"
+  ],
+  "alt": {
+    "en": "QuRa hen on a wooden perch above a circular target in a green alpine meadow.",
+    "ru": "Курочка QuRa на деревянном насесте над круглой мишенью среди альпийского луга."
+  },
+  "specification": "https://support.google.com/googleplay/android-developer/answer/9866151?hl=en"
+}

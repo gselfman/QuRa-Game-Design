@@ -396,6 +396,9 @@ export function initI18n() {
       schedule(document.documentElement);
   });
   refresh();
+  dispatchEvent(
+    new CustomEvent("languagechanged", { detail: { locale, selection } }),
+  );
   addEventListener("languagechange", () => {
     if (selection === "auto") setLocale("auto");
   });

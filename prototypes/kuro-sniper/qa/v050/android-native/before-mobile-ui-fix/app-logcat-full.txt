@@ -1,0 +1,488 @@
+--------- beginning of main
+12-31 02:34:09.761  3047  3047 I com.qura.sniper: Late-enabling -Xcheck:jni
+12-31 02:34:09.838  3047  3047 I com.qura.sniper: Using CollectorTypeCMC GC.
+12-31 02:34:09.966  3047  3047 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-31 02:34:10.930  3047  3047 W ziparchive: Unable to open '/data/app/~~6T6Chu1sQuT-L4M6yJ_yyA==/com.qura.sniper-ecVHqQ6nnHwgDPDjzLno6g==/base.dm': No such file or directory
+12-31 02:34:10.930  3047  3047 W ziparchive: Unable to open '/data/app/~~6T6Chu1sQuT-L4M6yJ_yyA==/com.qura.sniper-ecVHqQ6nnHwgDPDjzLno6g==/base.dm': No such file or directory
+12-31 02:34:11.102  3047  3047 D nativeloader: Configuring clns-7 for other apk /data/app/~~6T6Chu1sQuT-L4M6yJ_yyA==/com.qura.sniper-ecVHqQ6nnHwgDPDjzLno6g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~6T6Chu1sQuT-L4M6yJ_yyA==/com.qura.sniper-ecVHqQ6nnHwgDPDjzLno6g==/lib/arm64, permitted_path=/data:/mnt/expand:/data/user/0/com.qura.sniper
+12-31 02:34:11.469  3047  3047 V GraphicsEnvironment: Currently set values for:
+12-31 02:34:11.474  3047  3047 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-31 02:34:11.475  3047  3047 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-31 02:34:11.475  3047  3047 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-31 02:34:11.475  3047  3047 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-31 02:34:11.634  3047  3047 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-31 02:34:11.774  3047  3047 W com.qura.sniper: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-31 02:34:11.815  3047  3047 I WebViewFactory: Loading com.google.android.webview version 124.0.6367.219 (code 636771932)
+--------- beginning of system
+12-31 02:34:11.825  3047  3047 V ResourcesManager: The following library key has been added: ResourcesKey{ mHash=eda5f0b0 mResDir=null mSplitDirs=[] mOverlayDirs=[/product/overlay/EmulationPixel5/EmulationPixel5Overlay.apk,/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk,/data/resource-cache/com.android.systemui-neutral-CBWJ.frro,/data/resource-cache/com.android.systemui-accent-jKjQ.frro,/data/resource-cache/com.android.systemui-dynamic-Q1kL.frro] mLibDirs=[/data/app/~~skYqWfD3QkMEaDDCSJebwg==/com.google.android.webview-n6NhAofHCuiY6F2HscNHVA==/WebViewGoogle.apk,/data/app/~~qrZpCZq7akyRl-Q1flCeug==/com.google.android.trichromelibrary_636771932-7W-2eJJSh4BKACaeBAKsXg==/TrichromeLibrary.apk,/system_ext/framework/androidx.window.extensions.jar] mDisplayId=0 mOverrideConfig=v35 mCompatInfo={320dpi always-compat} mLoaders=[]}
+12-31 02:34:11.835  3047  3047 W ziparchive: Unable to open '/data/app/~~qrZpCZq7akyRl-Q1flCeug==/com.google.android.trichromelibrary_636771932-7W-2eJJSh4BKACaeBAKsXg==/TrichromeLibrary.dm': No such file or directory
+12-31 02:34:11.835  3047  3047 W ziparchive: Unable to open '/data/app/~~qrZpCZq7akyRl-Q1flCeug==/com.google.android.trichromelibrary_636771932-7W-2eJJSh4BKACaeBAKsXg==/TrichromeLibrary.dm': No such file or directory
+12-31 02:34:11.835  3047  3047 W com.qura.sniper: Entry not found
+12-31 02:34:11.841  3047  3047 D nativeloader: Configuring clns-8 for other apk /data/app/~~qrZpCZq7akyRl-Q1flCeug==/com.google.android.trichromelibrary_636771932-7W-2eJJSh4BKACaeBAKsXg==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~skYqWfD3QkMEaDDCSJebwg==/com.google.android.webview-n6NhAofHCuiY6F2HscNHVA==/lib/arm64:/data/app/~~skYqWfD3QkMEaDDCSJebwg==/com.google.android.webview-n6NhAofHCuiY6F2HscNHVA==/WebViewGoogle.apk!/lib/arm64-v8a:/data/app/~~qrZpCZq7akyRl-Q1flCeug==/com.google.android.trichromelibrary_636771932-7W-2eJJSh4BKACaeBAKsXg==/TrichromeLibrary.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-31 02:34:11.844  3047  3047 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-31 02:34:11.850  3047  3047 D nativeloader: Configuring clns-9 for other apk /data/app/~~skYqWfD3QkMEaDDCSJebwg==/com.google.android.webview-n6NhAofHCuiY6F2HscNHVA==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~skYqWfD3QkMEaDDCSJebwg==/com.google.android.webview-n6NhAofHCuiY6F2HscNHVA==/lib/arm64:/data/app/~~skYqWfD3QkMEaDDCSJebwg==/com.google.android.webview-n6NhAofHCuiY6F2HscNHVA==/WebViewGoogle.apk!/lib/arm64-v8a:/data/app/~~qrZpCZq7akyRl-Q1flCeug==/com.google.android.trichromelibrary_636771932-7W-2eJJSh4BKACaeBAKsXg==/TrichromeLibrary.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-31 02:34:11.940  3047  3047 I cr_WVCFactoryProvider: Loaded version=124.0.6367.219 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-31 02:34:11.968  3047  3047 D nativeloader: Load /data/app/~~qrZpCZq7akyRl-Q1flCeug==/com.google.android.trichromelibrary_636771932-7W-2eJJSh4BKACaeBAKsXg==/TrichromeLibrary.apk!/lib/arm64-v8a/libmonochrome_64.so using ns clns-9 from class loader (caller=/data/app/~~skYqWfD3QkMEaDDCSJebwg==/com.google.android.webview-n6NhAofHCuiY6F2HscNHVA==/WebViewGoogle.apk): ok
+12-31 02:34:11.973  3047  3047 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns clns-9 from class loader (caller=/data/app/~~skYqWfD3QkMEaDDCSJebwg==/com.google.android.webview-n6NhAofHCuiY6F2HscNHVA==/WebViewGoogle.apk): ok
+12-31 02:34:11.997  3047  3047 I cr_LibraryLoader: Successfully loaded native library
+12-31 02:34:12.000  3047  3047 I cr_CachingUmaRecorder: Flushed 6 samples from 6 histograms, 0 samples were dropped.
+12-31 02:34:12.014  3047  3091 E chromium: [ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-31 02:34:12.015  3047  3091 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.qura.sniper/app_webview/variations_seed_new"
+12-31 02:34:12.020  3047  3091 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-31 02:34:12.020  3047  3091 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.qura.sniper/app_webview/variations_seed"
+12-31 02:34:12.025  3047  3047 I cr_CombinedPProvider: #registerProvider() provider:WV.V7@805cc5c isPolicyCacheEnabled:false policyProvidersSize:0
+12-31 02:34:12.026  3047  3047 I cr_PolicyProvider: #setManagerAndSource() 0
+12-31 02:34:12.269  3047  3047 I cr_CombinedPProvider: #linkNativeInternal() 1
+12-31 02:34:12.275  3047  3047 I cr_AppResProvider: #getApplicationRestrictionsFromUserManager() Bundle[EMPTY_PARCEL]
+12-31 02:34:12.275  3047  3047 I cr_PolicyProvider: #notifySettingsAvailable() 0
+12-31 02:34:12.275  3047  3047 I cr_CombinedPProvider: #onSettingsAvailable() 0
+12-31 02:34:12.275  3047  3047 I cr_CombinedPProvider: #flushPolicies()
+12-31 02:34:12.498  3047  3108 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-31 02:34:12.899  3047  3047 D Capacitor: Starting BridgeActivity
+12-31 02:34:12.931  3047  3047 D Capacitor: Registering plugin instance: CapacitorCookies
+12-31 02:34:12.940  3047  3047 D Capacitor: Registering plugin instance: WebView
+12-31 02:34:12.941  3047  3047 D Capacitor: Registering plugin instance: CapacitorHttp
+12-31 02:34:12.942  3047  3047 D Capacitor: Registering plugin instance: SystemBars
+12-31 02:34:12.966  3047  3047 W Capacitor: Unable to read file at path public/plugins
+12-31 02:34:12.993  3047  3047 D Capacitor: Loading app at https://localhost
+12-31 02:34:13.058  3047  3142 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-31 02:34:13.058  3047  3142 I EGL_emulation: Opening libGLESv2_emulation.so
+12-31 02:34:13.060  3047  3114 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-31 02:34:13.071  3047  3114 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-31 02:34:13.208  3047  3047 D Capacitor: App started
+12-31 02:34:13.235  3047  3047 D Capacitor: App resumed
+12-31 02:34:13.339  3047  3047 W HWUI    : Unknown dataspace 0
+12-31 02:34:13.400  3047  3116 D Capacitor: Handling local request: https://localhost/
+12-31 02:34:13.596  3047  3083 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-31 02:34:13.599  3047  3083 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-31 02:34:13.622  3047  3083 I Gralloc4: mapper 4.x is not supported
+12-31 02:34:13.814  3047  3059 I HWUI    : Davey! duration=714ms; Flags=1, FrameTimelineVsyncId=15101, IntendedVsync=40616528531, Vsync=40983195183, InputEventId=0, HandleInputStart=40991809435, AnimationStart=40991810560, PerformTraversalsStart=40994551435, DrawStart=41222376935, FrameDeadline=40633195197, FrameInterval=40986097102, FrameStartTime=16666666, SyncQueued=41242793019, SyncStart=41245503477, IssueDrawCommandsStart=41249262769, SwapBuffers=41315814144, FrameCompleted=41333667852, DequeueBufferDuration=3916, QueueBufferDuration=464959, GpuCompleted=41333627186, SwapBuffersCompleted=41333667852, DisplayPresentTime=72904454231359566, CommandSubmissionCompleted=41315814144, 
+12-31 02:34:14.103  3047  3112 D Capacitor: Handling local request: https://localhost/assets/index-rZxcU1jb.js
+12-31 02:34:14.122  3047  3107 D Capacitor: Handling local request: https://localhost/assets/index-6G4qzIu8.css
+12-31 02:34:14.786  3047  3107 W com.qura.sniper: Long monitor contention with owner ThreadPoolForeg (3112) at java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get()(MimeMap.java:475) waiters=0 in java.lang.Object libcore.content.type.MimeMap$MemoizingSupplier.get() for 636ms
+12-31 02:34:15.026  3047  3053 I com.qura.sniper: Compiler allocated 5250KB to compile void android.view.ViewRootImpl.performTraversals()
+12-31 02:34:15.253  3047  3083 D EGL_emulation: app_time_stats: avg=455.13ms min=42.99ms max=1179.23ms count=3
+12-31 02:34:16.765  3047  3142 E chromium: [ERROR:gles2_cmd_decoder_autogen.h(1685)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_ENUM : GetIntegerv: <- error from previous GL command
+12-31 02:34:16.803  3047  3107 D Capacitor: Handling local request: https://localhost/assets/fonts/Onest-Bold.woff2
+12-31 02:34:16.806  3047  3108 D Capacitor: Handling local request: https://localhost/assets/fonts/Onest-Regular.woff2
+12-31 02:34:16.808  3047  3110 D Capacitor: Handling local request: https://localhost/assets/fonts/Onest-SemiBold.woff2
+12-31 02:34:16.877  3047  3047 I Capacitor/Console: File: https://localhost/assets/index-rZxcU1jb.js - Line 4 - Msg: BJS - [02:34:16]: Babylon.js v8.56.2 - WebGL2
+12-31 02:34:17.044  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/rigs.json
+12-31 02:34:17.048  3047  3110 D Capacitor: Handling local request: https://localhost/assets/characters/ryaba/perch.webp
+12-31 02:34:17.049  3047  3116 D Capacitor: Handling local request: https://localhost/assets/characters/fool/perch.webp
+12-31 02:34:17.049  3047  3112 D Capacitor: Handling local request: https://localhost/assets/characters/professor/perch.webp
+12-31 02:34:17.050  3047  3121 D Capacitor: Handling local request: https://localhost/assets/characters/fighter/perch.webp
+12-31 02:34:17.051  3047  3108 D Capacitor: Handling local request: https://localhost/assets/characters/glamour/perch.webp
+12-31 02:34:17.053  3047  3194 D ProfileInstaller: Installing profile for com.qura.sniper
+12-31 02:34:17.081  3047  3116 D Capacitor: Handling local request: https://localhost/assets/materials/ref-wall-color.webp
+12-31 02:34:17.082  3047  3116 D Capacitor: Handling local request: https://localhost/assets/materials/ref-wall-normal.webp
+12-31 02:34:17.082  3047  3107 D Capacitor: Handling local request: https://localhost/assets/materials/ref-wall-orm.webp
+12-31 02:34:17.082  3047  3110 D Capacitor: Handling local request: https://localhost/assets/materials/ref-floor-color.webp
+12-31 02:34:17.083  3047  3108 D Capacitor: Handling local request: https://localhost/assets/materials/ref-floor-normal.webp
+12-31 02:34:17.084  3047  3107 D Capacitor: Handling local request: https://localhost/assets/materials/ref-floor-orm.webp
+12-31 02:34:17.093  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_ENUM : GetIntegerv: <- error from previous GL command
+12-31 02:34:17.451  3047  3083 D EGL_emulation: app_time_stats: avg=272.65ms min=0.90ms max=1928.57ms count=8
+12-31 02:34:17.831  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-00-legL.webp
+12-31 02:34:17.841  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-01-legR.webp
+12-31 02:34:17.841  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-02-body.webp
+12-31 02:34:17.843  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-03-body.webp
+12-31 02:34:17.844  3047  3110 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-04-body.webp
+12-31 02:34:17.845  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-05-body.webp
+12-31 02:34:17.846  3047  3121 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-06-wingL.webp
+12-31 02:34:17.859  3047  3112 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-08-head.webp
+12-31 02:34:17.860  3047  3121 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-00-legL.webp
+12-31 02:34:17.864  3047  3112 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-01-body.webp
+12-31 02:34:17.868  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-10-head.webp
+12-31 02:34:17.868  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-09-head.webp
+12-31 02:34:17.868  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-00-legR.webp
+12-31 02:34:17.879  3047  3110 D Capacitor: Handling local request: https://localhost/assets/rigs/ryaba-07-wingR.webp
+12-31 02:34:17.882  3047  3112 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-02-body.webp
+12-31 02:34:17.889  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-04-body.webp
+12-31 02:34:17.893  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-03-body.webp
+12-31 02:34:17.897  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-05-wingL.webp
+12-31 02:34:17.897  3047  3110 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-07-body.webp
+12-31 02:34:17.898  3047  3121 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-06-wingR.webp
+12-31 02:34:17.898  3047  3112 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-08-head.webp
+12-31 02:34:17.898  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-09-head.webp
+12-31 02:34:17.900  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-10-body.webp
+12-31 02:34:17.901  3047  3110 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-11-head.webp
+12-31 02:34:17.904  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/fool-12-body.webp
+12-31 02:34:17.910  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-03-body.webp
+12-31 02:34:17.911  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-00-legR.webp
+12-31 02:34:17.911  3047  3121 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-01-legL.webp
+12-31 02:34:17.911  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-02-legR.webp
+12-31 02:34:17.911  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-05-body.webp
+12-31 02:34:17.912  3047  3110 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-04-body.webp
+12-31 02:34:17.912  3047  3112 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-00-legL.webp
+12-31 02:34:17.913  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-06-body.webp
+12-31 02:34:17.914  3047  3121 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-08-wingR.webp
+12-31 02:34:17.914  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-09-head.webp
+12-31 02:34:17.914  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-07-wingL.webp
+12-31 02:34:17.915  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-10-head.webp
+12-31 02:34:17.916  3047  3110 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-11-head.webp
+12-31 02:34:17.917  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/professor-12-head.webp
+12-31 02:34:17.917  3047  3112 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-00-body.webp
+12-31 02:34:17.920  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-01-legL.webp
+12-31 02:34:17.925  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-02-legR.webp
+12-31 02:34:17.929  3047  3110 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-03-body.webp
+12-31 02:34:17.929  3047  3121 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-04-body.webp
+12-31 02:34:17.930  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-06-body.webp
+12-31 02:34:17.932  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-11-head.webp
+12-31 02:34:17.932  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-12-head.webp
+12-31 02:34:17.933  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-00-legL.webp
+12-31 02:34:17.933  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-00-legR.webp
+12-31 02:34:17.935  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-05-body.webp
+12-31 02:34:17.938  3047  3112 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-07-wingL.webp
+12-31 02:34:17.942  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-08-wingR.webp
+12-31 02:34:17.942  3047  3121 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-09-wingL.webp
+12-31 02:34:17.942  3047  3110 D Capacitor: Handling local request: https://localhost/assets/rigs/fighter-10-head.webp
+12-31 02:34:17.942  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-01-body.webp
+12-31 02:34:17.946  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-04-body.webp
+12-31 02:34:17.947  3047  3112 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-03-body.webp
+12-31 02:34:17.947  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-02-body.webp
+12-31 02:34:17.947  3047  3116 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-08-head.webp
+12-31 02:34:17.947  3047  3107 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-09-head.webp
+12-31 02:34:17.948  3047  3110 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-07-head.webp
+12-31 02:34:17.948  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-05-wingL.webp
+12-31 02:34:17.949  3047  3121 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-06-wingR.webp
+12-31 02:34:17.949  3047  3108 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-11-legR.webp
+12-31 02:34:17.950  3047  3112 D Capacitor: Handling local request: https://localhost/assets/rigs/glamour-10-legL.webp
+12-31 02:34:17.950  3047  3107 D Capacitor: Handling local request: https://localhost/favicon.svg
+12-31 02:34:18.366  3047  3107 D Capacitor: Handling local request: https://localhost/assets/materials/woodland-panorama-v1.png
+12-31 02:34:18.496  3047  3083 D EGL_emulation: app_time_stats: avg=49.64ms min=12.25ms max=172.41ms count=20
+12-31 02:34:18.586  3047  3112 D Capacitor: Handling local request: https://localhost/assets/materials/meadow-albedo-v1.png
+12-31 02:34:18.599  3047  3108 D Capacitor: Handling local request: https://localhost/assets/foliage/oak-v1.png
+12-31 02:34:18.599  3047  3110 D Capacitor: Handling local request: https://localhost/assets/foliage/meadow-flowers-v1.png
+12-31 02:34:18.599  3047  3116 D Capacitor: Handling local request: https://localhost/assets/posters/poultry-yard-promo-figma.png
+12-31 02:34:18.605  3047  3121 D Capacitor: Handling local request: https://localhost/assets/materials/dry-hay-v1.png
+12-31 02:34:18.607  3047  3107 D Capacitor: Handling local request: https://localhost/assets/stable/horse-chestnut-v1.png
+12-31 02:34:19.360  3047  3107 D Capacitor: Handling local request: https://localhost/assets/materials/sky-light.hdr
+12-31 02:34:19.377  3047  3108 D Capacitor: Handling local request: https://localhost/assets/characters/ryaba/perch.webp
+12-31 02:34:19.378  3047  3110 D Capacitor: Handling local request: https://localhost/assets/characters/fool/perch.webp
+12-31 02:34:19.382  3047  3112 D Capacitor: Handling local request: https://localhost/assets/characters/professor/perch.webp
+12-31 02:34:19.383  3047  3116 D Capacitor: Handling local request: https://localhost/assets/characters/fighter/perch.webp
+12-31 02:34:19.462  3047  3107 D Capacitor: Handling local request: https://localhost/assets/characters/glamour/perch.webp
+12-31 02:34:19.463  3047  3107 D Capacitor: Handling local request: https://localhost/assets/characters/ryaba/card.webp
+12-31 02:34:19.464  3047  3107 D Capacitor: Handling local request: https://localhost/assets/characters/fool/card.webp
+12-31 02:34:19.465  3047  3116 D Capacitor: Handling local request: https://localhost/assets/characters/professor/card.webp
+12-31 02:34:19.469  3047  3116 D Capacitor: Handling local request: https://localhost/assets/characters/fighter/card.webp
+12-31 02:34:19.469  3047  3121 D Capacitor: Handling local request: https://localhost/assets/characters/glamour/card.webp
+12-31 02:34:19.530  3047  3083 D EGL_emulation: app_time_stats: avg=91.37ms min=0.95ms max=351.29ms count=11
+12-31 02:34:20.494  3047  3107 D Capacitor: Handling local request: https://localhost/assets/models/v03/ks-target-station.glb
+12-31 02:34:20.551  3047  3083 D EGL_emulation: app_time_stats: avg=204.18ms min=82.61ms max=438.38ms count=5
+12-31 02:34:20.608  3047  3107 D Capacitor: Handling local request: https://localhost/assets/pbrMaterialLoadingAdapter-DkJkj1ZR.js
+12-31 02:34:20.817  3047  3107 D Capacitor: Handling local request: https://localhost/assets/materials/rifle-walnut-v1.png
+12-31 02:34:20.884  3047  3055 I com.qura.sniper: Background concurrent mark compact GC freed 5253KB AllocSpace bytes, 27(988KB) LOS objects, 49% free, 4219KB/8439KB, paused 155us,17.623ms total 324.477ms
+12-31 02:34:20.889  3047  3057 W com.qura.sniper: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~skYqWfD3QkMEaDDCSJebwg==/com.google.android.webview-n6NhAofHCuiY6F2HscNHVA==/WebViewGoogle.apk' with 2 weak references
+12-31 02:34:21.152  3047  3107 D Capacitor: Handling local request: https://localhost/assets/models/v03/ks-rifle-airgun.glb
+12-31 02:34:21.171  3047  3110 D Capacitor: Handling local request: https://localhost/assets/models/v03/ks-rifle-sport.glb
+12-31 02:34:21.171  3047  3116 D Capacitor: Handling local request: https://localhost/assets/models/v03/ks-rifle-precision.glb
+12-31 02:34:21.171  3047  3112 D Capacitor: Handling local request: https://localhost/assets/models/v03/ks-rifle-sniper.glb
+12-31 02:34:21.172  3047  3121 D Capacitor: Handling local request: https://localhost/assets/models/v03/ks-rifle-paintball.glb
+12-31 02:34:21.173  3047  3108 D Capacitor: Handling local request: https://localhost/assets/models/v03/ks-rifle-final.glb
+12-31 02:34:21.296  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.296  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.296  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.296  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.296  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.296  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.296  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.296  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.296  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.296  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.297  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.297  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.297  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.297  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.297  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.297  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.297  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.297  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.297  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.297  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.297  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.297  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.297  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.297  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.298  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.298  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.298  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.298  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.298  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.298  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.299  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.299  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.301  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.301  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.301  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferAttachmentCompleteness: texture has zero dimension
+12-31 02:34:21.302  3047  3142 D eglCodecCommon: checkFramebufferCompleteness: color attachment 0 not complete: 0x8cd6
+12-31 02:34:21.302  3047  3142 E chromium: [ERROR:gles2_cmd_decoder.cc(4287)] [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.474  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.475  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.476  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.477  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.478  3047  3047 W Capacitor/Console: File: https://localhost/ - Line 0 - Msg: [.WebGL-0x2004fe300]GL ERROR :GL_INVALID_FRAMEBUFFER_OPERATION : glDrawElements: framebuffer incomplete (check)
+12-31 02:34:21.556  3047  3083 D EGL_emulation: app_time_stats: avg=53.41ms min=2.36ms max=367.53ms count=18
+12-31 02:34:24.273  3047  3083 D EGL_emulation: app_time_stats: avg=1358.58ms min=62.58ms max=2654.59ms count=2
+12-31 02:34:25.287  3047  3083 D EGL_emulation: app_time_stats: avg=19.19ms min=3.73ms max=308.49ms count=41
+12-31 02:34:26.188  3047  3107 D Capacitor: Handling local request: https://localhost/favicon.svg
+12-31 02:34:26.292  3047  3083 D EGL_emulation: app_time_stats: avg=19.40ms min=5.09ms max=54.89ms count=46
+12-31 02:34:27.307  3047  3083 D EGL_emulation: app_time_stats: avg=13.23ms min=4.18ms max=40.02ms count=56
+12-31 02:34:28.307  3047  3083 D EGL_emulation: app_time_stats: avg=11.44ms min=3.95ms max=41.02ms count=57
+12-31 02:34:29.312  3047  3083 D EGL_emulation: app_time_stats: avg=11.83ms min=4.21ms max=28.22ms count=59
+12-31 02:34:30.323  3047  3083 D EGL_emulation: app_time_stats: avg=7.52ms min=3.88ms max=26.91ms count=61
+12-31 02:34:31.331  3047  3083 D EGL_emulation: app_time_stats: avg=10.88ms min=4.24ms max=88.52ms count=54
+12-31 02:34:32.339  3047  3083 D EGL_emulation: app_time_stats: avg=11.25ms min=3.92ms max=36.63ms count=57
+12-31 02:34:33.350  3047  3083 D EGL_emulation: app_time_stats: avg=15.77ms min=5.04ms max=54.62ms count=49
+12-31 02:34:34.350  3047  3083 D EGL_emulation: app_time_stats: avg=15.67ms min=4.33ms max=41.98ms count=51
+12-31 02:34:35.359  3047  3083 D EGL_emulation: app_time_stats: avg=12.85ms min=5.05ms max=51.39ms count=53
+12-31 02:34:36.377  3047  3083 D EGL_emulation: app_time_stats: avg=25.22ms min=3.63ms max=96.67ms count=36
+12-31 02:34:37.379  3047  3083 D EGL_emulation: app_time_stats: avg=11.67ms min=3.77ms max=40.37ms count=54
+12-31 02:34:38.381  3047  3083 D EGL_emulation: app_time_stats: avg=9.45ms min=4.67ms max=25.89ms count=59
+12-31 02:34:39.389  3047  3083 D EGL_emulation: app_time_stats: avg=6.44ms min=3.56ms max=15.41ms count=61
+12-31 02:34:40.393  3047  3083 D EGL_emulation: app_time_stats: avg=5.80ms min=3.56ms max=15.15ms count=60
+12-31 02:34:41.408  3047  3083 D EGL_emulation: app_time_stats: avg=8.72ms min=3.41ms max=26.78ms count=60
+12-31 02:34:42.422  3047  3083 D EGL_emulation: app_time_stats: avg=5.53ms min=3.35ms max=17.79ms count=61
+12-31 02:34:43.436  3047  3083 D EGL_emulation: app_time_stats: avg=5.04ms min=3.08ms max=22.66ms count=59
+12-31 02:34:44.446  3047  3083 D EGL_emulation: app_time_stats: avg=5.63ms min=3.30ms max=17.00ms count=61
+12-31 02:34:45.460  3047  3083 D EGL_emulation: app_time_stats: avg=6.64ms min=3.63ms max=31.85ms count=60
+12-31 02:34:46.469  3047  3083 D EGL_emulation: app_time_stats: avg=7.35ms min=4.02ms max=18.08ms count=60
+12-31 02:34:47.472  3047  3083 D EGL_emulation: app_time_stats: avg=8.54ms min=3.67ms max=24.89ms count=60
+12-31 02:34:48.475  3047  3083 D EGL_emulation: app_time_stats: avg=17.82ms min=4.31ms max=64.59ms count=42
+12-31 02:34:49.511  3047  3083 D EGL_emulation: app_time_stats: avg=11.81ms min=4.58ms max=48.75ms count=58
+12-31 02:34:50.542  3047  3083 D EGL_emulation: app_time_stats: avg=10.74ms min=4.04ms max=49.53ms count=56
+12-31 02:34:50.879  3047  3114 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-31 02:34:50.890  3047  3114 I AudioStreamBuilder: rate   =  48000, channels  = 2, channelMask = 0x80000003, format   = 5, sharing = SH, dir = OUTPUT
+12-31 02:34:50.890  3047  3114 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 4360
+12-31 02:34:50.890  3047  3114 I AudioStreamBuilder: usage  =      1, contentType = 0, inputPreset = 0, allowedCapturePolicy = 0
+12-31 02:34:50.891  3047  3114 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-31 02:34:50.925  3047  3114 D com.qura.sniper: PlayerBase::PlayerBase()
+12-31 02:34:50.927  3047  3114 D AudioStreamTrack: open(), request notificationFrames = -8, frameCount = 0
+12-31 02:34:51.013  3047  3114 D AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+12-31 02:34:51.014  3047  3114 D AudioStreamTrack: open() perfMode changed from 12 to 10
+12-31 02:34:51.014  3047  3114 D AAudioStream: setState(s#1) from 0 to 2
+12-31 02:34:51.020  3047  3114 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-31 02:34:51.024  3047  3114 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-31 02:34:51.024  3047  3114 D AAudioStream: setState(s#1) from 2 to 3
+12-31 02:34:51.045  3047  3114 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-31 02:34:51.046  3047  3178 D AudioStreamLegacy: onAudioDeviceUpdate(deviceId = 2)
+12-31 02:34:51.061  3047  3107 D Capacitor: Handling local request: https://localhost/assets/audio/hen-cluck.wav
+12-31 02:34:51.106  3047  3110 D Capacitor: Handling local request: https://localhost/assets/audio/glamour-jazz.wav
+12-31 02:34:51.129  3047  3322 D AAudioStream: setState(s#1) from 3 to 4
+12-31 02:34:51.134  3047  3112 D Capacitor: Handling local request: https://localhost/assets/audio/gravity-field.wav
+12-31 02:34:51.136  3047  3116 D Capacitor: Handling local request: https://localhost/assets/audio/weapons/manifest.json
+12-31 02:34:51.148  3047  3108 D Capacitor: Handling local request: https://localhost/assets/audio/qura-field-theme.mp3
+12-31 02:34:51.552  3047  3083 D EGL_emulation: app_time_stats: avg=16.50ms min=4.70ms max=52.60ms count=48
+12-31 02:34:52.563  3047  3083 D EGL_emulation: app_time_stats: avg=11.75ms min=3.62ms max=49.81ms count=55
+12-31 02:34:53.591  3047  3083 D EGL_emulation: app_time_stats: avg=24.03ms min=4.14ms max=214.82ms count=38
+12-31 02:34:54.604  3047  3083 D EGL_emulation: app_time_stats: avg=15.52ms min=4.10ms max=100.47ms count=50
+12-31 02:34:55.691  3047  3083 D EGL_emulation: app_time_stats: avg=28.16ms min=4.00ms max=544.27ms count=29
+12-31 02:34:56.709  3047  3083 D EGL_emulation: app_time_stats: avg=17.00ms min=3.88ms max=55.48ms count=50
+12-31 02:34:57.722  3047  3083 D EGL_emulation: app_time_stats: avg=5.76ms min=3.67ms max=15.15ms count=61
+12-31 02:34:58.728  3047  3083 D EGL_emulation: app_time_stats: avg=8.03ms min=3.64ms max=29.67ms count=59
+12-31 02:34:59.743  3047  3083 D EGL_emulation: app_time_stats: avg=7.99ms min=4.02ms max=24.56ms count=60
+12-31 02:35:00.759  3047  3083 D EGL_emulation: app_time_stats: avg=15.58ms min=4.08ms max=42.06ms count=56
+12-31 02:35:01.762  3047  3083 D EGL_emulation: app_time_stats: avg=14.93ms min=4.56ms max=28.99ms count=58
+12-31 02:35:02.775  3047  3083 D EGL_emulation: app_time_stats: avg=13.87ms min=3.40ms max=42.67ms count=59
+12-31 02:35:03.775  3047  3083 D EGL_emulation: app_time_stats: avg=7.61ms min=3.64ms max=20.72ms count=60
+12-31 02:35:04.794  3047  3083 D EGL_emulation: app_time_stats: avg=13.27ms min=3.99ms max=33.17ms count=58
+12-31 02:35:05.808  3047  3083 D EGL_emulation: app_time_stats: avg=12.16ms min=3.92ms max=47.44ms count=53
+12-31 02:35:06.810  3047  3083 D EGL_emulation: app_time_stats: avg=11.56ms min=3.70ms max=58.50ms count=52
+12-31 02:35:07.825  3047  3083 D EGL_emulation: app_time_stats: avg=7.83ms min=3.77ms max=17.94ms count=60
+12-31 02:35:08.828  3047  3083 D EGL_emulation: app_time_stats: avg=14.55ms min=3.99ms max=30.35ms count=58
+12-31 02:35:09.842  3047  3083 D EGL_emulation: app_time_stats: avg=15.41ms min=3.71ms max=41.99ms count=54
+12-31 02:35:10.856  3047  3083 D EGL_emulation: app_time_stats: avg=17.18ms min=7.14ms max=28.53ms count=59
+12-31 02:35:11.872  3047  3083 D EGL_emulation: app_time_stats: avg=12.81ms min=4.08ms max=40.98ms count=59
+12-31 02:35:12.879  3047  3083 D EGL_emulation: app_time_stats: avg=9.59ms min=3.64ms max=29.44ms count=58
+12-31 02:35:13.891  3047  3083 D EGL_emulation: app_time_stats: avg=8.61ms min=3.39ms max=36.05ms count=59
+12-31 02:35:14.894  3047  3083 D EGL_emulation: app_time_stats: avg=10.94ms min=3.14ms max=104.63ms count=53
+12-31 02:35:15.895  3047  3083 D EGL_emulation: app_time_stats: avg=6.87ms min=3.46ms max=12.91ms count=60
+12-31 02:35:16.907  3047  3083 D EGL_emulation: app_time_stats: avg=7.79ms min=3.94ms max=21.00ms count=61
+12-31 02:35:17.947  3047  3083 D EGL_emulation: app_time_stats: avg=16.14ms min=3.78ms max=192.21ms count=47
+12-31 02:35:18.956  3047  3083 D EGL_emulation: app_time_stats: avg=26.45ms min=5.40ms max=94.14ms count=37
+12-31 02:35:19.962  3047  3083 D EGL_emulation: app_time_stats: avg=12.50ms min=4.04ms max=32.62ms count=58
+12-31 02:35:20.974  3047  3083 D EGL_emulation: app_time_stats: avg=14.76ms min=4.31ms max=36.08ms count=57
+12-31 02:35:21.977  3047  3083 D EGL_emulation: app_time_stats: avg=15.37ms min=4.14ms max=81.44ms count=50
+12-31 02:35:22.990  3047  3083 D EGL_emulation: app_time_stats: avg=16.86ms min=10.57ms max=42.86ms count=60
+12-31 02:35:23.990  3047  3083 D EGL_emulation: app_time_stats: avg=8.80ms min=3.97ms max=29.41ms count=59
+12-31 02:35:24.993  3047  3083 D EGL_emulation: app_time_stats: avg=10.57ms min=3.78ms max=42.87ms count=58
+12-31 02:35:26.013  3047  3083 D EGL_emulation: app_time_stats: avg=11.90ms min=3.69ms max=63.62ms count=56
+12-31 02:35:27.015  3047  3083 D EGL_emulation: app_time_stats: avg=17.56ms min=6.15ms max=35.20ms count=57
+12-31 02:35:28.015  3047  3083 D EGL_emulation: app_time_stats: avg=11.13ms min=4.01ms max=31.49ms count=57
+12-31 02:35:29.032  3047  3083 D EGL_emulation: app_time_stats: avg=11.85ms min=3.68ms max=43.54ms count=57
+12-31 02:35:30.159  3047  3083 D EGL_emulation: app_time_stats: avg=21.30ms min=5.11ms max=238.13ms count=48
+12-31 02:35:31.237  3047  3083 D EGL_emulation: app_time_stats: avg=33.66ms min=5.01ms max=155.92ms count=30
+12-31 02:35:34.769  3047  3083 D EGL_emulation: app_time_stats: avg=646.24ms min=64.41ms max=2247.48ms count=4
+12-31 02:35:34.922  3047  3107 D Capacitor: Handling local request: https://localhost/favicon.svg
+12-31 02:35:35.694  3047  3107 D Capacitor: Handling local request: https://localhost/assets/materials/ref-grass-normal.webp
+12-31 02:35:35.695  3047  3108 D Capacitor: Handling local request: https://localhost/assets/materials/ref-grass-orm.webp
+12-31 02:35:36.459  3047  3083 D EGL_emulation: app_time_stats: avg=38.43ms min=4.05ms max=915.06ms count=37
+12-31 02:35:37.463  3047  3083 D EGL_emulation: app_time_stats: avg=51.25ms min=6.14ms max=381.72ms count=19
+12-31 02:35:38.481  3047  3083 D EGL_emulation: app_time_stats: avg=17.84ms min=3.35ms max=48.85ms count=53
+12-31 02:35:39.485  3047  3083 D EGL_emulation: app_time_stats: avg=11.25ms min=4.43ms max=30.57ms count=59
+12-31 02:35:40.494  3047  3083 D EGL_emulation: app_time_stats: avg=8.24ms min=4.09ms max=16.47ms count=61
+12-31 02:35:41.506  3047  3083 D EGL_emulation: app_time_stats: avg=16.82ms min=4.94ms max=59.59ms count=50
+12-31 02:35:42.508  3047  3083 D EGL_emulation: app_time_stats: avg=13.21ms min=4.26ms max=37.24ms count=57
+12-31 02:35:43.532  3047  3083 D EGL_emulation: app_time_stats: avg=14.39ms min=4.77ms max=33.53ms count=52
+12-31 02:35:44.546  3047  3083 D EGL_emulation: app_time_stats: avg=10.72ms min=4.45ms max=41.99ms count=57
+12-31 02:35:45.563  3047  3083 D EGL_emulation: app_time_stats: avg=13.43ms min=4.13ms max=54.31ms count=52
+12-31 02:35:46.575  3047  3083 D EGL_emulation: app_time_stats: avg=20.93ms min=3.55ms max=103.89ms count=40
+12-31 02:35:47.599  3047  3083 D EGL_emulation: app_time_stats: avg=10.18ms min=3.39ms max=29.68ms count=59
+12-31 02:35:48.608  3047  3083 D EGL_emulation: app_time_stats: avg=16.30ms min=4.36ms max=85.23ms count=47
+12-31 02:35:49.633  3047  3083 D EGL_emulation: app_time_stats: avg=20.32ms min=4.19ms max=90.24ms count=46
+12-31 02:35:50.313  3047  3107 D Capacitor: Handling local request: https://localhost/assets/gear-v05/scope-eyecup.webp
+12-31 02:35:50.646  3047  3083 D EGL_emulation: app_time_stats: avg=28.43ms min=5.10ms max=203.10ms count=35
+12-31 02:35:51.657  3047  3083 D EGL_emulation: app_time_stats: avg=81.24ms min=4.47ms max=502.43ms count=12
+12-31 02:35:52.659  3047  3083 D EGL_emulation: app_time_stats: avg=12.91ms min=3.67ms max=48.57ms count=53
+12-31 02:35:53.675  3047  3083 D EGL_emulation: app_time_stats: avg=15.19ms min=3.59ms max=45.80ms count=51
+12-31 02:35:54.675  3047  3083 D EGL_emulation: app_time_stats: avg=22.00ms min=4.48ms max=119.37ms count=40
+12-31 02:35:55.682  3047  3083 D EGL_emulation: app_time_stats: avg=17.78ms min=4.34ms max=51.98ms count=49
+12-31 02:35:56.682  3047  3083 D EGL_emulation: app_time_stats: avg=12.34ms min=3.94ms max=54.35ms count=54
+12-31 02:35:57.709  3047  3083 D EGL_emulation: app_time_stats: avg=10.14ms min=3.76ms max=38.99ms count=59
+12-31 02:35:58.723  3047  3083 D EGL_emulation: app_time_stats: avg=9.57ms min=3.60ms max=37.37ms count=60
+12-31 02:35:59.725  3047  3083 D EGL_emulation: app_time_stats: avg=15.89ms min=3.74ms max=36.89ms count=56
+12-31 02:36:00.728  3047  3083 D EGL_emulation: app_time_stats: avg=12.35ms min=3.68ms max=45.48ms count=57
+12-31 02:36:01.741  3047  3083 D EGL_emulation: app_time_stats: avg=14.51ms min=3.52ms max=41.08ms count=55
+12-31 02:36:02.744  3047  3083 D EGL_emulation: app_time_stats: avg=11.36ms min=3.46ms max=37.28ms count=59
+12-31 02:36:03.747  3047  3083 D EGL_emulation: app_time_stats: avg=10.96ms min=3.62ms max=37.59ms count=57
+12-31 02:36:04.759  3047  3083 D EGL_emulation: app_time_stats: avg=12.32ms min=3.35ms max=38.15ms count=56
+12-31 02:36:05.773  3047  3083 D EGL_emulation: app_time_stats: avg=13.59ms min=3.53ms max=34.22ms count=59
+12-31 02:36:06.776  3047  3083 D EGL_emulation: app_time_stats: avg=10.26ms min=4.01ms max=25.14ms count=58
+12-31 02:36:07.802  3047  3083 D EGL_emulation: app_time_stats: avg=12.83ms min=3.64ms max=54.74ms count=58
+12-31 02:36:08.806  3047  3083 D EGL_emulation: app_time_stats: avg=15.24ms min=4.09ms max=36.17ms count=57
+12-31 02:36:09.817  3047  3083 D EGL_emulation: app_time_stats: avg=10.28ms min=3.57ms max=27.47ms count=58
+12-31 02:36:10.835  3047  3083 D EGL_emulation: app_time_stats: avg=12.07ms min=4.08ms max=28.58ms count=59
+12-31 02:36:11.839  3047  3083 D EGL_emulation: app_time_stats: avg=15.26ms min=3.63ms max=41.93ms count=58
+12-31 02:36:12.857  3047  3083 D EGL_emulation: app_time_stats: avg=12.39ms min=4.03ms max=45.59ms count=55
+12-31 02:36:13.867  3047  3083 D EGL_emulation: app_time_stats: avg=11.68ms min=3.56ms max=37.28ms count=56
+12-31 02:36:14.878  3047  3083 D EGL_emulation: app_time_stats: avg=14.15ms min=3.85ms max=56.88ms count=54
+12-31 02:36:15.932  3047  3083 D EGL_emulation: app_time_stats: avg=14.86ms min=4.09ms max=54.44ms count=54
+12-31 02:36:16.961  3047  3083 D EGL_emulation: app_time_stats: avg=14.27ms min=4.05ms max=70.39ms count=53
+12-31 02:36:17.967  3047  3083 D EGL_emulation: app_time_stats: avg=19.16ms min=4.49ms max=55.64ms count=44
+12-31 02:36:19.017  3047  3083 D EGL_emulation: app_time_stats: avg=34.79ms min=5.56ms max=214.65ms count=29

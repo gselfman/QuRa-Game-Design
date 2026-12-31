@@ -1,0 +1,1286 @@
+{
+  "views": [
+    {
+      "locale": "ru",
+      "level": 2,
+      "instruments": {
+        "x": 18,
+        "y": 80,
+        "right": 165,
+        "bottom": 122.1953125,
+        "width": 147,
+        "height": 42.1953125
+      },
+      "vitals": {
+        "x": 18,
+        "y": 161.75,
+        "right": 165,
+        "bottom": 232,
+        "width": 147,
+        "height": 70.25
+      },
+      "timing": {
+        "x": 18,
+        "y": 136,
+        "right": 116.7578125,
+        "bottom": 152.25,
+        "width": 98.7578125,
+        "height": 16.25
+      },
+      "text": [
+        {
+          "selector": "#wind-speed",
+          "text": "0.0 м/с",
+          "box": {
+            "x": 47,
+            "y": 94.5,
+            "right": 84.515625,
+            "bottom": 107,
+            "width": 37.515625,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 47,
+            "y": 94.5,
+            "right": 84.515625,
+            "bottom": 107
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        },
+        {
+          "selector": "#wind-bearing",
+          "text": "Штиль",
+          "box": {
+            "x": 47,
+            "y": 108,
+            "right": 84.515625,
+            "bottom": 115.1953125,
+            "width": 37.515625,
+            "height": 7.1953125
+          },
+          "textBox": {
+            "x": 47,
+            "y": 107.5,
+            "right": 65.6328125,
+            "bottom": 115.5
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        },
+        {
+          "selector": "#range-distance",
+          "text": "25 м",
+          "box": {
+            "x": 90.1953125,
+            "y": 99.09375,
+            "right": 123.546875,
+            "bottom": 111.59375,
+            "width": 33.3515625,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 90.1953125,
+            "y": 99.09375,
+            "right": 113.7578125,
+            "bottom": 111.59375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        },
+        {
+          "selector": "#run-dollars",
+          "text": "+$ 999",
+          "box": {
+            "x": 129.546875,
+            "y": 95.84375,
+            "right": 158,
+            "bottom": 106.34375,
+            "width": 28.453125,
+            "height": 10.5
+          },
+          "textBox": {
+            "x": 129.546875,
+            "y": 95.84375,
+            "right": 158,
+            "bottom": 106.34375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        }
+      ]
+    },
+    {
+      "locale": "ru",
+      "level": 11,
+      "instruments": {
+        "x": 18,
+        "y": 80,
+        "right": 165,
+        "bottom": 129.390625,
+        "width": 147,
+        "height": 49.390625
+      },
+      "vitals": {
+        "x": 18,
+        "y": 161.75,
+        "right": 165,
+        "bottom": 232,
+        "width": 147,
+        "height": 70.25
+      },
+      "timing": {
+        "x": 18,
+        "y": 136,
+        "right": 116.7578125,
+        "bottom": 152.25,
+        "width": 98.7578125,
+        "height": 16.25
+      },
+      "text": [
+        {
+          "selector": "#wind-speed",
+          "text": "1.7 м/с",
+          "box": {
+            "x": 47,
+            "y": 94.5,
+            "right": 84.515625,
+            "bottom": 107,
+            "width": 37.515625,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 47,
+            "y": 94.5,
+            "right": 84.515625,
+            "bottom": 107
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#wind-bearing",
+          "text": "Слева → направо",
+          "box": {
+            "x": 47,
+            "y": 108,
+            "right": 84.515625,
+            "bottom": 122.390625,
+            "width": 37.515625,
+            "height": 14.390625
+          },
+          "textBox": {
+            "x": 47,
+            "y": 107.5,
+            "right": 70.953125,
+            "bottom": 122.6953125
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#range-distance",
+          "text": "120 м",
+          "box": {
+            "x": 90.1953125,
+            "y": 102.6953125,
+            "right": 123.546875,
+            "bottom": 115.1953125,
+            "width": 33.3515625,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 90.1953125,
+            "y": 102.6953125,
+            "right": 120.4921875,
+            "bottom": 115.1953125
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#run-dollars",
+          "text": "+$ 999",
+          "box": {
+            "x": 129.546875,
+            "y": 99.4453125,
+            "right": 158,
+            "bottom": 109.9453125,
+            "width": 28.453125,
+            "height": 10.5
+          },
+          "textBox": {
+            "x": 129.546875,
+            "y": 99.4453125,
+            "right": 158,
+            "bottom": 109.9453125
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#cover-action",
+          "text": "C · УКРЫТИЕ",
+          "box": {
+            "x": 96,
+            "y": 273,
+            "right": 148.65625,
+            "bottom": 317,
+            "width": 52.65625,
+            "height": 44
+          },
+          "textBox": {
+            "x": 104,
+            "y": 291,
+            "right": 140.65625,
+            "bottom": 299
+          },
+          "host": {
+            "x": 96,
+            "y": 273,
+            "right": 148.65625,
+            "bottom": 317,
+            "width": 52.65625,
+            "height": 44
+          }
+        },
+        {
+          "selector": "#reload-action",
+          "text": "R · ЗАПАС 24",
+          "box": {
+            "x": 153.65625,
+            "y": 273,
+            "right": 207.2890625,
+            "bottom": 317,
+            "width": 53.6328125,
+            "height": 44
+          },
+          "textBox": {
+            "x": 161.65625,
+            "y": 291,
+            "right": 199.2890625,
+            "bottom": 299
+          },
+          "host": {
+            "x": 153.65625,
+            "y": 273,
+            "right": 207.2890625,
+            "bottom": 317,
+            "width": 53.6328125,
+            "height": 44
+          }
+        }
+      ]
+    },
+    {
+      "locale": "de",
+      "level": 2,
+      "instruments": {
+        "x": 18,
+        "y": 80,
+        "right": 165,
+        "bottom": 122.1953125,
+        "width": 147,
+        "height": 42.1953125
+      },
+      "vitals": {
+        "x": 18,
+        "y": 161.75,
+        "right": 165,
+        "bottom": 232,
+        "width": 147,
+        "height": 70.25
+      },
+      "timing": {
+        "x": 18,
+        "y": 136,
+        "right": 155.796875,
+        "bottom": 152.25,
+        "width": 137.796875,
+        "height": 16.25
+      },
+      "text": [
+        {
+          "selector": "#wind-speed",
+          "text": "0.0 m/s",
+          "box": {
+            "x": 47,
+            "y": 94.5,
+            "right": 85.265625,
+            "bottom": 107,
+            "width": 38.265625,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 47,
+            "y": 94.5,
+            "right": 85.265625,
+            "bottom": 107
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        },
+        {
+          "selector": "#wind-bearing",
+          "text": "Windstille",
+          "box": {
+            "x": 47,
+            "y": 108,
+            "right": 85.265625,
+            "bottom": 115.1953125,
+            "width": 38.265625,
+            "height": 7.1953125
+          },
+          "textBox": {
+            "x": 47,
+            "y": 107.5,
+            "right": 73.9765625,
+            "bottom": 115.5
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        },
+        {
+          "selector": "#range-distance",
+          "text": "25 m",
+          "box": {
+            "x": 86.96875,
+            "y": 99.09375,
+            "right": 123.546875,
+            "bottom": 111.59375,
+            "width": 36.578125,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 86.96875,
+            "y": 99.09375,
+            "right": 111.7734375,
+            "bottom": 111.59375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        },
+        {
+          "selector": "#run-dollars",
+          "text": "+$ 999",
+          "box": {
+            "x": 129.546875,
+            "y": 95.84375,
+            "right": 158,
+            "bottom": 106.34375,
+            "width": 28.453125,
+            "height": 10.5
+          },
+          "textBox": {
+            "x": 129.546875,
+            "y": 95.84375,
+            "right": 158,
+            "bottom": 106.34375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        }
+      ]
+    },
+    {
+      "locale": "de",
+      "level": 11,
+      "instruments": {
+        "x": 18,
+        "y": 80,
+        "right": 165,
+        "bottom": 129.390625,
+        "width": 147,
+        "height": 49.390625
+      },
+      "vitals": {
+        "x": 18,
+        "y": 161.75,
+        "right": 165,
+        "bottom": 232,
+        "width": 147,
+        "height": 70.25
+      },
+      "timing": {
+        "x": 18,
+        "y": 136,
+        "right": 155.796875,
+        "bottom": 152.25,
+        "width": 137.796875,
+        "height": 16.25
+      },
+      "text": [
+        {
+          "selector": "#wind-speed",
+          "text": "1.7 m/s",
+          "box": {
+            "x": 47,
+            "y": 94.5,
+            "right": 85.265625,
+            "bottom": 107,
+            "width": 38.265625,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 47,
+            "y": 94.5,
+            "right": 85.265625,
+            "bottom": 107
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#wind-bearing",
+          "text": "Von links → nach rechts",
+          "box": {
+            "x": 47,
+            "y": 108,
+            "right": 85.265625,
+            "bottom": 122.390625,
+            "width": 38.265625,
+            "height": 14.390625
+          },
+          "textBox": {
+            "x": 47,
+            "y": 107.5,
+            "right": 80.3359375,
+            "bottom": 122.6953125
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#range-distance",
+          "text": "120 m",
+          "box": {
+            "x": 86.96875,
+            "y": 102.6953125,
+            "right": 123.546875,
+            "bottom": 115.1953125,
+            "width": 36.578125,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 86.96875,
+            "y": 102.6953125,
+            "right": 118.5,
+            "bottom": 115.1953125
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#run-dollars",
+          "text": "+$ 999",
+          "box": {
+            "x": 129.546875,
+            "y": 99.4453125,
+            "right": 158,
+            "bottom": 109.9453125,
+            "width": 28.453125,
+            "height": 10.5
+          },
+          "textBox": {
+            "x": 129.546875,
+            "y": 99.4453125,
+            "right": 158,
+            "bottom": 109.9453125
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#cover-action",
+          "text": "C · DECKUNG",
+          "box": {
+            "x": 96,
+            "y": 273,
+            "right": 150.0390625,
+            "bottom": 317,
+            "width": 54.0390625,
+            "height": 44
+          },
+          "textBox": {
+            "x": 104,
+            "y": 291,
+            "right": 142.0390625,
+            "bottom": 299
+          },
+          "host": {
+            "x": 96,
+            "y": 273,
+            "right": 150.0390625,
+            "bottom": 317,
+            "width": 54.0390625,
+            "height": 44
+          }
+        },
+        {
+          "selector": "#reload-action",
+          "text": "R · VORRAT 24",
+          "box": {
+            "x": 155.0390625,
+            "y": 273,
+            "right": 211.484375,
+            "bottom": 317,
+            "width": 56.4453125,
+            "height": 44
+          },
+          "textBox": {
+            "x": 163.0390625,
+            "y": 291,
+            "right": 203.484375,
+            "bottom": 299
+          },
+          "host": {
+            "x": 155.0390625,
+            "y": 273,
+            "right": 211.484375,
+            "bottom": 317,
+            "width": 56.4453125,
+            "height": 44
+          }
+        }
+      ]
+    },
+    {
+      "locale": "fr",
+      "level": 2,
+      "instruments": {
+        "x": 18,
+        "y": 80,
+        "right": 165,
+        "bottom": 122.1953125,
+        "width": 147,
+        "height": 42.1953125
+      },
+      "vitals": {
+        "x": 18,
+        "y": 161.75,
+        "right": 165,
+        "bottom": 232,
+        "width": 147,
+        "height": 70.25
+      },
+      "timing": {
+        "x": 18,
+        "y": 136,
+        "right": 144.53125,
+        "bottom": 152.25,
+        "width": 126.53125,
+        "height": 16.25
+      },
+      "text": [
+        {
+          "selector": "#wind-speed",
+          "text": "0.0 m/s",
+          "box": {
+            "x": 47,
+            "y": 94.5,
+            "right": 85.265625,
+            "bottom": 107,
+            "width": 38.265625,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 47,
+            "y": 94.5,
+            "right": 85.265625,
+            "bottom": 107
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        },
+        {
+          "selector": "#wind-bearing",
+          "text": "Calme plat",
+          "box": {
+            "x": 47,
+            "y": 108,
+            "right": 85.265625,
+            "bottom": 115.1953125,
+            "width": 38.265625,
+            "height": 7.1953125
+          },
+          "textBox": {
+            "x": 47,
+            "y": 107.5,
+            "right": 76.328125,
+            "bottom": 115.5
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        },
+        {
+          "selector": "#range-distance",
+          "text": "25 m",
+          "box": {
+            "x": 98.7421875,
+            "y": 99.09375,
+            "right": 123.546875,
+            "bottom": 111.59375,
+            "width": 24.8046875,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 98.7421875,
+            "y": 99.09375,
+            "right": 123.546875,
+            "bottom": 111.59375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        },
+        {
+          "selector": "#run-dollars",
+          "text": "+$ 999",
+          "box": {
+            "x": 129.546875,
+            "y": 95.84375,
+            "right": 158,
+            "bottom": 106.34375,
+            "width": 28.453125,
+            "height": 10.5
+          },
+          "textBox": {
+            "x": 129.546875,
+            "y": 95.84375,
+            "right": 158,
+            "bottom": 106.34375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 122.1953125,
+            "width": 147,
+            "height": 42.1953125
+          }
+        }
+      ]
+    },
+    {
+      "locale": "fr",
+      "level": 11,
+      "instruments": {
+        "x": 18,
+        "y": 80,
+        "right": 165,
+        "bottom": 129.390625,
+        "width": 147,
+        "height": 49.390625
+      },
+      "vitals": {
+        "x": 18,
+        "y": 161.75,
+        "right": 165,
+        "bottom": 232,
+        "width": 147,
+        "height": 70.25
+      },
+      "timing": {
+        "x": 18,
+        "y": 136,
+        "right": 144.53125,
+        "bottom": 152.25,
+        "width": 126.53125,
+        "height": 16.25
+      },
+      "text": [
+        {
+          "selector": "#wind-speed",
+          "text": "1.7 m/s",
+          "box": {
+            "x": 47,
+            "y": 94.5,
+            "right": 86.015625,
+            "bottom": 107,
+            "width": 39.015625,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 47,
+            "y": 94.5,
+            "right": 85.265625,
+            "bottom": 107
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#wind-bearing",
+          "text": "De la gauche → à droite",
+          "box": {
+            "x": 47,
+            "y": 108,
+            "right": 86.015625,
+            "bottom": 122.390625,
+            "width": 39.015625,
+            "height": 14.390625
+          },
+          "textBox": {
+            "x": 47,
+            "y": 107.5,
+            "right": 83.359375,
+            "bottom": 122.6953125
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#range-distance",
+          "text": "120 m",
+          "box": {
+            "x": 92.015625,
+            "y": 102.6953125,
+            "right": 123.546875,
+            "bottom": 115.1953125,
+            "width": 31.53125,
+            "height": 12.5
+          },
+          "textBox": {
+            "x": 92.015625,
+            "y": 102.6953125,
+            "right": 123.546875,
+            "bottom": 115.1953125
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#run-dollars",
+          "text": "+$ 999",
+          "box": {
+            "x": 129.546875,
+            "y": 99.4453125,
+            "right": 158,
+            "bottom": 109.9453125,
+            "width": 28.453125,
+            "height": 10.5
+          },
+          "textBox": {
+            "x": 129.546875,
+            "y": 99.4453125,
+            "right": 158,
+            "bottom": 109.9453125
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 129.390625,
+            "width": 147,
+            "height": 49.390625
+          }
+        },
+        {
+          "selector": "#cover-action",
+          "text": "C · ABRI",
+          "box": {
+            "x": 96,
+            "y": 273,
+            "right": 140,
+            "bottom": 317,
+            "width": 44,
+            "height": 44
+          },
+          "textBox": {
+            "x": 106.78125,
+            "y": 291,
+            "right": 129.2109375,
+            "bottom": 299
+          },
+          "host": {
+            "x": 96,
+            "y": 273,
+            "right": 140,
+            "bottom": 317,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "selector": "#reload-action",
+          "text": "R · RÉSERVE 24",
+          "box": {
+            "x": 145,
+            "y": 273,
+            "right": 205.265625,
+            "bottom": 317,
+            "width": 60.265625,
+            "height": 44
+          },
+          "textBox": {
+            "x": 153,
+            "y": 291,
+            "right": 197.265625,
+            "bottom": 299
+          },
+          "host": {
+            "x": 145,
+            "y": 273,
+            "right": 205.265625,
+            "bottom": 317,
+            "width": 60.265625,
+            "height": 44
+          }
+        }
+      ]
+    },
+    {
+      "locale": "zh",
+      "level": 2,
+      "instruments": {
+        "x": 18,
+        "y": 80,
+        "right": 165,
+        "bottom": 124.1953125,
+        "width": 147,
+        "height": 44.1953125
+      },
+      "vitals": {
+        "x": 18,
+        "y": 161.25,
+        "right": 165,
+        "bottom": 232,
+        "width": 147,
+        "height": 70.75
+      },
+      "timing": {
+        "x": 18,
+        "y": 136,
+        "right": 79.4453125,
+        "bottom": 152.25,
+        "width": 61.4453125,
+        "height": 16.25
+      },
+      "text": [
+        {
+          "selector": "#wind-speed",
+          "text": "0.0 米/秒",
+          "box": {
+            "x": 47,
+            "y": 95,
+            "right": 91.6171875,
+            "bottom": 109,
+            "width": 44.6171875,
+            "height": 14
+          },
+          "textBox": {
+            "x": 47,
+            "y": 96,
+            "right": 91.6171875,
+            "bottom": 108.5
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 124.1953125,
+            "width": 147,
+            "height": 44.1953125
+          }
+        },
+        {
+          "selector": "#wind-bearing",
+          "text": "无风",
+          "box": {
+            "x": 47,
+            "y": 110,
+            "right": 91.6171875,
+            "bottom": 117.1953125,
+            "width": 44.6171875,
+            "height": 7.1953125
+          },
+          "textBox": {
+            "x": 47,
+            "y": 109.5,
+            "right": 59,
+            "bottom": 117.5
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 124.1953125,
+            "width": 147,
+            "height": 44.1953125
+          }
+        },
+        {
+          "selector": "#range-distance",
+          "text": "25 米",
+          "box": {
+            "x": 97.265625,
+            "y": 99.59375,
+            "right": 123.546875,
+            "bottom": 113.59375,
+            "width": 26.28125,
+            "height": 14
+          },
+          "textBox": {
+            "x": 97.265625,
+            "y": 100.59375,
+            "right": 123.546875,
+            "bottom": 113.09375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 124.1953125,
+            "width": 147,
+            "height": 44.1953125
+          }
+        },
+        {
+          "selector": "#run-dollars",
+          "text": "+$ 999",
+          "box": {
+            "x": 129.546875,
+            "y": 96.84375,
+            "right": 158,
+            "bottom": 107.34375,
+            "width": 28.453125,
+            "height": 10.5
+          },
+          "textBox": {
+            "x": 129.546875,
+            "y": 96.84375,
+            "right": 158,
+            "bottom": 107.34375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 124.1953125,
+            "width": 147,
+            "height": 44.1953125
+          }
+        }
+      ]
+    },
+    {
+      "locale": "zh",
+      "level": 11,
+      "instruments": {
+        "x": 18,
+        "y": 80,
+        "right": 165,
+        "bottom": 124.1953125,
+        "width": 147,
+        "height": 44.1953125
+      },
+      "vitals": {
+        "x": 18,
+        "y": 161.25,
+        "right": 165,
+        "bottom": 232,
+        "width": 147,
+        "height": 70.75
+      },
+      "timing": {
+        "x": 18,
+        "y": 136,
+        "right": 79.4453125,
+        "bottom": 152.25,
+        "width": 61.4453125,
+        "height": 16.25
+      },
+      "text": [
+        {
+          "selector": "#wind-speed",
+          "text": "1.7 米/秒",
+          "box": {
+            "x": 47,
+            "y": 95,
+            "right": 91.6171875,
+            "bottom": 109,
+            "width": 44.6171875,
+            "height": 14
+          },
+          "textBox": {
+            "x": 47,
+            "y": 96,
+            "right": 91.6171875,
+            "bottom": 108.5
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 124.1953125,
+            "width": 147,
+            "height": 44.1953125
+          }
+        },
+        {
+          "selector": "#wind-bearing",
+          "text": "从左侧 → 向右",
+          "box": {
+            "x": 47,
+            "y": 110,
+            "right": 91.6171875,
+            "bottom": 117.1953125,
+            "width": 44.6171875,
+            "height": 7.1953125
+          },
+          "textBox": {
+            "x": 47,
+            "y": 109.5,
+            "right": 84.453125,
+            "bottom": 117.5
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 124.1953125,
+            "width": 147,
+            "height": 44.1953125
+          }
+        },
+        {
+          "selector": "#range-distance",
+          "text": "120 米",
+          "box": {
+            "x": 90.53125,
+            "y": 99.59375,
+            "right": 123.546875,
+            "bottom": 113.59375,
+            "width": 33.015625,
+            "height": 14
+          },
+          "textBox": {
+            "x": 90.53125,
+            "y": 100.59375,
+            "right": 123.546875,
+            "bottom": 113.09375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 124.1953125,
+            "width": 147,
+            "height": 44.1953125
+          }
+        },
+        {
+          "selector": "#run-dollars",
+          "text": "+$ 999",
+          "box": {
+            "x": 129.546875,
+            "y": 96.84375,
+            "right": 158,
+            "bottom": 107.34375,
+            "width": 28.453125,
+            "height": 10.5
+          },
+          "textBox": {
+            "x": 129.546875,
+            "y": 96.84375,
+            "right": 158,
+            "bottom": 107.34375
+          },
+          "host": {
+            "x": 18,
+            "y": 80,
+            "right": 165,
+            "bottom": 124.1953125,
+            "width": 147,
+            "height": 44.1953125
+          }
+        },
+        {
+          "selector": "#cover-action",
+          "text": "C · 掩体",
+          "box": {
+            "x": 96,
+            "y": 273,
+            "right": 140,
+            "bottom": 317,
+            "width": 44,
+            "height": 44
+          },
+          "textBox": {
+            "x": 107.515625,
+            "y": 291.25,
+            "right": 128.4765625,
+            "bottom": 299.25
+          },
+          "host": {
+            "x": 96,
+            "y": 273,
+            "right": 140,
+            "bottom": 317,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "selector": "#reload-action",
+          "text": "R · 库存 24",
+          "box": {
+            "x": 145,
+            "y": 273,
+            "right": 190.3828125,
+            "bottom": 317,
+            "width": 45.3828125,
+            "height": 44
+          },
+          "textBox": {
+            "x": 153,
+            "y": 291.25,
+            "right": 182.3828125,
+            "bottom": 299.25
+          },
+          "host": {
+            "x": 145,
+            "y": 273,
+            "right": 190.3828125,
+            "bottom": 317,
+            "width": 45.3828125,
+            "height": 44
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

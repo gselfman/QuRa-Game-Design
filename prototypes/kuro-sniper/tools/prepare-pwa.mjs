@@ -23,10 +23,12 @@ fs.writeFileSync(
   path.join(dir, "precache-manifest.json"),
   JSON.stringify(precache),
 );
-const revision = createHash("sha256")
-  .update(precache.join("\n"))
-  .digest("hex")
-  .slice(0, 12);
+const cacheHash = createHash("sha256");
+for (const file of [...precache].sort()) {
+  cacheHash.update(file + "\0");
+  cacheHash.update(fs.readFileSync(path.join(dir, file)));
+}
+const revision = cacheHash.digest("hex").slice(0, 12);
 const swPath = path.join(dir, "sw.js");
 let sw = fs
   .readFileSync(swPath, "utf8")

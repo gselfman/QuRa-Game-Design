@@ -1,0 +1,3086 @@
+{
+  "phase": "after",
+  "views": [
+    {
+      "level": 2,
+      "low": true,
+      "coarse": true,
+      "mag": 2,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 161.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 232,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 257,
+          "width": 61,
+          "height": 61,
+          "bottom": 318,
+          "right": 85
+        },
+        "#fire": {
+          "x": 677,
+          "y": 242,
+          "width": 77,
+          "height": 77,
+          "bottom": 319,
+          "right": 754
+        },
+        "#aim": {
+          "x": 696,
+          "y": 176,
+          "width": 58,
+          "height": 58,
+          "bottom": 234,
+          "right": 754
+        },
+        "#pause": {
+          "x": 714,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 758
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 740,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 758
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 534.953125,
+          "y": 160.75,
+          "width": 43.34375,
+          "height": 20.5,
+          "bottom": 181.25,
+          "right": 578.296875
+        },
+        "#scope-housing": {
+          "x": 258.04296875,
+          "y": 41.04296875,
+          "width": 259.9140625,
+          "height": 259.9140625,
+          "bottom": 300.95703125,
+          "right": 517.95703125
+        },
+        ".ammo": {
+          "x": 314.90625,
+          "y": 269,
+          "width": 146.1875,
+          "height": 49,
+          "bottom": 318,
+          "right": 461.09375
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [],
+        "paths": 0,
+        "pixelScale": 0.7334213668142691
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "25 m",
+      "scroll": false,
+      "viewport": {
+        "width": 776,
+        "height": 342
+      }
+    },
+    {
+      "level": 9,
+      "low": true,
+      "coarse": true,
+      "mag": 144,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 161.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 232,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 257,
+          "width": 61,
+          "height": 61,
+          "bottom": 318,
+          "right": 85
+        },
+        "#fire": {
+          "x": 677,
+          "y": 242,
+          "width": 77,
+          "height": 77,
+          "bottom": 319,
+          "right": 754
+        },
+        "#aim": {
+          "x": 696,
+          "y": 176,
+          "width": 58,
+          "height": 58,
+          "bottom": 234,
+          "right": 754
+        },
+        "#pause": {
+          "x": 714,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 758
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 740,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 758
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 534.953125,
+          "y": 67.75,
+          "width": 85,
+          "height": 206.5,
+          "bottom": 274.25,
+          "right": 619.953125
+        },
+        "#scope-housing": {
+          "x": 258.04296875,
+          "y": 41.04296875,
+          "width": 259.9140625,
+          "height": 259.9140625,
+          "bottom": 300.95703125,
+          "right": 517.95703125
+        },
+        ".ammo": {
+          "x": 314.90625,
+          "y": 269,
+          "width": 146.1875,
+          "height": 49,
+          "bottom": 318,
+          "right": 461.09375
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "2",
+            "x": 26.34435442874525,
+            "y": 143.95703125
+          },
+          {
+            "text": "2",
+            "x": 138.95703125,
+            "y": 27.34435442874525
+          },
+          {
+            "text": "1.5",
+            "x": 52.747523634058936,
+            "y": 143.95703125
+          },
+          {
+            "text": "1.5",
+            "x": 138.95703125,
+            "y": 53.747523634058936
+          },
+          {
+            "text": "1",
+            "x": 79.15069283937262,
+            "y": 143.95703125
+          },
+          {
+            "text": "1",
+            "x": 138.95703125,
+            "y": 80.15069283937262
+          },
+          {
+            "text": "0.5",
+            "x": 105.55386204468631,
+            "y": 143.95703125
+          },
+          {
+            "text": "0.5",
+            "x": 138.95703125,
+            "y": 106.55386204468631
+          },
+          {
+            "text": "0.5",
+            "x": 158.3602004553137,
+            "y": 143.95703125
+          },
+          {
+            "text": "0.5",
+            "x": 138.95703125,
+            "y": 159.3602004553137
+          },
+          {
+            "text": "1",
+            "x": 184.76336966062738,
+            "y": 143.95703125
+          },
+          {
+            "text": "1",
+            "x": 138.95703125,
+            "y": 185.76336966062738
+          },
+          {
+            "text": "1.5",
+            "x": 211.16653886594105,
+            "y": 143.95703125
+          },
+          {
+            "text": "1.5",
+            "x": 138.95703125,
+            "y": 212.16653886594105
+          },
+          {
+            "text": "2",
+            "x": 237.56970807125475,
+            "y": 143.95703125
+          },
+          {
+            "text": "2",
+            "x": 138.95703125,
+            "y": 238.56970807125475
+          }
+        ],
+        "paths": 8,
+        "pixelScale": 52.806338410627376
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "1000 m",
+      "scroll": false,
+      "viewport": {
+        "width": 776,
+        "height": 342
+      }
+    },
+    {
+      "level": 10,
+      "low": true,
+      "coarse": true,
+      "mag": 64,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 161.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 232,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 257,
+          "width": 61,
+          "height": 61,
+          "bottom": 318,
+          "right": 85
+        },
+        "#fire": {
+          "x": 677,
+          "y": 242,
+          "width": 77,
+          "height": 77,
+          "bottom": 319,
+          "right": 754
+        },
+        "#aim": {
+          "x": 696,
+          "y": 176,
+          "width": 58,
+          "height": 58,
+          "bottom": 234,
+          "right": 754
+        },
+        "#pause": {
+          "x": 714,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 758
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 740,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 758
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 534.953125,
+          "y": 67.75,
+          "width": 85,
+          "height": 206.5,
+          "bottom": 274.25,
+          "right": 619.953125
+        },
+        "#scope-housing": {
+          "x": 258.04296875,
+          "y": 41.04296875,
+          "width": 259.9140625,
+          "height": 259.9140625,
+          "bottom": 300.95703125,
+          "right": 517.95703125
+        },
+        ".ammo": {
+          "x": 315.16015625,
+          "y": 269,
+          "width": 145.6796875,
+          "height": 49,
+          "bottom": 318,
+          "right": 460.83984375
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "4",
+            "x": 38.079096297773546,
+            "y": 143.95703125
+          },
+          {
+            "text": "4",
+            "x": 138.95703125,
+            "y": 39.079096297773546
+          },
+          {
+            "text": "3",
+            "x": 61.548580035830156,
+            "y": 143.95703125
+          },
+          {
+            "text": "3",
+            "x": 138.95703125,
+            "y": 62.548580035830156
+          },
+          {
+            "text": "2",
+            "x": 85.01806377388678,
+            "y": 143.95703125
+          },
+          {
+            "text": "2",
+            "x": 138.95703125,
+            "y": 86.01806377388678
+          },
+          {
+            "text": "1",
+            "x": 108.48754751194339,
+            "y": 143.95703125
+          },
+          {
+            "text": "1",
+            "x": 138.95703125,
+            "y": 109.48754751194339
+          },
+          {
+            "text": "1",
+            "x": 155.42651498805662,
+            "y": 143.95703125
+          },
+          {
+            "text": "1",
+            "x": 138.95703125,
+            "y": 156.42651498805662
+          },
+          {
+            "text": "2",
+            "x": 178.89599872611322,
+            "y": 143.95703125
+          },
+          {
+            "text": "2",
+            "x": 138.95703125,
+            "y": 179.89599872611322
+          },
+          {
+            "text": "3",
+            "x": 202.36548246416984,
+            "y": 143.95703125
+          },
+          {
+            "text": "3",
+            "x": 138.95703125,
+            "y": 203.36548246416984
+          },
+          {
+            "text": "4",
+            "x": 225.83496620222644,
+            "y": 143.95703125
+          },
+          {
+            "text": "4",
+            "x": 138.95703125,
+            "y": 226.83496620222644
+          }
+        ],
+        "paths": 18,
+        "pixelScale": 23.46948373805661
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "1000 m",
+      "scroll": false,
+      "viewport": {
+        "width": 776,
+        "height": 342
+      }
+    },
+    {
+      "level": 11,
+      "low": true,
+      "coarse": true,
+      "mag": 10,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 161.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 232,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 257,
+          "width": 61,
+          "height": 61,
+          "bottom": 318,
+          "right": 85
+        },
+        "#fire": {
+          "x": 677,
+          "y": 242,
+          "width": 77,
+          "height": 77,
+          "bottom": 319,
+          "right": 754
+        },
+        "#aim": {
+          "x": 696,
+          "y": 176,
+          "width": 58,
+          "height": 58,
+          "bottom": 234,
+          "right": 754
+        },
+        "#pause": {
+          "x": 714,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 758
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 740,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 758
+        },
+        ".duel-controls.paintball": {
+          "x": 96,
+          "y": 273,
+          "width": 110.6015625,
+          "height": 44,
+          "bottom": 317,
+          "right": 206.6015625
+        },
+        ".duel-status:not(.hidden)": {
+          "x": 669.6015625,
+          "y": 75,
+          "width": 88.3984375,
+          "height": 49,
+          "bottom": 124,
+          "right": 758
+        },
+        "#zoom-controls": {
+          "x": 534.953125,
+          "y": 67.75,
+          "width": 85,
+          "height": 206.5,
+          "bottom": 274.25,
+          "right": 619.953125
+        },
+        "#scope-housing": {
+          "x": 258.04296875,
+          "y": 41.04296875,
+          "width": 259.9140625,
+          "height": 259.9140625,
+          "bottom": 300.95703125,
+          "right": 517.95703125
+        },
+        ".ammo": {
+          "x": 315.16015625,
+          "y": 269,
+          "width": 145.6796875,
+          "height": 49,
+          "bottom": 318,
+          "right": 460.83984375
+        },
+        "#cover-action": {
+          "x": 96,
+          "y": 273,
+          "width": 45.3359375,
+          "height": 44,
+          "bottom": 317,
+          "right": 141.3359375
+        },
+        "#reload-action": {
+          "x": 146.3359375,
+          "y": 273,
+          "width": 60.265625,
+          "height": 44,
+          "bottom": 317,
+          "right": 206.6015625
+        }
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "10",
+            "x": 95.28596290928654,
+            "y": 143.95703125
+          },
+          {
+            "text": "10",
+            "x": 138.95703125,
+            "y": 96.28596290928654
+          },
+          {
+            "text": "5",
+            "x": 113.62149707964326,
+            "y": 143.95703125
+          },
+          {
+            "text": "5",
+            "x": 138.95703125,
+            "y": 114.62149707964326
+          },
+          {
+            "text": "5",
+            "x": 150.29256542035674,
+            "y": 143.95703125
+          },
+          {
+            "text": "5",
+            "x": 138.95703125,
+            "y": 151.29256542035674
+          },
+          {
+            "text": "10",
+            "x": 168.62809959071348,
+            "y": 143.95703125
+          },
+          {
+            "text": "10",
+            "x": 138.95703125,
+            "y": 169.62809959071348
+          }
+        ],
+        "paths": 20,
+        "pixelScale": 3.6671068340713457
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "120 m",
+      "scroll": false,
+      "viewport": {
+        "width": 776,
+        "height": 342
+      }
+    },
+    {
+      "level": 2,
+      "low": true,
+      "coarse": true,
+      "mag": 2,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 194.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 265,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 290,
+          "width": 61,
+          "height": 61,
+          "bottom": 351,
+          "right": 85
+        },
+        "#fire": {
+          "x": 568,
+          "y": 275,
+          "width": 77,
+          "height": 77,
+          "bottom": 352,
+          "right": 645
+        },
+        "#aim": {
+          "x": 587,
+          "y": 209,
+          "width": 58,
+          "height": 58,
+          "bottom": 267,
+          "right": 645
+        },
+        "#pause": {
+          "x": 605,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 649
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 631,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 649
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 493,
+          "y": 177.25,
+          "width": 43.34375,
+          "height": 20.5,
+          "bottom": 197.75,
+          "right": 536.34375
+        },
+        "#scope-housing": {
+          "x": 191,
+          "y": 45,
+          "width": 285,
+          "height": 285,
+          "bottom": 330,
+          "right": 476
+        },
+        ".ammo": {
+          "x": 260.40625,
+          "y": 302,
+          "width": 146.1875,
+          "height": 49,
+          "bottom": 351,
+          "right": 406.59375
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [],
+        "paths": 0,
+        "pixelScale": 0.8041900951910845
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "25 m",
+      "scroll": false,
+      "viewport": {
+        "width": 667,
+        "height": 375
+      }
+    },
+    {
+      "level": 9,
+      "low": true,
+      "coarse": true,
+      "mag": 144,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 194.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 265,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 290,
+          "width": 61,
+          "height": 61,
+          "bottom": 351,
+          "right": 85
+        },
+        "#fire": {
+          "x": 568,
+          "y": 275,
+          "width": 77,
+          "height": 77,
+          "bottom": 352,
+          "right": 645
+        },
+        "#aim": {
+          "x": 587,
+          "y": 209,
+          "width": 58,
+          "height": 58,
+          "bottom": 267,
+          "right": 645
+        },
+        "#pause": {
+          "x": 605,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 649
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 631,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 649
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 493,
+          "y": 84.25,
+          "width": 85,
+          "height": 206.5,
+          "bottom": 290.75,
+          "right": 578
+        },
+        "#scope-housing": {
+          "x": 191,
+          "y": 45,
+          "width": 285,
+          "height": 285,
+          "bottom": 330,
+          "right": 476
+        },
+        ".ammo": {
+          "x": 260.40625,
+          "y": 302,
+          "width": 146.1875,
+          "height": 49,
+          "bottom": 351,
+          "right": 406.59375
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "2",
+            "x": 28.696626292483828,
+            "y": 156.5
+          },
+          {
+            "text": "2",
+            "x": 151.5,
+            "y": 29.696626292483828
+          },
+          {
+            "text": "1.5",
+            "x": 57.647469719362874,
+            "y": 156.5
+          },
+          {
+            "text": "1.5",
+            "x": 151.5,
+            "y": 58.647469719362874
+          },
+          {
+            "text": "1",
+            "x": 86.5983131462419,
+            "y": 156.5
+          },
+          {
+            "text": "1",
+            "x": 151.5,
+            "y": 87.5983131462419
+          },
+          {
+            "text": "0.5",
+            "x": 115.54915657312095,
+            "y": 156.5
+          },
+          {
+            "text": "0.5",
+            "x": 151.5,
+            "y": 116.54915657312095
+          },
+          {
+            "text": "0.5",
+            "x": 173.45084342687903,
+            "y": 156.5
+          },
+          {
+            "text": "0.5",
+            "x": 151.5,
+            "y": 174.45084342687903
+          },
+          {
+            "text": "1",
+            "x": 202.4016868537581,
+            "y": 156.5
+          },
+          {
+            "text": "1",
+            "x": 151.5,
+            "y": 203.4016868537581
+          },
+          {
+            "text": "1.5",
+            "x": 231.35253028063713,
+            "y": 156.5
+          },
+          {
+            "text": "1.5",
+            "x": 151.5,
+            "y": 232.35253028063713
+          },
+          {
+            "text": "2",
+            "x": 260.3033737075162,
+            "y": 156.5
+          },
+          {
+            "text": "2",
+            "x": 151.5,
+            "y": 261.3033737075162
+          }
+        ],
+        "paths": 8,
+        "pixelScale": 57.90168685375808
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "1000 m",
+      "scroll": false,
+      "viewport": {
+        "width": 667,
+        "height": 375
+      }
+    },
+    {
+      "level": 10,
+      "low": true,
+      "coarse": true,
+      "mag": 64,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 194.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 265,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 290,
+          "width": 61,
+          "height": 61,
+          "bottom": 351,
+          "right": 85
+        },
+        "#fire": {
+          "x": 568,
+          "y": 275,
+          "width": 77,
+          "height": 77,
+          "bottom": 352,
+          "right": 645
+        },
+        "#aim": {
+          "x": 587,
+          "y": 209,
+          "width": 58,
+          "height": 58,
+          "bottom": 267,
+          "right": 645
+        },
+        "#pause": {
+          "x": 605,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 649
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 631,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 649
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 493,
+          "y": 84.25,
+          "width": 85,
+          "height": 206.5,
+          "bottom": 290.75,
+          "right": 578
+        },
+        "#scope-housing": {
+          "x": 191,
+          "y": 45,
+          "width": 285,
+          "height": 285,
+          "bottom": 330,
+          "right": 476
+        },
+        ".ammo": {
+          "x": 260.66015625,
+          "y": 302,
+          "width": 145.6796875,
+          "height": 49,
+          "bottom": 351,
+          "right": 406.33984375
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "4",
+            "x": 41.56366781554118,
+            "y": 156.5
+          },
+          {
+            "text": "4",
+            "x": 151.5,
+            "y": 42.56366781554118
+          },
+          {
+            "text": "3",
+            "x": 67.29775086165589,
+            "y": 156.5
+          },
+          {
+            "text": "3",
+            "x": 151.5,
+            "y": 68.29775086165589
+          },
+          {
+            "text": "2",
+            "x": 93.03183390777059,
+            "y": 156.5
+          },
+          {
+            "text": "2",
+            "x": 151.5,
+            "y": 94.03183390777059
+          },
+          {
+            "text": "1",
+            "x": 118.7659169538853,
+            "y": 156.5
+          },
+          {
+            "text": "1",
+            "x": 151.5,
+            "y": 119.7659169538853
+          },
+          {
+            "text": "1",
+            "x": 170.2340830461147,
+            "y": 156.5
+          },
+          {
+            "text": "1",
+            "x": 151.5,
+            "y": 171.2340830461147
+          },
+          {
+            "text": "2",
+            "x": 195.9681660922294,
+            "y": 156.5
+          },
+          {
+            "text": "2",
+            "x": 151.5,
+            "y": 196.9681660922294
+          },
+          {
+            "text": "3",
+            "x": 221.70224913834411,
+            "y": 156.5
+          },
+          {
+            "text": "3",
+            "x": 151.5,
+            "y": 222.70224913834411
+          },
+          {
+            "text": "4",
+            "x": 247.43633218445882,
+            "y": 156.5
+          },
+          {
+            "text": "4",
+            "x": 151.5,
+            "y": 248.43633218445882
+          }
+        ],
+        "paths": 18,
+        "pixelScale": 25.734083046114705
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "1000 m",
+      "scroll": false,
+      "viewport": {
+        "width": 667,
+        "height": 375
+      }
+    },
+    {
+      "level": 11,
+      "low": true,
+      "coarse": true,
+      "mag": 10,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 194.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 265,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 290,
+          "width": 61,
+          "height": 61,
+          "bottom": 351,
+          "right": 85
+        },
+        "#fire": {
+          "x": 568,
+          "y": 275,
+          "width": 77,
+          "height": 77,
+          "bottom": 352,
+          "right": 645
+        },
+        "#aim": {
+          "x": 587,
+          "y": 209,
+          "width": 58,
+          "height": 58,
+          "bottom": 267,
+          "right": 645
+        },
+        "#pause": {
+          "x": 605,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 649
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 631,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 649
+        },
+        ".duel-controls.paintball": {
+          "x": 96,
+          "y": 306,
+          "width": 110.6015625,
+          "height": 44,
+          "bottom": 350,
+          "right": 206.6015625
+        },
+        ".duel-status:not(.hidden)": {
+          "x": 560.6015625,
+          "y": 75,
+          "width": 88.3984375,
+          "height": 49,
+          "bottom": 124,
+          "right": 649
+        },
+        "#zoom-controls": {
+          "x": 493,
+          "y": 84.25,
+          "width": 85,
+          "height": 206.5,
+          "bottom": 290.75,
+          "right": 578
+        },
+        "#scope-housing": {
+          "x": 191,
+          "y": 45,
+          "width": 285,
+          "height": 285,
+          "bottom": 330,
+          "right": 476
+        },
+        ".ammo": {
+          "x": 260.66015625,
+          "y": 302,
+          "width": 145.6796875,
+          "height": 49,
+          "bottom": 351,
+          "right": 406.33984375
+        },
+        "#cover-action": {
+          "x": 96,
+          "y": 306,
+          "width": 45.3359375,
+          "height": 44,
+          "bottom": 350,
+          "right": 141.3359375
+        },
+        "#reload-action": {
+          "x": 146.3359375,
+          "y": 306,
+          "width": 60.265625,
+          "height": 44,
+          "bottom": 350,
+          "right": 206.6015625
+        }
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "10",
+            "x": 104.29049524044578,
+            "y": 156.5
+          },
+          {
+            "text": "10",
+            "x": 151.5,
+            "y": 105.29049524044578
+          },
+          {
+            "text": "5",
+            "x": 124.39524762022289,
+            "y": 156.5
+          },
+          {
+            "text": "5",
+            "x": 151.5,
+            "y": 125.39524762022289
+          },
+          {
+            "text": "5",
+            "x": 164.60475237977712,
+            "y": 156.5
+          },
+          {
+            "text": "5",
+            "x": 151.5,
+            "y": 165.60475237977712
+          },
+          {
+            "text": "10",
+            "x": 184.70950475955422,
+            "y": 156.5
+          },
+          {
+            "text": "10",
+            "x": 151.5,
+            "y": 185.70950475955422
+          }
+        ],
+        "paths": 20,
+        "pixelScale": 4.020950475955423
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "120 m",
+      "scroll": false,
+      "viewport": {
+        "width": 667,
+        "height": 375
+      }
+    },
+    {
+      "level": 2,
+      "low": true,
+      "coarse": true,
+      "mag": 2,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 209.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 280,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 305,
+          "width": 61,
+          "height": 61,
+          "bottom": 366,
+          "right": 85
+        },
+        "#fire": {
+          "x": 745,
+          "y": 290,
+          "width": 77,
+          "height": 77,
+          "bottom": 367,
+          "right": 822
+        },
+        "#aim": {
+          "x": 764,
+          "y": 224,
+          "width": 58,
+          "height": 58,
+          "bottom": 282,
+          "right": 822
+        },
+        "#pause": {
+          "x": 782,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 826
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 808,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 826
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 587.1953125,
+          "y": 184.75,
+          "width": 43.34375,
+          "height": 20.5,
+          "bottom": 205.25,
+          "right": 630.5390625
+        },
+        "#scope-housing": {
+          "x": 273.80078125,
+          "y": 46.80078125,
+          "width": 296.3984375,
+          "height": 296.3984375,
+          "bottom": 343.19921875,
+          "right": 570.19921875
+        },
+        ".ammo": {
+          "x": 348.90625,
+          "y": 317,
+          "width": 146.1875,
+          "height": 49,
+          "bottom": 366,
+          "right": 495.09375
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [],
+        "paths": 0,
+        "pixelScale": 0.8363576989987279
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "25 m",
+      "scroll": false,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      }
+    },
+    {
+      "level": 9,
+      "low": true,
+      "coarse": true,
+      "mag": 144,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 209.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 280,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 305,
+          "width": 61,
+          "height": 61,
+          "bottom": 366,
+          "right": 85
+        },
+        "#fire": {
+          "x": 745,
+          "y": 290,
+          "width": 77,
+          "height": 77,
+          "bottom": 367,
+          "right": 822
+        },
+        "#aim": {
+          "x": 764,
+          "y": 224,
+          "width": 58,
+          "height": 58,
+          "bottom": 282,
+          "right": 822
+        },
+        "#pause": {
+          "x": 782,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 826
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 808,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 826
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 587.1953125,
+          "y": 91.75,
+          "width": 85,
+          "height": 206.5,
+          "bottom": 298.25,
+          "right": 672.1953125
+        },
+        "#scope-housing": {
+          "x": 273.80078125,
+          "y": 46.80078125,
+          "width": 296.3984375,
+          "height": 296.3984375,
+          "bottom": 343.19921875,
+          "right": 570.19921875
+        },
+        ".ammo": {
+          "x": 348.90625,
+          "y": 317,
+          "width": 146.1875,
+          "height": 49,
+          "bottom": 366,
+          "right": 495.09375
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "2",
+            "x": 29.763710094183182,
+            "y": 162.19921875
+          },
+          {
+            "text": "2",
+            "x": 157.19921875,
+            "y": 30.763710094183182
+          },
+          {
+            "text": "1.5",
+            "x": 59.872587258137386,
+            "y": 162.19921875
+          },
+          {
+            "text": "1.5",
+            "x": 157.19921875,
+            "y": 60.872587258137386
+          },
+          {
+            "text": "1",
+            "x": 89.98146442209159,
+            "y": 162.19921875
+          },
+          {
+            "text": "1",
+            "x": 157.19921875,
+            "y": 90.98146442209159
+          },
+          {
+            "text": "0.5",
+            "x": 120.0903415860458,
+            "y": 162.19921875
+          },
+          {
+            "text": "0.5",
+            "x": 157.19921875,
+            "y": 121.0903415860458
+          },
+          {
+            "text": "0.5",
+            "x": 180.30809591395422,
+            "y": 162.19921875
+          },
+          {
+            "text": "0.5",
+            "x": 157.19921875,
+            "y": 181.30809591395422
+          },
+          {
+            "text": "1",
+            "x": 210.4169730779084,
+            "y": 162.19921875
+          },
+          {
+            "text": "1",
+            "x": 157.19921875,
+            "y": 211.4169730779084
+          },
+          {
+            "text": "1.5",
+            "x": 240.5258502418626,
+            "y": 162.19921875
+          },
+          {
+            "text": "1.5",
+            "x": 157.19921875,
+            "y": 241.5258502418626
+          },
+          {
+            "text": "2",
+            "x": 270.6347274058168,
+            "y": 162.19921875
+          },
+          {
+            "text": "2",
+            "x": 157.19921875,
+            "y": 271.6347274058168
+          }
+        ],
+        "paths": 8,
+        "pixelScale": 60.21775432790841
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "1000 m",
+      "scroll": false,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      }
+    },
+    {
+      "level": 10,
+      "low": true,
+      "coarse": true,
+      "mag": 64,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 209.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 280,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 305,
+          "width": 61,
+          "height": 61,
+          "bottom": 366,
+          "right": 85
+        },
+        "#fire": {
+          "x": 745,
+          "y": 290,
+          "width": 77,
+          "height": 77,
+          "bottom": 367,
+          "right": 822
+        },
+        "#aim": {
+          "x": 764,
+          "y": 224,
+          "width": 58,
+          "height": 58,
+          "bottom": 282,
+          "right": 822
+        },
+        "#pause": {
+          "x": 782,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 826
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 808,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 826
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 587.1953125,
+          "y": 91.75,
+          "width": 85,
+          "height": 206.5,
+          "bottom": 298.25,
+          "right": 672.1953125
+        },
+        "#scope-housing": {
+          "x": 273.80078125,
+          "y": 46.80078125,
+          "width": 296.3984375,
+          "height": 296.3984375,
+          "bottom": 343.19921875,
+          "right": 570.19921875
+        },
+        ".ammo": {
+          "x": 349.16015625,
+          "y": 317,
+          "width": 145.6796875,
+          "height": 49,
+          "bottom": 366,
+          "right": 494.83984375
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "4",
+            "x": 43.14543327816283,
+            "y": 162.19921875
+          },
+          {
+            "text": "4",
+            "x": 157.19921875,
+            "y": 44.14543327816283
+          },
+          {
+            "text": "3",
+            "x": 69.90887964612212,
+            "y": 162.19921875
+          },
+          {
+            "text": "3",
+            "x": 157.19921875,
+            "y": 70.90887964612212
+          },
+          {
+            "text": "2",
+            "x": 96.67232601408142,
+            "y": 162.19921875
+          },
+          {
+            "text": "2",
+            "x": 157.19921875,
+            "y": 97.67232601408142
+          },
+          {
+            "text": "1",
+            "x": 123.43577238204071,
+            "y": 162.19921875
+          },
+          {
+            "text": "1",
+            "x": 157.19921875,
+            "y": 124.43577238204071
+          },
+          {
+            "text": "1",
+            "x": 176.9626651179593,
+            "y": 162.19921875
+          },
+          {
+            "text": "1",
+            "x": 157.19921875,
+            "y": 177.9626651179593
+          },
+          {
+            "text": "2",
+            "x": 203.72611148591858,
+            "y": 162.19921875
+          },
+          {
+            "text": "2",
+            "x": 157.19921875,
+            "y": 204.72611148591858
+          },
+          {
+            "text": "3",
+            "x": 230.4895578538779,
+            "y": 162.19921875
+          },
+          {
+            "text": "3",
+            "x": 157.19921875,
+            "y": 231.4895578538779
+          },
+          {
+            "text": "4",
+            "x": 257.25300422183716,
+            "y": 162.19921875
+          },
+          {
+            "text": "4",
+            "x": 157.19921875,
+            "y": 258.25300422183716
+          }
+        ],
+        "paths": 18,
+        "pixelScale": 26.763446367959293
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "1000 m",
+      "scroll": false,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      }
+    },
+    {
+      "level": 11,
+      "low": true,
+      "coarse": true,
+      "mag": 10,
+      "boxes": {
+        ".field-instruments": {
+          "x": 18,
+          "y": 80,
+          "width": 147,
+          "height": 42.1953125,
+          "bottom": 122.1953125,
+          "right": 165
+        },
+        ".vitals": {
+          "x": 18,
+          "y": 209.75,
+          "width": 147,
+          "height": 70.25,
+          "bottom": 280,
+          "right": 165
+        },
+        "#timing-window": {
+          "x": 18,
+          "y": 136,
+          "width": 116.2578125,
+          "height": 16.25,
+          "bottom": 152.25,
+          "right": 134.2578125
+        },
+        "#breath": {
+          "x": 24,
+          "y": 305,
+          "width": 61,
+          "height": 61,
+          "bottom": 366,
+          "right": 85
+        },
+        "#fire": {
+          "x": 745,
+          "y": 290,
+          "width": 77,
+          "height": 77,
+          "bottom": 367,
+          "right": 822
+        },
+        "#aim": {
+          "x": 764,
+          "y": 224,
+          "width": 58,
+          "height": 58,
+          "bottom": 282,
+          "right": 822
+        },
+        "#pause": {
+          "x": 782,
+          "y": 12,
+          "width": 44,
+          "height": 44,
+          "bottom": 56,
+          "right": 826
+        },
+        ".hud-top": {
+          "x": 18,
+          "y": 12,
+          "width": 808,
+          "height": 56.5,
+          "bottom": 68.5,
+          "right": 826
+        },
+        ".duel-controls.paintball": {
+          "x": 96,
+          "y": 321,
+          "width": 110.6015625,
+          "height": 44,
+          "bottom": 365,
+          "right": 206.6015625
+        },
+        ".duel-status:not(.hidden)": {
+          "x": 737.6015625,
+          "y": 75,
+          "width": 88.3984375,
+          "height": 49,
+          "bottom": 124,
+          "right": 826
+        },
+        "#zoom-controls": {
+          "x": 587.1953125,
+          "y": 91.75,
+          "width": 85,
+          "height": 206.5,
+          "bottom": 298.25,
+          "right": 672.1953125
+        },
+        "#scope-housing": {
+          "x": 273.80078125,
+          "y": 46.80078125,
+          "width": 296.3984375,
+          "height": 296.3984375,
+          "bottom": 343.19921875,
+          "right": 570.19921875
+        },
+        ".ammo": {
+          "x": 349.16015625,
+          "y": 317,
+          "width": 145.6796875,
+          "height": 49,
+          "bottom": 366,
+          "right": 494.83984375
+        },
+        "#cover-action": {
+          "x": 96,
+          "y": 321,
+          "width": 45.3359375,
+          "height": 44,
+          "bottom": 365,
+          "right": 141.3359375
+        },
+        "#reload-action": {
+          "x": 146.3359375,
+          "y": 321,
+          "width": 60.265625,
+          "height": 44,
+          "bottom": 365,
+          "right": 206.6015625
+        }
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "10",
+            "x": 108.3813338000636,
+            "y": 162.19921875
+          },
+          {
+            "text": "10",
+            "x": 157.19921875,
+            "y": 109.3813338000636
+          },
+          {
+            "text": "5",
+            "x": 129.2902762750318,
+            "y": 162.19921875
+          },
+          {
+            "text": "5",
+            "x": 157.19921875,
+            "y": 130.2902762750318
+          },
+          {
+            "text": "5",
+            "x": 171.1081612249682,
+            "y": 162.19921875
+          },
+          {
+            "text": "5",
+            "x": 157.19921875,
+            "y": 172.1081612249682
+          },
+          {
+            "text": "10",
+            "x": 192.0171036999364,
+            "y": 162.19921875
+          },
+          {
+            "text": "10",
+            "x": 157.19921875,
+            "y": 193.0171036999364
+          }
+        ],
+        "paths": 20,
+        "pixelScale": 4.18178849499364
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "120 m",
+      "scroll": false,
+      "viewport": {
+        "width": 844,
+        "height": 390
+      }
+    },
+    {
+      "level": 2,
+      "low": true,
+      "coarse": true,
+      "mag": 2,
+      "boxes": {
+        ".field-instruments": {
+          "x": 28,
+          "y": 137,
+          "width": 185,
+          "height": 157.8984375,
+          "bottom": 294.8984375,
+          "right": 213
+        },
+        ".vitals": {
+          "x": 15,
+          "y": 612,
+          "width": 164,
+          "height": 88,
+          "bottom": 700,
+          "right": 179
+        },
+        "#timing-window": {
+          "x": 28,
+          "y": 546,
+          "width": 155,
+          "height": 34,
+          "bottom": 580,
+          "right": 183
+        },
+        "#breath": {
+          "x": 20,
+          "y": 734,
+          "width": 75,
+          "height": 75,
+          "bottom": 809,
+          "right": 95
+        },
+        "#fire": {
+          "x": 286,
+          "y": 725,
+          "width": 84,
+          "height": 84,
+          "bottom": 809,
+          "right": 370
+        },
+        "#aim": {
+          "x": 315,
+          "y": 644,
+          "width": 55,
+          "height": 55,
+          "bottom": 699,
+          "right": 370
+        },
+        "#pause": {
+          "x": 331,
+          "y": 15,
+          "width": 44,
+          "height": 44,
+          "bottom": 59,
+          "right": 375
+        },
+        ".hud-top": {
+          "x": 15,
+          "y": 15,
+          "width": 360,
+          "height": 72,
+          "bottom": 87,
+          "right": 375
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 358.328125,
+          "y": 357.4140625,
+          "width": 18.671875,
+          "height": 11,
+          "bottom": 368.4140625,
+          "right": 377
+        },
+        "#scope-housing": {
+          "x": 105.30078125,
+          "y": 332.30078125,
+          "width": 179.3984375,
+          "height": 179.3984375,
+          "bottom": 511.69921875,
+          "right": 284.69921875
+        },
+        ".ammo": {
+          "x": 138.234375,
+          "y": 743,
+          "width": 113.53125,
+          "height": 56,
+          "bottom": 799,
+          "right": 251.765625
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [],
+        "paths": 0,
+        "pixelScale": 1.8099638409100676
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "25 m",
+      "scroll": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "level": 9,
+      "low": true,
+      "coarse": true,
+      "mag": 144,
+      "boxes": {
+        ".field-instruments": {
+          "x": 28,
+          "y": 137,
+          "width": 185,
+          "height": 157.8984375,
+          "bottom": 294.8984375,
+          "right": 213
+        },
+        ".vitals": {
+          "x": 15,
+          "y": 612,
+          "width": 164,
+          "height": 88,
+          "bottom": 700,
+          "right": 179
+        },
+        "#timing-window": {
+          "x": 28,
+          "y": 546,
+          "width": 155,
+          "height": 34,
+          "bottom": 580,
+          "right": 183
+        },
+        "#breath": {
+          "x": 20,
+          "y": 734,
+          "width": 75,
+          "height": 75,
+          "bottom": 809,
+          "right": 95
+        },
+        "#fire": {
+          "x": 286,
+          "y": 725,
+          "width": 84,
+          "height": 84,
+          "bottom": 809,
+          "right": 370
+        },
+        "#aim": {
+          "x": 315,
+          "y": 644,
+          "width": 55,
+          "height": 55,
+          "bottom": 699,
+          "right": 370
+        },
+        "#pause": {
+          "x": 331,
+          "y": 15,
+          "width": 44,
+          "height": 44,
+          "bottom": 59,
+          "right": 375
+        },
+        ".hud-top": {
+          "x": 15,
+          "y": 15,
+          "width": 360,
+          "height": 72,
+          "bottom": 87,
+          "right": 375
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 307,
+          "y": 262.4140625,
+          "width": 70,
+          "height": 201,
+          "bottom": 463.4140625,
+          "right": 377
+        },
+        "#scope-housing": {
+          "x": 105.30078125,
+          "y": 332.30078125,
+          "width": 179.3984375,
+          "height": 179.3984375,
+          "bottom": 511.69921875,
+          "right": 284.69921875
+        },
+        ".ammo": {
+          "x": 138.234375,
+          "y": 743,
+          "width": 113.53125,
+          "height": 56,
+          "bottom": 799,
+          "right": 251.765625
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "0.5",
+            "x": 26.54052047723758,
+            "y": 103.69921875
+          },
+          {
+            "text": "0.5",
+            "x": 98.69921875,
+            "y": 27.54052047723758
+          },
+          {
+            "text": "0.5",
+            "x": 156.85791702276242,
+            "y": 103.69921875
+          },
+          {
+            "text": "0.5",
+            "x": 98.69921875,
+            "y": 157.85791702276242
+          }
+        ],
+        "paths": 2,
+        "pixelScale": 130.31739654552484
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "1000 m",
+      "scroll": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "level": 10,
+      "low": true,
+      "coarse": true,
+      "mag": 64,
+      "boxes": {
+        ".field-instruments": {
+          "x": 28,
+          "y": 137,
+          "width": 185,
+          "height": 157.8984375,
+          "bottom": 294.8984375,
+          "right": 213
+        },
+        ".vitals": {
+          "x": 15,
+          "y": 612,
+          "width": 164,
+          "height": 88,
+          "bottom": 700,
+          "right": 179
+        },
+        "#timing-window": {
+          "x": 28,
+          "y": 546,
+          "width": 155,
+          "height": 34,
+          "bottom": 580,
+          "right": 183
+        },
+        "#breath": {
+          "x": 20,
+          "y": 734,
+          "width": 75,
+          "height": 75,
+          "bottom": 809,
+          "right": 95
+        },
+        "#fire": {
+          "x": 286,
+          "y": 725,
+          "width": 84,
+          "height": 84,
+          "bottom": 809,
+          "right": 370
+        },
+        "#aim": {
+          "x": 315,
+          "y": 644,
+          "width": 55,
+          "height": 55,
+          "bottom": 699,
+          "right": 370
+        },
+        "#pause": {
+          "x": 331,
+          "y": 15,
+          "width": 44,
+          "height": 44,
+          "bottom": 59,
+          "right": 375
+        },
+        ".hud-top": {
+          "x": 15,
+          "y": 15,
+          "width": 360,
+          "height": 72,
+          "bottom": 87,
+          "right": 375
+        },
+        ".duel-controls.paintball": null,
+        ".duel-status:not(.hidden)": null,
+        "#zoom-controls": {
+          "x": 307,
+          "y": 262.4140625,
+          "width": 70,
+          "height": 201,
+          "bottom": 463.4140625,
+          "right": 377
+        },
+        "#scope-housing": {
+          "x": 105.30078125,
+          "y": 332.30078125,
+          "width": 179.3984375,
+          "height": 179.3984375,
+          "bottom": 511.69921875,
+          "right": 284.69921875
+        },
+        ".ammo": {
+          "x": 138.48828125,
+          "y": 743,
+          "width": 113.0234375,
+          "height": 56,
+          "bottom": 799,
+          "right": 251.51171875
+        },
+        "#cover-action": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "bottom": 0,
+          "right": 0
+        },
+        "#reload-action": null
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "1",
+            "x": 33.78037584087784,
+            "y": 103.69921875
+          },
+          {
+            "text": "1",
+            "x": 98.69921875,
+            "y": 34.78037584087784
+          },
+          {
+            "text": "0.5",
+            "x": 62.73979729543892,
+            "y": 103.69921875
+          },
+          {
+            "text": "0.5",
+            "x": 98.69921875,
+            "y": 63.73979729543892
+          },
+          {
+            "text": "0.5",
+            "x": 120.65864020456108,
+            "y": 103.69921875
+          },
+          {
+            "text": "0.5",
+            "x": 98.69921875,
+            "y": 121.65864020456108
+          },
+          {
+            "text": "1",
+            "x": 149.61806165912216,
+            "y": 103.69921875
+          },
+          {
+            "text": "1",
+            "x": 98.69921875,
+            "y": 150.61806165912216
+          }
+        ],
+        "paths": 4,
+        "pixelScale": 57.91884290912216
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "1000 m",
+      "scroll": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "level": 11,
+      "low": true,
+      "coarse": true,
+      "mag": 10,
+      "boxes": {
+        ".field-instruments": {
+          "x": 28,
+          "y": 137,
+          "width": 185,
+          "height": 157.8984375,
+          "bottom": 294.8984375,
+          "right": 213
+        },
+        ".vitals": {
+          "x": 15,
+          "y": 612,
+          "width": 164,
+          "height": 88,
+          "bottom": 700,
+          "right": 179
+        },
+        "#timing-window": {
+          "x": 28,
+          "y": 546,
+          "width": 155,
+          "height": 34,
+          "bottom": 580,
+          "right": 183
+        },
+        "#breath": {
+          "x": 20,
+          "y": 734,
+          "width": 75,
+          "height": 75,
+          "bottom": 809,
+          "right": 95
+        },
+        "#fire": {
+          "x": 286,
+          "y": 725,
+          "width": 84,
+          "height": 84,
+          "bottom": 809,
+          "right": 370
+        },
+        "#aim": {
+          "x": 315,
+          "y": 644,
+          "width": 55,
+          "height": 55,
+          "bottom": 699,
+          "right": 370
+        },
+        "#pause": {
+          "x": 331,
+          "y": 15,
+          "width": 44,
+          "height": 44,
+          "bottom": 59,
+          "right": 375
+        },
+        ".hud-top": {
+          "x": 15,
+          "y": 15,
+          "width": 360,
+          "height": 72,
+          "bottom": 87,
+          "right": 375
+        },
+        ".duel-controls.paintball": {
+          "x": 110,
+          "y": 603,
+          "width": 165,
+          "height": 96,
+          "bottom": 699,
+          "right": 275
+        },
+        ".duel-status:not(.hidden)": {
+          "x": 243.9921875,
+          "y": 120,
+          "width": 118.0078125,
+          "height": 71,
+          "bottom": 191,
+          "right": 362
+        },
+        "#zoom-controls": {
+          "x": 307,
+          "y": 262.4140625,
+          "width": 70,
+          "height": 201,
+          "bottom": 463.4140625,
+          "right": 377
+        },
+        "#scope-housing": {
+          "x": 105.30078125,
+          "y": 332.30078125,
+          "width": 179.3984375,
+          "height": 179.3984375,
+          "bottom": 511.69921875,
+          "right": 284.69921875
+        },
+        ".ammo": {
+          "x": 138.48828125,
+          "y": 743,
+          "width": 113.0234375,
+          "height": 56,
+          "bottom": 799,
+          "right": 251.51171875
+        },
+        "#cover-action": {
+          "x": 157.9375,
+          "y": 603,
+          "width": 69.1171875,
+          "height": 44,
+          "bottom": 647,
+          "right": 227.0546875
+        },
+        "#reload-action": {
+          "x": 147.984375,
+          "y": 655,
+          "width": 89.0234375,
+          "height": 44,
+          "bottom": 699,
+          "right": 237.0078125
+        }
+      },
+      "reticle": {
+        "labels": [
+          {
+            "text": "8",
+            "x": 19.30066511359729,
+            "y": 103.69921875
+          },
+          {
+            "text": "8",
+            "x": 98.69921875,
+            "y": 20.30066511359729
+          },
+          {
+            "text": "6",
+            "x": 37.40030352269797,
+            "y": 103.69921875
+          },
+          {
+            "text": "6",
+            "x": 98.69921875,
+            "y": 38.40030352269797
+          },
+          {
+            "text": "4",
+            "x": 55.499941931798645,
+            "y": 103.69921875
+          },
+          {
+            "text": "4",
+            "x": 98.69921875,
+            "y": 56.499941931798645
+          },
+          {
+            "text": "2",
+            "x": 73.59958034089932,
+            "y": 103.69921875
+          },
+          {
+            "text": "2",
+            "x": 98.69921875,
+            "y": 74.59958034089932
+          },
+          {
+            "text": "2",
+            "x": 109.79885715910068,
+            "y": 103.69921875
+          },
+          {
+            "text": "2",
+            "x": 98.69921875,
+            "y": 110.79885715910068
+          },
+          {
+            "text": "4",
+            "x": 127.89849556820135,
+            "y": 103.69921875
+          },
+          {
+            "text": "4",
+            "x": 98.69921875,
+            "y": 128.89849556820135
+          },
+          {
+            "text": "6",
+            "x": 145.99813397730202,
+            "y": 103.69921875
+          },
+          {
+            "text": "6",
+            "x": 98.69921875,
+            "y": 146.99813397730202
+          },
+          {
+            "text": "8",
+            "x": 164.0977723864027,
+            "y": 103.69921875
+          },
+          {
+            "text": "8",
+            "x": 98.69921875,
+            "y": 165.0977723864027
+          }
+        ],
+        "paths": 32,
+        "pixelScale": 9.049819204550339
+      },
+      "windText": "0.0 m/s",
+      "rangeText": "120 m",
+      "scroll": false,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "menus": [
+    {
+      "viewport": {
+        "width": 776,
+        "height": 342
+      },
+      "pause": {
+        "x": 208,
+        "y": 13.25,
+        "right": 568,
+        "bottom": 328.75,
+        "clientHeight": 314,
+        "scrollHeight": 314
+      },
+      "store": {
+        "x": 15.515625,
+        "y": 65,
+        "right": 760.484375,
+        "bottom": 334,
+        "clientHeight": 269,
+        "scrollHeight": 2512,
+        "scrollTop": 2243.5
+      }
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "pause": {
+        "x": 153.5,
+        "y": 29.75,
+        "right": 513.5,
+        "bottom": 345.25,
+        "clientHeight": 314,
+        "scrollHeight": 314
+      },
+      "store": {
+        "x": 13.3359375,
+        "y": 65,
+        "right": 653.6640625,
+        "bottom": 367,
+        "clientHeight": 302,
+        "scrollHeight": 3528,
+        "scrollTop": 3226.5
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "pause": {
+        "x": 242,
+        "y": 37.25,
+        "right": 602,
+        "bottom": 352.75,
+        "clientHeight": 314,
+        "scrollHeight": 314
+      },
+      "store": {
+        "x": 16.875,
+        "y": 65,
+        "right": 827.125,
+        "bottom": 382,
+        "clientHeight": 317,
+        "scrollHeight": 2469,
+        "scrollTop": 2152
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pause": {
+        "x": 28.6171875,
+        "y": 237.6484375,
+        "right": 361.375,
+        "bottom": 606.34375,
+        "clientHeight": 367,
+        "scrollHeight": 367
+      },
+      "store": {
+        "x": 11.6953125,
+        "y": 95,
+        "right": 378.3046875,
+        "bottom": 829,
+        "clientHeight": 734,
+        "scrollHeight": 4987,
+        "scrollTop": 4253
+      }
+    }
+  ],
+  "zoomChecks": [
+    {
+      "level": 11,
+      "mag": 10,
+      "diameter": 259.9140625,
+      "pixelScale": 3.6671068340713457,
+      "labels": [
+        {
+          "text": "10",
+          "x": 95.28596290928654,
+          "y": 143.95703125
+        },
+        {
+          "text": "10",
+          "x": 138.95703125,
+          "y": 96.28596290928654
+        },
+        {
+          "text": "5",
+          "x": 113.62149707964326,
+          "y": 143.95703125
+        },
+        {
+          "text": "5",
+          "x": 138.95703125,
+          "y": 114.62149707964326
+        },
+        {
+          "text": "5",
+          "x": 150.29256542035674,
+          "y": 143.95703125
+        },
+        {
+          "text": "5",
+          "x": 138.95703125,
+          "y": 151.29256542035674
+        },
+        {
+          "text": "10",
+          "x": 168.62809959071348,
+          "y": 143.95703125
+        },
+        {
+          "text": "10",
+          "x": 138.95703125,
+          "y": 169.62809959071348
+        }
+      ],
+      "ballistics": {
+        "windMps": 0,
+        "direction": "→",
+        "distanceM": 120,
+        "driftM": 0,
+        "dropM": 0,
+        "fullDrop": 0,
+        "zeroDrop": 0,
+        "flightTimeS": 1.6,
+        "holdMilX": 0,
+        "holdMilY": 0,
+        "velocityMps": 75
+      }
+    },
+    {
+      "level": 10,
+      "mag": 48.00075453320021,
+      "diameter": 259.9140625,
+      "pixelScale": 17.60238949892796,
+      "labels": [
+        {
+          "text": "6",
+          "x": 26.278993713084432,
+          "y": 143.95703125
+        },
+        {
+          "text": "6",
+          "x": 138.95703125,
+          "y": 27.278993713084432
+        },
+        {
+          "text": "4",
+          "x": 61.50500622538962,
+          "y": 143.95703125
+        },
+        {
+          "text": "4",
+          "x": 138.95703125,
+          "y": 62.50500622538962
+        },
+        {
+          "text": "2",
+          "x": 96.73101873769481,
+          "y": 143.95703125
+        },
+        {
+          "text": "2",
+          "x": 138.95703125,
+          "y": 97.73101873769481
+        },
+        {
+          "text": "2",
+          "x": 167.1830437623052,
+          "y": 143.95703125
+        },
+        {
+          "text": "2",
+          "x": 138.95703125,
+          "y": 168.1830437623052
+        },
+        {
+          "text": "4",
+          "x": 202.40905627461038,
+          "y": 143.95703125
+        },
+        {
+          "text": "4",
+          "x": 138.95703125,
+          "y": 203.40905627461038
+        },
+        {
+          "text": "6",
+          "x": 237.63506878691555,
+          "y": 143.95703125
+        },
+        {
+          "text": "6",
+          "x": 138.95703125,
+          "y": 238.63506878691555
+        }
+      ],
+      "ballistics": {
+        "windMps": 0,
+        "direction": "→",
+        "distanceM": 1000,
+        "driftM": 0,
+        "dropM": 0,
+        "fullDrop": 0,
+        "zeroDrop": 0,
+        "flightTimeS": 1.35,
+        "holdMilX": 0,
+        "holdMilY": 0,
+        "velocityMps": 740.7407407407406
+      }
+    },
+    {
+      "level": 9,
+      "mag": 144,
+      "diameter": 259.9140625,
+      "pixelScale": 52.806338410627376,
+      "labels": [
+        {
+          "text": "2",
+          "x": 26.34435442874525,
+          "y": 143.95703125
+        },
+        {
+          "text": "2",
+          "x": 138.95703125,
+          "y": 27.34435442874525
+        },
+        {
+          "text": "1.5",
+          "x": 52.747523634058936,
+          "y": 143.95703125
+        },
+        {
+          "text": "1.5",
+          "x": 138.95703125,
+          "y": 53.747523634058936
+        },
+        {
+          "text": "1",
+          "x": 79.15069283937262,
+          "y": 143.95703125
+        },
+        {
+          "text": "1",
+          "x": 138.95703125,
+          "y": 80.15069283937262
+        },
+        {
+          "text": "0.5",
+          "x": 105.55386204468631,
+          "y": 143.95703125
+        },
+        {
+          "text": "0.5",
+          "x": 138.95703125,
+          "y": 106.55386204468631
+        },
+        {
+          "text": "0.5",
+          "x": 158.3602004553137,
+          "y": 143.95703125
+        },
+        {
+          "text": "0.5",
+          "x": 138.95703125,
+          "y": 159.3602004553137
+        },
+        {
+          "text": "1",
+          "x": 184.76336966062738,
+          "y": 143.95703125
+        },
+        {
+          "text": "1",
+          "x": 138.95703125,
+          "y": 185.76336966062738
+        },
+        {
+          "text": "1.5",
+          "x": 211.16653886594105,
+          "y": 143.95703125
+        },
+        {
+          "text": "1.5",
+          "x": 138.95703125,
+          "y": 212.16653886594105
+        },
+        {
+          "text": "2",
+          "x": 237.56970807125475,
+          "y": 143.95703125
+        },
+        {
+          "text": "2",
+          "x": 138.95703125,
+          "y": 238.56970807125475
+        }
+      ],
+      "ballistics": {
+        "windMps": 0,
+        "direction": "→",
+        "distanceM": 1000,
+        "driftM": 0,
+        "dropM": 0,
+        "fullDrop": 0,
+        "zeroDrop": 0,
+        "flightTimeS": 1.35,
+        "holdMilX": 0,
+        "holdMilY": 0,
+        "velocityMps": 740.7407407407406
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

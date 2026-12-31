@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "isolatedCases": 10,
+  "preparedFixtureProjectAndInfoPlistLint": "passed",
+  "idempotent": true,
+  "checkModeReadOnly": true,
+  "unexpectedInputsRefusedBeforeWrites": true,
+  "actualProjectUnchangedByTests": true,
+  "canonicalGameIconsUnchanged": true,
+  "buildsSigningOrUploadsPerformed": false,
+  "tests": "release-native/prepare-ios-store.test.mjs",
+  "command": "node release-native/prepare-ios-store.test.mjs /absolute/path/to/StoreKit/icons/qura-apple-1024.png",
+  "publisherStep": "Source preparation restores AppIcon asset-catalog compilation; owner still needs matching Xcode platform components, signing and an actual validated Release archive.",
+  "scripts": [
+    {
+      "file": "release-native/prepare-ios-store.mjs",
+      "sha256": "3ba793efb9c782b34411471d64aca44c261476828be4eb3f2fdb58bab9a2565a"
+    },
+    {
+      "file": "release-native/prepare-ios-store.test.mjs",
+      "sha256": "a881c0d0ee19d99d0273ddd4a07d12a4c2fdfaa61d4bf3ce4f0c809ff3cad266"
+    }
+  ]
+}

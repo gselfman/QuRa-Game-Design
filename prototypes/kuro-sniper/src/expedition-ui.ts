@@ -763,7 +763,8 @@ export class ExpeditionUI {
   }
   reticle(b: any, gear: any, mag: number) {
     const lens = q("scope-housing"),
-      d = lens.getBoundingClientRect().width;
+      d = lens.getBoundingClientRect().width,
+      w = this.bridge.world();
     if (d < 10) return;
     const stamp = [
       d,
@@ -771,11 +772,12 @@ export class ExpeditionUI {
       b.driftM.toFixed(2),
       b.dropM.toFixed(2),
       !!gear.optic,
+      w.canvas.clientHeight,
+      w.camera.fov,
     ].join(":");
     if (stamp === this.reticleStamp) return;
     this.reticleStamp = stamp;
-    const w = this.bridge.world(),
-      fov = scopeFov(
+    const fov = scopeFov(
         w.camera.fov,
         w.canvas.clientHeight || innerHeight,
         d,
@@ -783,14 +785,20 @@ export class ExpeditionUI {
       ),
       px = (d / (2 * Math.tan(fov / 2))) * 0.001,
       mid = d / 2;
+    // Keep true angular positions; only reduce display density at low zoom.
+    const tickStep = Math.max(1, Math.ceil(3 / (0.5 * px))),
+      labelStep =
+        [1, 2, 4, 8, 10, 20, 40].find((step) => step * 0.5 * px >= 18) || 40;
     let ticks = "";
     for (let n = -20; n <= 20; n++) {
-      if (!n) continue;
+      if (!n || mag <= 4) continue;
       const pos = n * 0.5 * px;
       if (Math.abs(pos) > d * 0.42) continue;
+      const labelled = n % labelStep === 0;
+      if (n % tickStep !== 0 && !labelled) continue;
       const size = n % 2 === 0 ? 5 : 3;
       ticks += `<path d="M${mid + pos} ${mid - size}v${size * 2}M${mid - size} ${mid + pos}h${size * 2}"/>`;
-      if (n % 4 === 0)
+      if (labelled)
         ticks += `<text x="${mid + pos + 2}" y="${mid + 14}">${Math.abs(n * 0.5)}</text><text x="${mid + 9}" y="${mid + pos + 3}">${Math.abs(n * 0.5)}</text>`;
     }
     const drift = (b.driftM / b.distanceM) * 1000 * px,

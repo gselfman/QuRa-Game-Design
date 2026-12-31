@@ -1,0 +1,57 @@
+{
+  "image": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/android-native/level2-scope-host.png",
+  "dimensions": [
+    1688,
+    780
+  ],
+  "samples": [
+    {
+      "name": "lens-center-scene-and-reticle",
+      "box": [
+        740,
+        250,
+        1080,
+        565
+      ],
+      "pixels": 107100,
+      "stdRGB": [
+        34.58,
+        28.723,
+        22.592
+      ],
+      "uniqueRGB": 13638
+    },
+    {
+      "name": "hen-in-lens",
+      "box": [
+        866,
+        270,
+        958,
+        357
+      ],
+      "pixels": 8004,
+      "stdRGB": [
+        60.673,
+        44.121,
+        30.999
+      ],
+      "uniqueRGB": 4177
+    },
+    {
+      "name": "wood-in-lens",
+      "box": [
+        758,
+        340,
+        860,
+        420
+      ],
+      "pixels": 8160,
+      "stdRGB": [
+        7.214,
+        7.512,
+        6.285
+      ],
+      "uniqueRGB": 570
+    }
+  ]
+}

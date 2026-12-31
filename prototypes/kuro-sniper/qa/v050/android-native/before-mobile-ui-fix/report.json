@@ -1,0 +1,181 @@
+{
+  "generatedAtUtc": "2026-12-30T23:38:01.012038+00:00",
+  "capture": "adb exec-out screencap -p from official Android ARM64 API35 Emulator",
+  "app": "com.qura.sniper 0.5.0(500)",
+  "apkSha256": "1ace22782431d3229c5b3a1b211a732aa3053af68d7655d5c0c4b9bd1b3ce7c4",
+  "webSnapshotJs": "assets/index-rZxcU1jb.js",
+  "webSnapshotSha256": "ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61",
+  "ordinaryUiOnly": true,
+  "qaFlags": false,
+  "qaGameHooks": false,
+  "trustedTouch": "CDP Input.dispatchTouchEvent on ordinary visible DOM buttons; no state modifications",
+  "nativeRotation": "AVD accelerometer, not browser viewport emulation",
+  "pixelsUnmodified": true,
+  "physicalDevice": false,
+  "runtime": {
+    "status": "passed-functional-smoke-with-emulator-gpu-warnings",
+    "androidEmulatorTested": true,
+    "physicalDeviceTested": false,
+    "androidApi": 35,
+    "systemImage": "system-images;android-35;google_apis;arm64-v8a revision9",
+    "webView": "com.google.android.webview 124.0.6367.219",
+    "gpu": "official emulator host GPU / Apple Metal via MoltenVK, HVF acceleration",
+    "avd": "isolated qura_api35_smoke, 2cores,1536MB,780x1688,density320",
+    "actualAppPid": 3047,
+    "ordinaryUiOnly": true,
+    "gameQaFlagsOrHooks": false,
+    "renderer": "Babylon.js8.56.2 WebGL2",
+    "lowGraphics": true,
+    "cases": {
+      "home": "passed",
+      "start": "passed",
+      "portraitADS": "passed",
+      "portraitShot": {
+        "ammoBefore": 18,
+        "ammoAfter": 17,
+        "targets": "1/1",
+        "score": 13,
+        "xp": 11,
+        "dollars": 14
+      },
+      "sensorRotation": "passed to landscape viewport776x342",
+      "level2World": "passed actual screen with barn,wood,horse props",
+      "level2Scope": "passed actual enlarged hen/target/wood visible in lens at2x",
+      "level2Shot": {
+        "ammoBefore": 18,
+        "ammoAfter": 17,
+        "targets": "1/1",
+        "score": 13,
+        "xp": 12,
+        "dollars": 15
+      }
+    },
+    "safeAreaAfterLoad": {
+      "documentReady": "complete",
+      "documentElementPresent": true,
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px",
+      "note": "WebView bounds already exclude native system bars"
+    },
+    "warnings": {
+      "safeAreaInjectionTypeErrorsBeforePatch": 3,
+      "safeAreaInjectionTypeErrorsAfterPatch": 0,
+      "fatalExceptions": 0,
+      "GL_INVALID_FRAMEBUFFER_OPERATION": {
+        "uniqueChromiumMessages": 42,
+        "CapacitorConsoleDuplicateMessages": 42,
+        "totalLogMessages": 84
+      },
+      "GL_INVALID_ENUM": {
+        "uniqueChromiumMessages": 1,
+        "CapacitorConsoleDuplicateMessages": 1,
+        "totalLogMessages": 2
+      },
+      "attribution": "Every saved app log line is PID3047; GPU messages from chromium and duplicated Capacitor/Console, not SystemUI/global logs",
+      "qualifiedCleanGraphics": false,
+      "warningSuppressionOrDriverFlagsChanged": false
+    },
+    "fpsMeasured": false,
+    "audioSubjectivelyTested": false,
+    "shutdownConfirmed": true,
+    "dedicatedAdbServerStopped": true,
+    "limitations": "No physical Android device was tested. Emulator GPU warnings remain; performance/audio and broad device compatibility are not certified."
+  },
+  "screenshots": [
+    {
+      "file": "01-home-portrait.png",
+      "sha256": "c482d53a90dc6b6523e41086889322115af015e104cd0e1ee01ddd58fa76b546",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "sourceQa": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/android-native/home-portrait.png"
+    },
+    {
+      "file": "02-level2-world-landscape.png",
+      "sha256": "81b3a90a18b9abda6db2c19d41ec624ac3242d7d4d0134b09af2fefb24785da7",
+      "dimensions": [
+        1688,
+        780
+      ],
+      "sourceQa": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/android-native/level2-world-landscape.png"
+    },
+    {
+      "file": "03-level2-scope-landscape.png",
+      "sha256": "eba16584141f2d8ab8719fc6986d5be09969c50073d786a114b290d7f82fd46d",
+      "dimensions": [
+        1688,
+        780
+      ],
+      "sourceQa": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/android-native/level2-scope-host.png"
+    },
+    {
+      "file": "04-level2-hit-landscape.png",
+      "sha256": "7365ba4c75a37189ebf31328cc28321f9b806d0f919e9da4d5bd5c32e2f4bd6f",
+      "dimensions": [
+        1688,
+        780
+      ],
+      "sourceQa": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/android-native/level2-shot.png"
+    }
+  ],
+  "lensPixelStatistics": {
+    "image": "/Users/pavelusenkov/Documents/ChatGPT/QuRa/kuro-sniper-prototype/qa/v050/android-native/level2-scope-host.png",
+    "dimensions": [
+      1688,
+      780
+    ],
+    "samples": [
+      {
+        "name": "lens-center-scene-and-reticle",
+        "box": [
+          740,
+          250,
+          1080,
+          565
+        ],
+        "pixels": 107100,
+        "stdRGB": [
+          34.58,
+          28.723,
+          22.592
+        ],
+        "uniqueRGB": 13638
+      },
+      {
+        "name": "hen-in-lens",
+        "box": [
+          866,
+          270,
+          958,
+          357
+        ],
+        "pixels": 8004,
+        "stdRGB": [
+          60.673,
+          44.121,
+          30.999
+        ],
+        "uniqueRGB": 4177
+      },
+      {
+        "name": "wood-in-lens",
+        "box": [
+          758,
+          340,
+          860,
+          420
+        ],
+        "pixels": 8160,
+        "stdRGB": [
+          7.214,
+          7.512,
+          6.285
+        ],
+        "uniqueRGB": 570
+      }
+    ]
+  }
+}

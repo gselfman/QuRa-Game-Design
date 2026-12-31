@@ -160,5 +160,35 @@
     "portrait",
     "landscape"
   ],
-  "recommendedOrientation": "landscape"
+  "recommendedOrientation": "landscape",
+  "directoryCodeMapping": {
+    "ru": {
+      "googlePlay": "ru-RU",
+      "appStore": "ru"
+    },
+    "en": {
+      "googlePlay": "en-US",
+      "appStore": "en-US"
+    },
+    "de": {
+      "googlePlay": "de-DE",
+      "appStore": "de-DE"
+    },
+    "es": {
+      "googlePlay": "es-ES",
+      "appStore": "es-ES"
+    },
+    "pt": {
+      "googlePlay": "pt-BR",
+      "appStore": "pt-BR"
+    },
+    "fr": {
+      "googlePlay": "fr-FR",
+      "appStore": "fr-FR"
+    },
+    "zh": {
+      "googlePlay": "zh-CN",
+      "appStore": "zh-Hans"
+    }
+  }
 }

@@ -9,6 +9,9 @@ try{
  const context=await browser.newContext({viewport:{width:1280,height:800},locale:'ru-RU'});const page=await context.newPage();
  page.on('pageerror',e=>report.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400)report.failedResponses.push([r.status(),r.url()]);});
+ await page.goto(new URL('privacy.html',base).href,{waitUntil:'domcontentloaded'});
+ await page.evaluate(async base=>{const cache=await caches.open('qura-sniper-v050-000obsolete');const old=new Response('<!doctype html><title>obsolete-cache-marker</title><p>old build</p>',{headers:{'Content-Type':'text/html'}});for(const key of [new URL('.',base).href,new URL('index.html',base).href])await cache.put(key,old.clone());},base);
+ report.upgradeTest={obsoleteCacheSeededBeforeCurrent:true,includesRootAndIndex:true};
  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#loading.hidden').waitFor({state:'attached',timeout:120000});
  assert.equal(await page.evaluate(()=>typeof window.__KS_QA__),'undefined');
  await page.waitForFunction(()=>navigator.serviceWorker.controller,{timeout:120000});
@@ -19,6 +22,7 @@ try{
  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#loading.hidden').waitFor({state:'attached',timeout:120000});
  await page.locator('#start').click();await page.keyboard.press('KeyQ');await page.keyboard.press('Space');
  await page.waitForFunction(()=>document.querySelector('#ammo').textContent==='17');
+ assert.equal(await page.title(),'QuRa. Снайпер');report.upgradeTest.latestBuildWonOffline=true;
  report.offline=true;report.offlineAmmo=await page.locator('#ammo').textContent();
  await page.screenshot({path:reportDir+'/pwa-offline.png'});
  await context.setOffline(false);await page.goto(base+'landing/');

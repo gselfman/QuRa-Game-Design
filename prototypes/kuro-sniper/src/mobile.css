@@ -1098,3 +1098,81 @@ html[lang="fr"] .home-copy h1 span {
     top: calc(100px + env(safe-area-inset-top)) !important;
   }
 }
+
+/* A short landscape WebView needs instruments above, not over, the vitals. */
+@media (max-height: 420px) and (orientation: landscape) {
+  #hud > .field-instruments {
+    top: 80px;
+    left: max(18px, env(safe-area-inset-left));
+    width: 147px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+  }
+  #field-instruments .instrument-heading {
+    grid-column: 3;
+    grid-row: 1;
+    border: 0;
+    padding: 0;
+  }
+  #field-instruments .instrument-heading > span {
+    display: none;
+  }
+  #field-instruments .instrument-heading > b {
+    font-size: 8px;
+    white-space: nowrap;
+  }
+  #field-instruments .wind-reader {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 4px;
+    padding: 0;
+  }
+  #field-instruments .anemometer {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  #field-instruments .wind-reader > div {
+    gap: 1px;
+  }
+  #field-instruments .wind-reader small,
+  #field-instruments .range-reader > span {
+    font-size: 5px;
+    letter-spacing: 0.3px;
+  }
+  #field-instruments .wind-reader strong,
+  #field-instruments .range-reader strong {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  #field-instruments .wind-reader span {
+    font-size: 6px;
+    line-height: 1.2;
+  }
+  #field-instruments .range-reader {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+  }
+  #field-instruments #correction-readout {
+    display: none;
+  }
+  #hud > #timing-window {
+    top: 136px;
+    bottom: auto;
+    left: max(18px, env(safe-area-inset-left));
+    max-width: 147px;
+    line-height: 1.25;
+    padding: 4px 5px;
+  }
+  .right-controls #aim.aim-button {
+    top: auto;
+    bottom: 85px;
+  }
+}

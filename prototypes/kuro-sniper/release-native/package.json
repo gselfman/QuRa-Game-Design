@@ -12,7 +12,8 @@
     "sync": "cap sync",
     "desktop": "electron .",
     "pack:mac": "node pack-desktop.mjs",
-    "pack:windows": "node pack-desktop.mjs --windows"
+    "pack:windows": "node pack-desktop.mjs --windows",
+    "postinstall": "node patch-capacitor-android.mjs"
   },
   "dependencies": {},
   "devDependencies": {

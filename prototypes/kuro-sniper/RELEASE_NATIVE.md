@@ -39,7 +39,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   CODE_SIGNING_ALLOWED=NO -jobs 1 build
 ```
 
-The generated unsigned device `.app` is an actual ARM64 iOS build, but it cannot be installed on a physical iPhone without owner provisioning/signing. It is not a signed IPA. A separately compiled simulator `.app` is only for Simulator. To test on an owner's device, open the project in Xcode, connect the device and choose the owner's development team in Signing & Capabilities. To distribute through TestFlight/App Store, archive using that owner's Apple Developer identity and provisioning profile. No certificate, team, store review or device compatibility is assumed.
+The generated unsigned device `.app` is an actual ARM64 iOS build, but it cannot be installed on a physical iPhone without owner provisioning/signing. It is not a signed IPA. A separately compiled simulator `.app` is only for Simulator. To test on an owner's device, open the project in Xcode, connect the device and choose the owner's development team in Signing & Capabilities. To distribute through TestFlight/App Store, first follow [publisher source preparation](release-native/PUBLISH_IOS.md): restore asset-catalog compilation and replace its master with the additional opaque StoreKit Apple icon using `prepare-ios-store.mjs`. The script is guarded, idempotent and tested on isolated copies; it does not build, sign or change existing apps. Archive the prepared source using the owner's Apple Developer identity, a complete supported Xcode installation and provisioning profile. No certificate, team, App Store archive, store review or device compatibility is assumed.
 
 ## Windows PC and Mac
 

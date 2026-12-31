@@ -1,0 +1,38 @@
+{
+  "asset": "icons/qura-apple-1024.png",
+  "purpose": "Additional opaque square Apple app-icon master for store preparation; canonical game icon retained",
+  "generator": "OpenAI builtin ImageGen image edit",
+  "reference": {
+    "sourceProjectRelativePath": "public/icons/qura-1024.png",
+    "storeKitCopy": "icons/qura-1024.png",
+    "sha256": "37a8bf77e21ccf9616dca6eaac0011f647691232582c4f9392b6be377988412d"
+  },
+  "generation": {
+    "transparent_background": false,
+    "generatedWidth": 1254,
+    "generatedHeight": 1254,
+    "generatedMode": "RGB",
+    "promptFile": "icons/qura-apple-1024-prompt.txt"
+  },
+  "postprocessing": {
+    "operation": "Format-only Lanczos resize to 1024×1024, RGB PNG export",
+    "creativeCompositing": false
+  },
+  "technicalCheck": {
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGB",
+    "hasAlphaChannel": false,
+    "hasTransparencyMetadata": false,
+    "decodedAlphaExtrema": [
+      255,
+      255
+    ]
+  },
+  "visualReview": "Centered gold Q, two reticle circles, four ticks and orange-red dot preserved visually; dark-green corners now fill the square. A generative edit is not claimed to be pixel-identical.",
+  "canonicalGameIconChanged": false,
+  "gameNativeCandidateOrBinaryRebuild": false,
+  "bytes": 574825,
+  "sha256": "9790a4e0b0d878cfcfc6a581482b878aa1308d30cc6dec9806e09be595f8846c",
+  "storeApprovalClaimed": false
+}

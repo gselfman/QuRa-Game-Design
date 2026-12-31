@@ -19,7 +19,8 @@ This wrapper bundles the game assets locally. The test APK is intended for direc
 Use Node 22+, JDK 21 and Android SDK 36. Set the SDK path in an untracked `android/local.properties`, or configure Android Studio. The source template's `prepare-web.mjs` accepts an already-built web directory. The web build must use a relative Vite base (`--base=./`), not the GitHub Pages subpath.
 
 ```sh
-npm ci
+npm ci  # postinstall applies the pinned Capacitor Android DOM guard
+node patch-capacitor-android.mjs --check
 node prepare-web.mjs --web-dir /absolute/path/to/actual/game/dist
 npx cap sync android
 cd android
@@ -45,13 +46,17 @@ Player progress remains local to the app's WebView storage; uninstalling the app
 
 ## Execution evidence
 
-The actual game was compiled with Gradle successfully. The initial build executed 211 tasks in 3m51s; the final asset refresh completed in 1m31s (65 tasks executed, 146 up-to-date). No staging HTML remains in the packaged app.
+The actual game was compiled with Gradle successfully. The initial build executed 211 tasks in 3m51s. The final SDK guard rebuild completed in 19s (31 tasks executed, 180 up-to-date). No staging HTML remains in the packaged app.
 
 Final web bundle: `assets/index-rZxcU1jb.js`; final stylesheet: `assets/index-6G4qzIu8.css`. All **199 files** from the final relative web candidate were compared byte-for-byte against both APK and AAB contents. ZIP CRC checks passed. The four license/notice files and updated service worker/precache manifest are included. Shared JavaScript snapshot SHA-256: `ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61`. The six actual latest weapon GLBs matched their exported binaries; their triangle counts are 9,392 / 17,084 / 21,252 / 21,252 / 21,252 / 12,420. Bundled music and local fonts were also verified.
 
 `apksigner verify` passed APK Signature Scheme v2 with the disposable certificate `CN=QuRa Prototype Debug`. The AAB was verified as unsigned. The compiled manifest was checked for package/version, min SDK 24, target SDK 36 and `fullSensor` orientation.
 
-- `QuRa-Sniper-v0.5.0-debug.apk`: 61613165 bytes; SHA-256 `062683ed533f6955c02e911fd988e6e0e88cbe85ef58c557125e4b50da731fe8`.
-- `QuRa-Sniper-v0.5.0-unsigned.aab`: 58687362 bytes; SHA-256 `cedc2851537a7febcc682e320ebeb365e79dbebe796e96dd82fede34f3560a77`.
+- `QuRa-Sniper-v0.5.0-debug.apk`: 61613165 bytes; SHA-256 `1ace22782431d3229c5b3a1b211a732aa3053af68d7655d5c0c4b9bd1b3ce7c4`.
+- `QuRa-Sniper-v0.5.0-unsigned.aab`: 58687316 bytes; SHA-256 `d293e67673c6a1720d8105640666b18a97eae57ec495d9f04bc542da3ff290f9`.
 
-Both packages and `android-build-report.json` are in `output/QuRa-Sniper-v0.5.0/Android`. These checks establish compilation, asset integrity, manifest settings and test signing. No physical Android device or Android emulator was used in this build session; frame rate, touch handling and WebView rendering still require device testing.
+Both packages and `android-build-report.json` are in `output/QuRa-Sniper-v0.5.0/Android`. The final APK was also installed and run in the official ARM64 Android API 35 Google APIs Emulator: 2 cores, 1536 MB RAM, HVF and host/Metal GPU, Google WebView 124.0.6367.219. Ordinary trusted touch input passed home → Start → ADS → Fire, native sensor rotation and level 2 optics → Fire. Both shots reduced ammo from 18 to 17 and completed the target. Native screenshots show the enlarged hen, target and wooden scene inside the level 2 lens. No game QA flags or hooks were used.
+
+The pinned Capacitor 8.7.2 SDK receives an Android window-inset callback before `<html>` exists on some cold starts. `patch-capacitor-android.mjs`, run by `postinstall`, wraps that JavaScript in an IIFE with a DOM guard. Later inset updates and error reporting remain active. The script checks the exact SDK version and source snippet, is idempotent and refuses unexpected SDK changes. Run `node patch-capacitor-android.test.mjs` for seven isolated safety cases. The guard was verified inside the final APK's `classes4.dex`. The three baseline startup safe-area TypeErrors fell to zero in the rebuilt APK; all four CSS inset variables were present after full load.
+
+The emulator run passed functional smoke **with GPU warnings**: 42 Chromium framebuffer warnings and one invalid-enum warning, each duplicated in Capacitor/Console (84 + 2 log messages). Every saved app log line is from the game's PID; no SystemUI logs were counted. No warnings were suppressed. There were zero fatal exceptions. These remaining emulator warnings do not establish physical-device compatibility. Frame rate and subjective audio were not certified, and no physical Android device has been tested. See `qa/v050/android-native/REPORT.md` and `StoreKit/graphics/native-android/provenance.json` for actual evidence. The isolated emulator and dedicated ADB server were shut down after testing.

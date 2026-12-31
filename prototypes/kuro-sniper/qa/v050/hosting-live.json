@@ -1,0 +1,79 @@
+{
+  "base": "https://gselfman.github.io/QuRa-Game-Design/sniper/",
+  "errors": [],
+  "failedRequests": [],
+  "assetCount": 235,
+  "levels": [
+    {
+      "id": 1,
+      "sd": 0,
+      "frames": 0
+    },
+    {
+      "id": 2,
+      "sd": 42.315835183653654,
+      "frames": 39
+    },
+    {
+      "id": 3,
+      "sd": 45.08172334081501,
+      "frames": 90
+    },
+    {
+      "id": 4,
+      "sd": 48.47188125534152,
+      "frames": 130
+    },
+    {
+      "id": 5,
+      "sd": 42.37694515783241,
+      "frames": 171
+    },
+    {
+      "id": 6,
+      "sd": 50.43744458073491,
+      "frames": 213
+    },
+    {
+      "id": 7,
+      "sd": 52.03254520089913,
+      "frames": 255
+    },
+    {
+      "id": 8,
+      "sd": 53.31068626044765,
+      "frames": 297
+    },
+    {
+      "id": 9,
+      "sd": 59.93574797953889,
+      "frames": 337
+    },
+    {
+      "id": 10,
+      "sd": 64.63113158369411,
+      "frames": 378
+    },
+    {
+      "id": 11,
+      "sd": 64.57308888472654,
+      "frames": 428
+    }
+  ],
+  "title": "QuRa. Снайпер",
+  "normalShot": {
+    "ammo": "17",
+    "score": "13"
+  },
+  "info": {
+    "id": "qura-kuro-sniper-prototype",
+    "version": "0.5.0",
+    "mode": "public-demo",
+    "rewards": false,
+    "localRewards": true,
+    "accountRewards": false,
+    "displayName": "QuRa. Снайпер",
+    "hosting": "github-pages"
+  },
+  "passed": true
+}

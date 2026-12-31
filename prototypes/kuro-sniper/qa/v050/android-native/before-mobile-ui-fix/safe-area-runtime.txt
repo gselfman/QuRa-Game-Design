@@ -1,0 +1,2 @@
+{"result":{"type":"string","value":"{\"view\":[776,342],\"aim\":\"true\",\"lens\":{\"x\":258.04296875,\"y\":41.04296875,\"width\":259.9140625,\"height\":259.9140625,\"top\":41.04296875,\"right\":517.95703125,\"bottom\":300.95703125,\"left\":258.04296875},\"safe\":{\"top\":\"0px\",\"right\":\"0px\",\"bottom\":\"0px\",\"left\":\"0px\"},\"rootPresent\":true,\"ready\":\"complete\"}"}}
+{"errors":[]}

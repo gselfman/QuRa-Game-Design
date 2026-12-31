@@ -143,5 +143,19 @@
     "runtime": "public/assets/audio/qura-field-theme.mp3",
     "type": "Original soundtrack generated for this game, not a reconstruction.",
     "sources": "Private audio-sources directory excluded from public delivery; no signed URLs or model sidecar data shipped."
+  },
+  "publicationArtwork": {
+    "feature": {
+      "source": "art-sources/marketing/qura-feature-original.png",
+      "export": "art-sources/marketing/qura-feature-1024x500.jpg",
+      "provenance": "art-sources/marketing/feature-provenance.json",
+      "purpose": "Promotional key art, not a gameplay screenshot"
+    },
+    "appleIcon": {
+      "source": "art-sources/marketing/qura-apple-1024.png",
+      "prompt": "art-sources/marketing/qura-apple-1024-prompt.txt",
+      "provenance": "art-sources/marketing/qura-apple-1024-provenance.json",
+      "purpose": "Additional opaque publication icon; canonical runtime icon unchanged"
+    }
   }
 }
