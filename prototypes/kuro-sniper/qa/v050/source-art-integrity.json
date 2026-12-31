@@ -1,0 +1,222 @@
+{
+  "checks": [
+    "PNG signature",
+    "all chunk CRCs",
+    "complete image/end",
+    "IDAT inflate and expected non-interlaced row payload"
+  ],
+  "images": [
+    {
+      "file": "gear-v05/ammo.png",
+      "width": 1536,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 2353905,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/anemometer.png",
+      "width": 1536,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 1975988,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/antiglare.png",
+      "width": 1536,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 1928941,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/camouflage.png",
+      "width": 1536,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 2620863,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/engraving.png",
+      "width": 1536,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 2398501,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/ghillie-comparison.png",
+      "width": 1774,
+      "height": 887,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 3224415,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/helmet.png",
+      "width": 1536,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 2262066,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/invisible-comparison.png",
+      "width": 1774,
+      "height": 887,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 3540716,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/lure.png",
+      "width": 1536,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 2679812,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/optic.png",
+      "width": 1536,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 2003959,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/rangefinder.png",
+      "width": 1536,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 2312223,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/scope-eyecup.png",
+      "width": 1254,
+      "height": 1254,
+      "depth": 8,
+      "colorType": 6,
+      "interlace": 0,
+      "bytes": 1545583,
+      "passed": true
+    },
+    {
+      "file": "gear-v05/smock-comparison.png",
+      "width": 1774,
+      "height": 887,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 3721395,
+      "passed": true
+    },
+    {
+      "file": "marketing/qura-apple-1024.png",
+      "width": 1024,
+      "height": 1024,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 574825,
+      "passed": true
+    },
+    {
+      "file": "marketing/qura-feature-original.png",
+      "width": 1774,
+      "height": 887,
+      "depth": 8,
+      "colorType": 2,
+      "interlace": 0,
+      "bytes": 2789949,
+      "passed": true
+    },
+    {
+      "file": "weapon-renders/airgun.png",
+      "width": 1024,
+      "height": 512,
+      "depth": 8,
+      "colorType": 6,
+      "interlace": 0,
+      "bytes": 576943,
+      "passed": true
+    },
+    {
+      "file": "weapon-renders/final.png",
+      "width": 1024,
+      "height": 512,
+      "depth": 8,
+      "colorType": 6,
+      "interlace": 0,
+      "bytes": 564905,
+      "passed": true
+    },
+    {
+      "file": "weapon-renders/paintball.png",
+      "width": 1024,
+      "height": 512,
+      "depth": 8,
+      "colorType": 6,
+      "interlace": 0,
+      "bytes": 552577,
+      "passed": true
+    },
+    {
+      "file": "weapon-renders/precision.png",
+      "width": 1024,
+      "height": 512,
+      "depth": 8,
+      "colorType": 6,
+      "interlace": 0,
+      "bytes": 583455,
+      "passed": true
+    },
+    {
+      "file": "weapon-renders/sniper.png",
+      "width": 1024,
+      "height": 512,
+      "depth": 8,
+      "colorType": 6,
+      "interlace": 0,
+      "bytes": 568998,
+      "passed": true
+    },
+    {
+      "file": "weapon-renders/sport.png",
+      "width": 1024,
+      "height": 512,
+      "depth": 8,
+      "colorType": 6,
+      "interlace": 0,
+      "bytes": 587099,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

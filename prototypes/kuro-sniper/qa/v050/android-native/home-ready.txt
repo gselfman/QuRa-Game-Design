@@ -1,0 +1,2 @@
+{"result":{"type":"object","value":{"view":[390,752],"ready":"complete","loading":"loaded hidden","script":["https://localhost/assets/index-LU0uJVD_.js"],"visibleMenu":["home"]}}}
+{"errors":[]}

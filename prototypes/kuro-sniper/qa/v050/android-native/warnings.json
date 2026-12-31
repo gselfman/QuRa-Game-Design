@@ -1,0 +1,11 @@
+{
+  "framebufferTotal": 84,
+  "framebufferChromium": 42,
+  "enumTotal": 2,
+  "enumChromium": 1,
+  "safeAreaTypeErrors": 0,
+  "fatalExceptions": 0,
+  "appPid": 2584,
+  "suppressed": false,
+  "note": "Chromium GPU entries are duplicated in Capacitor/Console; no SystemUI/global log lines were counted."
+}

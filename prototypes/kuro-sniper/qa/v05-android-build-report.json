@@ -1,7 +1,7 @@
 {
-  "snapshotJs": "assets/index-rZxcU1jb.js",
-  "snapshotSha256": "ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61",
-  "releaseStatus": "verified-final-local-build; emulator-smoke-passed-with-gpu-warnings; physical-device-test-pending",
+  "snapshotJs": "assets/index-LU0uJVD_.js",
+  "snapshotSha256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc",
+  "releaseStatus": "verified-final-LU0-build; emulator-functional-smoke-with-gpu-warnings; physical-device-test-pending",
   "version": "0.5.0",
   "applicationId": "com.qura.sniper",
   "compileSdk": 36,
@@ -23,15 +23,15 @@
     "apk": {
       "file": "QuRa-Sniper-v0.5.0-debug.apk",
       "bytes": 61613165,
-      "sha256": "1ace22782431d3229c5b3a1b211a732aa3053af68d7655d5c0c4b9bd1b3ce7c4",
+      "sha256": "53d37294d8c2ff1cfd176ada93cfb394443d8a4061c178784da5e0a7b892192a",
       "webAssetsVerified": [
         {
-          "file": "assets/index-rZxcU1jb.js",
-          "sha256": "ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61"
+          "file": "assets/index-LU0uJVD_.js",
+          "sha256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc"
         },
         {
-          "file": "assets/index-6G4qzIu8.css",
-          "sha256": "7a732509062bb74046ad585afe6c5380b95e445d674ad04d737485668b186c87"
+          "file": "assets/index-CccRHf_c.css",
+          "sha256": "b98df54a376a41de3c5ccb7789e030f5aa90ea27884a3d74b67b01d234f36be5"
         }
       ],
       "sixModelFamilies": [
@@ -74,16 +74,16 @@
     },
     "aab": {
       "file": "QuRa-Sniper-v0.5.0-unsigned.aab",
-      "bytes": 58687316,
-      "sha256": "d293e67673c6a1720d8105640666b18a97eae57ec495d9f04bc542da3ff290f9",
+      "bytes": 58636908,
+      "sha256": "3b3bb52c300c250daf5cda53b0d525225ed96bc704e915bd6779b5c7fe74fa77",
       "webAssetsVerified": [
         {
-          "file": "assets/index-rZxcU1jb.js",
-          "sha256": "ebf6f7e56f72691f7ecf5a1c996d0a8c5c9d44637e6bd2c671a53d6e8982ef61"
+          "file": "assets/index-LU0uJVD_.js",
+          "sha256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc"
         },
         {
-          "file": "assets/index-6G4qzIu8.css",
-          "sha256": "7a732509062bb74046ad585afe6c5380b95e445d674ad04d737485668b186c87"
+          "file": "assets/index-CccRHf_c.css",
+          "sha256": "b98df54a376a41de3c5ccb7789e030f5aa90ea27884a3d74b67b01d234f36be5"
         }
       ],
       "sixModelFamilies": [
@@ -127,87 +127,175 @@
   },
   "androidEmulatorTested": true,
   "emulatorRuntime": {
-    "status": "passed-functional-smoke-with-emulator-gpu-warnings",
+    "status": "functional-native-smoke-passed-with-emulator-gpu-warnings",
     "androidEmulatorTested": true,
     "physicalDeviceTested": false,
-    "androidApi": 35,
-    "systemImage": "system-images;android-35;google_apis;arm64-v8a revision9",
-    "webView": "com.google.android.webview 124.0.6367.219",
-    "gpu": "official emulator host GPU / Apple Metal via MoltenVK, HVF acceleration",
-    "avd": "isolated qura_api35_smoke, 2cores,1536MB,780x1688,density320",
-    "actualAppPid": 3047,
-    "ordinaryUiOnly": true,
-    "gameQaFlagsOrHooks": false,
-    "renderer": "Babylon.js8.56.2 WebGL2",
-    "lowGraphics": true,
+    "api": 35,
+    "systemImage": "Google APIs ARM64 revision9",
+    "webView": "com.google.android.webview124.0.6367.219",
+    "backend": "Host/Metal,HVF,2cores,1536MB",
+    "actualViewport": [
+      776,
+      342
+    ],
+    "qaFlags": false,
+    "gameHooks": false,
+    "trustedInput": "CDP touch events on ordinary visible DOM buttons; native accelerometer rotation",
     "cases": {
-      "home": "passed",
-      "start": "passed",
-      "portraitADS": "passed",
-      "portraitShot": {
-        "ammoBefore": 18,
-        "ammoAfter": 17,
-        "targets": "1/1",
-        "score": 13,
-        "xp": 11,
-        "dollars": 14
+      "home": "actual final LU0 native portrait screenshot after loading hidden and two animation frames",
+      "shop": {
+        "page": "https://localhost/",
+        "woodCss": "url(\"https://localhost/assets/materials/wood-color.webp\")",
+        "resolvedUrl": "https://localhost/assets/materials/wood-color.webp",
+        "status": 200,
+        "ok": true,
+        "bytes": 329900,
+        "contentType": "image/webp",
+        "hasDoubleAssets": false,
+        "renderedWoodUsers": [
+          {
+            "tag": "SECTION",
+            "class": "menu-view expedition-page",
+            "bg": "linear-gradient(rgba(27, 48, 45, 0.95), rgba(19, 35, 29, 0.91)), url(\"https://localhost/assets/materials/wood-color.webp\")"
+          },
+          {
+            "tag": "DIV",
+            "class": "store-top",
+            "bg": "linear-gradient(rgba(94, 70, 34, 0.85), rgba(73, 52, 27, 0.91)), url(\"https://localhost/assets/materials/wood-color.webp\")"
+          }
+        ],
+        "shopVisible": true,
+        "scripts": [
+          "https://localhost/assets/index-LU0uJVD_.js"
+        ]
       },
-      "sensorRotation": "passed to landscape viewport776x342",
-      "level2World": "passed actual screen with barn,wood,horse props",
-      "level2Scope": "passed actual enlarged hen/target/wood visible in lens at2x",
-      "level2Shot": {
+      "level2": {
         "ammoBefore": 18,
         "ammoAfter": 17,
-        "targets": "1/1",
         "score": 13,
         "xp": 12,
-        "dollars": 15
+        "dollars": 15,
+        "solved": "1/1",
+        "reticleZoom": "2.0x",
+        "numericalMilTickLabels": 0,
+        "lens": "actual hen/target/wood details visually inspected"
       }
     },
-    "safeAreaAfterLoad": {
-      "documentReady": "complete",
-      "documentElementPresent": true,
+    "touchTargets": [
+      {
+        "key": "aim",
+        "x": 696,
+        "y": 176,
+        "width": 58,
+        "height": 58,
+        "right": 754,
+        "bottom": 234,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      },
+      {
+        "key": "fire",
+        "x": 677,
+        "y": 242,
+        "width": 77,
+        "height": 77,
+        "right": 754,
+        "bottom": 319,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      },
+      {
+        "key": "breath",
+        "x": 24,
+        "y": 257,
+        "width": 61,
+        "height": 61,
+        "right": 85,
+        "bottom": 318,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      },
+      {
+        "key": "pause",
+        "x": 714,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 758,
+        "bottom": 56,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      }
+    ],
+    "instrumentsPulseOverlap": 0,
+    "otherGenericContainerIntersections": [
+      {
+        "a": "timing",
+        "b": "vitals",
+        "width": 147,
+        "height": 7.25,
+        "area": 1065.75
+      },
+      {
+        "a": "score",
+        "b": "clock",
+        "width": 17.40625,
+        "height": 49.3984375,
+        "area": 859.841552734375
+      }
+    ],
+    "visualNote": "Pulse,wind,score,time and controls are readable in actual screenshots. Raw timing/vitals card backgrounds intersect7.25CSSpx and score/clock generic boundingboxes intersect17.40625CSSpx; do not claim zero intersections of all containers.",
+    "safeArea": {
       "top": "0px",
       "right": "0px",
       "bottom": "0px",
-      "left": "0px",
-      "note": "WebView bounds already exclude native system bars"
+      "left": "0px"
     },
+    "documentReady": "complete",
     "warnings": {
-      "safeAreaInjectionTypeErrorsBeforePatch": 3,
-      "safeAreaInjectionTypeErrorsAfterPatch": 0,
+      "framebufferTotal": 84,
+      "framebufferChromium": 42,
+      "enumTotal": 2,
+      "enumChromium": 1,
+      "safeAreaTypeErrors": 0,
       "fatalExceptions": 0,
-      "GL_INVALID_FRAMEBUFFER_OPERATION": {
-        "uniqueChromiumMessages": 42,
-        "CapacitorConsoleDuplicateMessages": 42,
-        "totalLogMessages": 84
-      },
-      "GL_INVALID_ENUM": {
-        "uniqueChromiumMessages": 1,
-        "CapacitorConsoleDuplicateMessages": 1,
-        "totalLogMessages": 2
-      },
-      "attribution": "Every saved app log line is PID3047; GPU messages from chromium and duplicated Capacitor/Console, not SystemUI/global logs",
-      "qualifiedCleanGraphics": false,
-      "warningSuppressionOrDriverFlagsChanged": false
+      "appPid": 2584,
+      "suppressed": false,
+      "note": "Chromium GPU entries are duplicated in Capacitor/Console; no SystemUI/global log lines were counted."
     },
     "fpsMeasured": false,
-    "audioSubjectivelyTested": false,
+    "subjectiveAudioTested": false,
     "shutdownConfirmed": true,
-    "dedicatedAdbServerStopped": true,
-    "limitations": "No physical Android device was tested. Emulator GPU warnings remain; performance/audio and broad device compatibility are not certified."
+    "dedicatedAdbServer5039Stopped": true,
+    "profileCleanup": "Task-created console token removed only after unchanged owner/birthtime/mtime/size checks; contents never read. No lasting user Android profile changes.",
+    "priorBackendEvidence": {
+      "candidate": "CA9(previous staging,not this LU0APK)",
+      "SwiftShader": "Boot20.095s; very slow ordinary L1hit passed;84FBO/0Enum. See /private/tmp/qura-v05-android-qa/swiftshader-partial. Both backend traces remain, so Metal alone is not established as FBOcause."
+    }
+  },
+  "webCandidateTreeSha256": "a7ba7c0fd5e0d09e2c259b2b5441320263677629d310e7d3c1f29ee9b39ec5b4",
+  "wrapperPublicExtras": [
+    "cordova.js",
+    "cordova_plugins.js",
+    "native-build-info.json"
+  ],
+  "finalBuild": {
+    "seconds": 15,
+    "executedTasks": 65,
+    "upToDateTasks": 146
   },
   "capacitorSdkPatch": {
     "capacitorVersion": "8.7.2",
     "script": "release-native/patch-capacitor-android.mjs",
     "scriptSha256": "cc1665efea2a55e7819b1b3045917f94b62270069b8ab0516f8ece0fa5b1bffa",
-    "postinstall": "node patch-capacitor-android.mjs",
-    "compiledGuardDex": "classes4.dex",
-    "safetyTests": "7cases passed: exact source,check,no-modification/idempotence,nullDOM,fourloadedDOMwrites,changedsource,versionreject",
-    "startupTypeErrorFixed": true,
-    "gamePayloadChanged": false,
-    "buildSeconds": 19,
-    "gradleExecutedTasks": 31,
-    "gradleUpToDateTasks": 180
+    "postinstall": true,
+    "safetyCasesPassed": 7,
+    "compiledDex": "classes4.dex",
+    "safeAreaErrorsBefore": 3,
+    "safeAreaErrorsAfter": 0
   }
 }

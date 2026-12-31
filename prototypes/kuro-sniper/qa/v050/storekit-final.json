@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "storeKitZip": "/private/tmp/qura-v05-store-final/StoreKit.zip",
+  "files": 66,
+  "bytes": 51710788,
+  "sha256": "e2b143f94d7f3e6b38be768822b0cd3dcebd37ec14f2005c255f8e563ed90959",
+  "screenshots": 26,
+  "imagesValidated": 33,
+  "browserScreenshots": 18,
+  "nativeAndroidScreenshots": 5,
+  "nativeIOSScreenshots": 3,
+  "nativeReport": "/private/tmp/qura-v05-native-release-staging/VERIFICATION.json",
+  "sourceOverlay": "/private/tmp/qura-v05-native-source-overlay-final",
+  "allArchiveBytesMatch": true,
+  "privateSigningOrContinuationFiles": [],
+  "allSimulatorsShutdown": true,
+  "snapshotSha256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc"
+}

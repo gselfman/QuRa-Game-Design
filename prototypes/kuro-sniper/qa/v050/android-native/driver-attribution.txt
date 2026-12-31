@@ -1,0 +1,6 @@
+INFO         | Graphics backend: gfxstream
+WARNING      | API level '35' requires GLES 3.1, please consider using 'software' rendering mode or GuestAngle for better compatibility and stability. Hardware rendering for OpenGL is deprecated on macOS.
+INFO         | Graphics Adapter Vendor Google (Apple)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Apple M2)
+INFO         | Graphics API Version OpenGL ES 3.0 (4.1 Metal - 90.5)
+INFO         | Boot completed in 11457 ms

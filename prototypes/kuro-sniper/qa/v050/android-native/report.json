@@ -1,0 +1,530 @@
+{
+  "generatedAtUtc": "2026-12-31T00:32:48.194215+00:00",
+  "app": "com.qura.sniper0.5.0(500)",
+  "apkSha256": "53d37294d8c2ff1cfd176ada93cfb394443d8a4061c178784da5e0a7b892192a",
+  "snapshotJs": "assets/index-LU0uJVD_.js",
+  "snapshotSha256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc",
+  "candidateTreeSha256": "a7ba7c0fd5e0d09e2c259b2b5441320263677629d310e7d3c1f29ee9b39ec5b4",
+  "candidateFiles": 199,
+  "candidateBytes": 67570548,
+  "capture": "adb exec-out screencap -p,official ARM64 API35 Emulator",
+  "physicalDevice": false,
+  "pixelsUnmodified": true,
+  "qaFlags": false,
+  "gameHooks": false,
+  "screenshots": [
+    {
+      "file": "01-home-portrait.png",
+      "sha256": "b6d79fcad4097a74420770afae21ec8f48a0349846635df94eb7022bb57dc358",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "nativeUnmodifiedPng": true,
+      "renderer": "Host/Metal",
+      "source": "/private/tmp/qura-v05-android-qa-LU0/home-portrait.png"
+    },
+    {
+      "file": "02-level2-world-landscape.png",
+      "sha256": "16bf41837bc912874d093329b3bf9b6268db15cc0aac4b65c1c6a7bc6df60faf",
+      "dimensions": [
+        1688,
+        780
+      ],
+      "nativeUnmodifiedPng": true,
+      "renderer": "Host/Metal",
+      "source": "/private/tmp/qura-v05-android-qa-LU0/level2-world-landscape.png"
+    },
+    {
+      "file": "03-level2-scope-landscape.png",
+      "sha256": "d9f2b26c283b5acf1ffa415e138272012885c0476c049195571520acd80016e5",
+      "dimensions": [
+        1688,
+        780
+      ],
+      "nativeUnmodifiedPng": true,
+      "renderer": "Host/Metal",
+      "source": "/private/tmp/qura-v05-android-qa-LU0/level2-scope-host.png"
+    },
+    {
+      "file": "04-level2-hit-landscape.png",
+      "sha256": "8086c6c5e3c462e7b963c9f85beb60218db6a53f00f3a2529ed67f0e063dec6e",
+      "dimensions": [
+        1688,
+        780
+      ],
+      "nativeUnmodifiedPng": true,
+      "renderer": "Host/Metal",
+      "source": "/private/tmp/qura-v05-android-qa-LU0/level2-shot.png"
+    },
+    {
+      "file": "05-shop-wood-landscape.png",
+      "sha256": "9319db0b322c77fa77cbd7e3d1c2bdd5696649dd08819784fbd8f2b25f4aced2",
+      "dimensions": [
+        1688,
+        780
+      ],
+      "nativeUnmodifiedPng": true,
+      "renderer": "Host/Metal",
+      "source": "/private/tmp/qura-v05-android-qa-LU0/shop-wood-landscape.png"
+    }
+  ],
+  "layoutEvidence": {
+    "url": "https://localhost/",
+    "viewport": [
+      776,
+      342
+    ],
+    "dpr": 2,
+    "aim": "true",
+    "zoom": "2.0×",
+    "panels": {
+      "instruments": {
+        "x": 18,
+        "y": 80,
+        "width": 147,
+        "height": 48.59375,
+        "right": 165,
+        "bottom": 128.59375,
+        "visible": true
+      },
+      "vitals": {
+        "x": 18,
+        "y": 158.75,
+        "width": 147,
+        "height": 73.25,
+        "right": 165,
+        "bottom": 232,
+        "visible": true
+      },
+      "timing": {
+        "x": 18,
+        "y": 136,
+        "width": 147,
+        "height": 30,
+        "right": 165,
+        "bottom": 166,
+        "visible": true
+      },
+      "hint": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "right": 0,
+        "bottom": 0,
+        "visible": false
+      },
+      "toast": {
+        "x": 273.515625,
+        "y": 193,
+        "width": 228.96875,
+        "height": 29,
+        "right": 502.484375,
+        "bottom": 222,
+        "visible": false
+      },
+      "score": {
+        "x": 305.59375,
+        "y": 12,
+        "width": 164.8125,
+        "height": 78.6953125,
+        "right": 470.40625,
+        "bottom": 90.6953125,
+        "visible": true
+      },
+      "clock": {
+        "x": 453,
+        "y": 12,
+        "width": 58,
+        "height": 49.3984375,
+        "right": 511,
+        "bottom": 61.3984375,
+        "visible": true
+      },
+      "level": {
+        "x": 18,
+        "y": 12,
+        "width": 150,
+        "height": 77,
+        "right": 168,
+        "bottom": 89,
+        "visible": true
+      },
+      "ammo": {
+        "x": 308.32421875,
+        "y": 265,
+        "width": 159.3515625,
+        "height": 53,
+        "right": 467.67578125,
+        "bottom": 318,
+        "visible": true
+      },
+      "aim": {
+        "x": 696,
+        "y": 176,
+        "width": 58,
+        "height": 58,
+        "right": 754,
+        "bottom": 234,
+        "visible": true
+      },
+      "fire": {
+        "x": 677,
+        "y": 242,
+        "width": 77,
+        "height": 77,
+        "right": 754,
+        "bottom": 319,
+        "visible": true
+      },
+      "breath": {
+        "x": 24,
+        "y": 257,
+        "width": 61,
+        "height": 61,
+        "right": 85,
+        "bottom": 318,
+        "visible": true
+      },
+      "pause": {
+        "x": 714,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 758,
+        "bottom": 56,
+        "visible": true
+      },
+      "scope": {
+        "x": 258.04296875,
+        "y": 41.04296875,
+        "width": 259.9140625,
+        "height": 259.9140625,
+        "right": 517.95703125,
+        "bottom": 300.95703125,
+        "visible": true
+      },
+      "mil": {
+        "x": 258.04296875,
+        "y": 41.04296875,
+        "width": 259.9140625,
+        "height": 259.9140625,
+        "right": 517.95703125,
+        "bottom": 300.95703125,
+        "visible": true
+      }
+    },
+    "overlaps": [
+      {
+        "a": "timing",
+        "b": "vitals",
+        "width": 147,
+        "height": 7.25,
+        "area": 1065.75
+      },
+      {
+        "a": "score",
+        "b": "clock",
+        "width": 17.40625,
+        "height": 49.3984375,
+        "area": 859.841552734375
+      }
+    ],
+    "touchTargets": [
+      {
+        "key": "aim",
+        "x": 696,
+        "y": 176,
+        "width": 58,
+        "height": 58,
+        "right": 754,
+        "bottom": 234,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      },
+      {
+        "key": "fire",
+        "x": 677,
+        "y": 242,
+        "width": 77,
+        "height": 77,
+        "right": 754,
+        "bottom": 319,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      },
+      {
+        "key": "breath",
+        "x": 24,
+        "y": 257,
+        "width": 61,
+        "height": 61,
+        "right": 85,
+        "bottom": 318,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      },
+      {
+        "key": "pause",
+        "x": 714,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 758,
+        "bottom": 56,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      }
+    ],
+    "milNumericalLabels": 0,
+    "labelBoxes": [],
+    "lowZoomDuplex": true,
+    "safeArea": {
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px"
+    },
+    "rootPresent": true,
+    "ready": "complete"
+  },
+  "shopEvidence": {
+    "page": "https://localhost/",
+    "woodCss": "url(\"https://localhost/assets/materials/wood-color.webp\")",
+    "resolvedUrl": "https://localhost/assets/materials/wood-color.webp",
+    "status": 200,
+    "ok": true,
+    "bytes": 329900,
+    "contentType": "image/webp",
+    "hasDoubleAssets": false,
+    "renderedWoodUsers": [
+      {
+        "tag": "SECTION",
+        "class": "menu-view expedition-page",
+        "bg": "linear-gradient(rgba(27, 48, 45, 0.95), rgba(19, 35, 29, 0.91)), url(\"https://localhost/assets/materials/wood-color.webp\")"
+      },
+      {
+        "tag": "DIV",
+        "class": "store-top",
+        "bg": "linear-gradient(rgba(94, 70, 34, 0.85), rgba(73, 52, 27, 0.91)), url(\"https://localhost/assets/materials/wood-color.webp\")"
+      }
+    ],
+    "shopVisible": true,
+    "scripts": [
+      "https://localhost/assets/index-LU0uJVD_.js"
+    ]
+  },
+  "lensPixelStatistics": {
+    "image": "/private/tmp/qura-v05-android-qa-LU0/level2-scope-host.png",
+    "dimensions": [
+      1688,
+      780
+    ],
+    "samples": [
+      {
+        "name": "lens-center-scene-and-reticle",
+        "box": [
+          740,
+          250,
+          1080,
+          565
+        ],
+        "pixels": 107100,
+        "stdRGB": [
+          35.522,
+          28.736,
+          22.784
+        ],
+        "uniqueRGB": 12725
+      },
+      {
+        "name": "hen-in-lens",
+        "box": [
+          866,
+          270,
+          958,
+          357
+        ],
+        "pixels": 8004,
+        "stdRGB": [
+          61.457,
+          44.601,
+          31.244
+        ],
+        "uniqueRGB": 3852
+      },
+      {
+        "name": "wood-in-lens",
+        "box": [
+          758,
+          340,
+          860,
+          420
+        ],
+        "pixels": 8160,
+        "stdRGB": [
+          7.219,
+          7.28,
+          6.111
+        ],
+        "uniqueRGB": 557
+      }
+    ]
+  },
+  "runtime": {
+    "status": "functional-native-smoke-passed-with-emulator-gpu-warnings",
+    "androidEmulatorTested": true,
+    "physicalDeviceTested": false,
+    "api": 35,
+    "systemImage": "Google APIs ARM64 revision9",
+    "webView": "com.google.android.webview124.0.6367.219",
+    "backend": "Host/Metal,HVF,2cores,1536MB",
+    "actualViewport": [
+      776,
+      342
+    ],
+    "qaFlags": false,
+    "gameHooks": false,
+    "trustedInput": "CDP touch events on ordinary visible DOM buttons; native accelerometer rotation",
+    "cases": {
+      "home": "actual final LU0 native portrait screenshot after loading hidden and two animation frames",
+      "shop": {
+        "page": "https://localhost/",
+        "woodCss": "url(\"https://localhost/assets/materials/wood-color.webp\")",
+        "resolvedUrl": "https://localhost/assets/materials/wood-color.webp",
+        "status": 200,
+        "ok": true,
+        "bytes": 329900,
+        "contentType": "image/webp",
+        "hasDoubleAssets": false,
+        "renderedWoodUsers": [
+          {
+            "tag": "SECTION",
+            "class": "menu-view expedition-page",
+            "bg": "linear-gradient(rgba(27, 48, 45, 0.95), rgba(19, 35, 29, 0.91)), url(\"https://localhost/assets/materials/wood-color.webp\")"
+          },
+          {
+            "tag": "DIV",
+            "class": "store-top",
+            "bg": "linear-gradient(rgba(94, 70, 34, 0.85), rgba(73, 52, 27, 0.91)), url(\"https://localhost/assets/materials/wood-color.webp\")"
+          }
+        ],
+        "shopVisible": true,
+        "scripts": [
+          "https://localhost/assets/index-LU0uJVD_.js"
+        ]
+      },
+      "level2": {
+        "ammoBefore": 18,
+        "ammoAfter": 17,
+        "score": 13,
+        "xp": 12,
+        "dollars": 15,
+        "solved": "1/1",
+        "reticleZoom": "2.0x",
+        "numericalMilTickLabels": 0,
+        "lens": "actual hen/target/wood details visually inspected"
+      }
+    },
+    "touchTargets": [
+      {
+        "key": "aim",
+        "x": 696,
+        "y": 176,
+        "width": 58,
+        "height": 58,
+        "right": 754,
+        "bottom": 234,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      },
+      {
+        "key": "fire",
+        "x": 677,
+        "y": 242,
+        "width": 77,
+        "height": 77,
+        "right": 754,
+        "bottom": 319,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      },
+      {
+        "key": "breath",
+        "x": 24,
+        "y": 257,
+        "width": 61,
+        "height": 61,
+        "right": 85,
+        "bottom": 318,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      },
+      {
+        "key": "pause",
+        "x": 714,
+        "y": 12,
+        "width": 44,
+        "height": 44,
+        "right": 758,
+        "bottom": 56,
+        "visible": true,
+        "minimum44px": true,
+        "withinViewport": true
+      }
+    ],
+    "instrumentsPulseOverlap": 0,
+    "otherGenericContainerIntersections": [
+      {
+        "a": "timing",
+        "b": "vitals",
+        "width": 147,
+        "height": 7.25,
+        "area": 1065.75
+      },
+      {
+        "a": "score",
+        "b": "clock",
+        "width": 17.40625,
+        "height": 49.3984375,
+        "area": 859.841552734375
+      }
+    ],
+    "visualNote": "Pulse,wind,score,time and controls are readable in actual screenshots. Raw timing/vitals card backgrounds intersect7.25CSSpx and score/clock generic boundingboxes intersect17.40625CSSpx; do not claim zero intersections of all containers.",
+    "safeArea": {
+      "top": "0px",
+      "right": "0px",
+      "bottom": "0px",
+      "left": "0px"
+    },
+    "documentReady": "complete",
+    "warnings": {
+      "framebufferTotal": 84,
+      "framebufferChromium": 42,
+      "enumTotal": 2,
+      "enumChromium": 1,
+      "safeAreaTypeErrors": 0,
+      "fatalExceptions": 0,
+      "appPid": 2584,
+      "suppressed": false,
+      "note": "Chromium GPU entries are duplicated in Capacitor/Console; no SystemUI/global log lines were counted."
+    },
+    "fpsMeasured": false,
+    "subjectiveAudioTested": false,
+    "shutdownConfirmed": true,
+    "dedicatedAdbServer5039Stopped": true,
+    "profileCleanup": "Task-created console token removed only after unchanged owner/birthtime/mtime/size checks; contents never read. No lasting user Android profile changes.",
+    "priorBackendEvidence": {
+      "candidate": "CA9(previous staging,not this LU0APK)",
+      "SwiftShader": "Boot20.095s; very slow ordinary L1hit passed;84FBO/0Enum. See /private/tmp/qura-v05-android-qa/swiftshader-partial. Both backend traces remain, so Metal alone is not established as FBOcause."
+    }
+  }
+}

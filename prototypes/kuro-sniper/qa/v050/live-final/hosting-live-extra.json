@@ -1,0 +1,68 @@
+{
+  "base": "https://gselfman.github.io/QuRa-Game-Design/",
+  "checks": [
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/sniper/landing/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 18102
+    },
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/sniper/landing/screens/forest.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 155516
+    },
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/sniper/landing/screens/shop.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 69284
+    },
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/sniper/landing/screens/flight.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 311768
+    },
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/sniper/landing/screens/range.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 91888
+    },
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/sniper/assets/gear-v05/anemometer.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 99180
+    },
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/sniper/assets/gear-v05/optic.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 110282
+    },
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/sniper/assets/gear-v05/ghillie-comparison.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "bytes": 351238
+    },
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/arena-live/player1.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 795
+    },
+    {
+      "url": "https://gselfman.github.io/QuRa-Game-Design/arena-live-3x3/player1.html",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 853
+    }
+  ],
+  "platformAuthenticationTested": false,
+  "passed": true,
+  "landingImageCount": 7
+}

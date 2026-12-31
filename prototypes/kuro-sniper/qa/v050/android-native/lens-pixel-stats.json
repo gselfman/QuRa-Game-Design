@@ -1,0 +1,57 @@
+{
+  "image": "/private/tmp/qura-v05-android-qa-LU0/level2-scope-host.png",
+  "dimensions": [
+    1688,
+    780
+  ],
+  "samples": [
+    {
+      "name": "lens-center-scene-and-reticle",
+      "box": [
+        740,
+        250,
+        1080,
+        565
+      ],
+      "pixels": 107100,
+      "stdRGB": [
+        35.522,
+        28.736,
+        22.784
+      ],
+      "uniqueRGB": 12725
+    },
+    {
+      "name": "hen-in-lens",
+      "box": [
+        866,
+        270,
+        958,
+        357
+      ],
+      "pixels": 8004,
+      "stdRGB": [
+        61.457,
+        44.601,
+        31.244
+      ],
+      "uniqueRGB": 3852
+    },
+    {
+      "name": "wood-in-lens",
+      "box": [
+        758,
+        340,
+        860,
+        420
+      ],
+      "pixels": 8160,
+      "stdRGB": [
+        7.219,
+        7.28,
+        6.111
+      ],
+      "uniqueRGB": 557
+    }
+  ]
+}

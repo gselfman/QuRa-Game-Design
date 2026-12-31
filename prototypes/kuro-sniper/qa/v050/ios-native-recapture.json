@@ -1,0 +1,113 @@
+{
+  "captureType": "native-ios-simulator-home",
+  "runtimeDownloaded": false,
+  "appRebuiltForFinalWebSnapshot": true,
+  "taskAppUninstalledBeforeIPadFinalCapture": true,
+  "publisherAssetCatalogPreparationApplied": false,
+  "bundleId": "com.qura.sniper",
+  "snapshotJs": "assets/index-LU0uJVD_.js",
+  "snapshotJsSha256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc",
+  "images": [
+    {
+      "file": "graphics/native-ios/iphone-16-pro-1206x2622.png",
+      "device": "iPhone 16 Pro",
+      "runtime": "iOS/iPadOS18.4 Simulator",
+      "scene": "home",
+      "locale": "ru",
+      "width": 1206,
+      "height": 2622,
+      "bytes": 2639301,
+      "sha256": "6a108a2f0cb4f0897f0d14dcf765eade77733bea6f79727c05f01f18f4c5b509",
+      "originalSource": "qa/v050/ios-native/iphone-16-pro-1206x2622.png",
+      "rawSourceSha256": "470e21b9b9cca351a74820a922243fabf2b7c5c34a0475769bccd1515834aefb",
+      "conversion": "Only opaque RGBA to RGB PNG encoding; no resize, crop, compositing or pixel edits",
+      "rgbPixelsUnchanged": true,
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "nativeSimulator": true,
+      "physicalDevice": false,
+      "qaHooks": false,
+      "snapshotJs": "assets/index-LU0uJVD_.js",
+      "snapshotJsSha256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc",
+      "homeMenuAndHeroVisuallyReady": true,
+      "homeMenuAndHeroVisuallyReviewed": true
+    },
+    {
+      "file": "graphics/native-ios/iphone-16-pro-max-1320x2868.png",
+      "device": "iPhone 16 Pro Max",
+      "runtime": "iOS/iPadOS18.4 Simulator",
+      "scene": "home",
+      "locale": "ru",
+      "width": 1320,
+      "height": 2868,
+      "bytes": 3132244,
+      "sha256": "89567ec1a7896c127d0dde67bd6b526c9f044b32151ccf73ff4fd6f826be9683",
+      "originalSource": "qa/v050/ios-native/iphone-16-pro-max-1320x2868.png",
+      "rawSourceSha256": "fc5ff8dcfc5699bee72ca9377ad555a848820da780e30631d5c723e04ff0e2b5",
+      "conversion": "Only opaque RGBA to RGB PNG encoding; no resize, crop, compositing or pixel edits",
+      "rgbPixelsUnchanged": true,
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "nativeSimulator": true,
+      "physicalDevice": false,
+      "qaHooks": false,
+      "snapshotJs": "assets/index-LU0uJVD_.js",
+      "snapshotJsSha256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc",
+      "homeMenuAndHeroVisuallyReady": true,
+      "homeMenuAndHeroVisuallyReviewed": true
+    },
+    {
+      "file": "graphics/native-ios/ipad-air-13-m3-2048x2732.png",
+      "device": "iPad Air 13-inch (M3)",
+      "runtime": "iOS/iPadOS18.4 Simulator",
+      "scene": "home",
+      "locale": "ru",
+      "width": 2048,
+      "height": 2732,
+      "bytes": 4539381,
+      "sha256": "cb7b852e575bef9d9ab913c06f368837b861fe1163420d1f511663927844a224",
+      "originalSource": "qa/v050/ios-native/ipad-air-13-m3-2048x2732.png",
+      "rawSourceSha256": "94a0326dd271b04880b15519560a040529f3cb79cf1310ab62651c1fea102050",
+      "conversion": "Only opaque RGBA to RGB PNG encoding; no resize, crop, compositing or pixel edits",
+      "homeMenuAndHeroVisuallyReady": true,
+      "rgbPixelsUnchanged": true,
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "nativeSimulator": true,
+      "physicalDevice": false,
+      "qaHooks": false,
+      "snapshotJs": "assets/index-LU0uJVD_.js",
+      "snapshotJsSha256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc",
+      "homeMenuAndHeroVisuallyReviewed": true
+    }
+  ],
+  "verificationScope": "Actual final native simulator app launches and home screen renders at native pixel dimensions. iPad touch gameplay, physical-device performance and complete production store readiness are not claimed.",
+  "simulatorShutdownAfterCapture": true,
+  "acceptedSizeReference": "https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications",
+  "acceptedSizeCategoriesIncluded": [
+    "iPhone Dynamic Island medium:1206×2622",
+    "iPhone Dynamic Island large:1320×2868",
+    "iPad13-inch:2048×2732"
+  ],
+  "completeProductionStoreReadinessClaimed": false,
+  "nativeIpadHomeVerified": true,
+  "iPadDevice": "iPad Air 13-inch (M3)",
+  "iPadSize": [
+    2048,
+    2732
+  ],
+  "iPadPro13HomeVerified": false,
+  "simulatorIssues": [
+    {
+      "device": "iPad Pro13-inch(M4)",
+      "issue": "One launch command timed out at100s; loading image excluded from StoreKit.",
+      "replacementProof": "Completed home on existing iPad Air13-inch(M3) after fresh install; no source/binary change."
+    }
+  ]
+}

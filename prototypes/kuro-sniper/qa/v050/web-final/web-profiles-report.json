@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "version": "0.5.0",
+  "createdAtUTC": "2026-12-31T00:25:37.296993+00:00",
+  "finalCandidateTreeSHA256": "a7ba7c0fd5e0d09e2c259b2b5441320263677629d310e7d3c1f29ee9b39ec5b4",
+  "finalCandidateBytes": 67570548,
+  "sourceFrontendMutated": false,
+  "candidateMutated": false,
+  "platformLoginVerified": false,
+  "serverIdentityVerified": false,
+  "platformModerationTested": false,
+  "atomicOutputReplacement": true,
+  "atomicMechanism": "Atomic rename of completed resident staging; Documents is not the verified upload source",
+  "responsiveEvidence": {
+    "viewports": [
+      [
+        667,
+        375
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        932,
+        430
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1280,
+        800
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        776,
+        342
+      ]
+    ],
+    "uniqueViewportCount": 9,
+    "broadSevenLanguageAuditPassed": true,
+    "broadReport": "qa/v050/localization-layout-report.json",
+    "finalHudReport": "qa/v050/mobile-hud-final/after-boxes.json",
+    "finalHudScenes": 16,
+    "realPauseStoreChecks": 4,
+    "additionalSmallScreenLocaleScenes": 8,
+    "smallScreenLocales": [
+      "ru",
+      "de",
+      "fr",
+      "zh"
+    ],
+    "coldStartupCases": 4,
+    "coldStartupCasesNames": [
+      "auto-en",
+      "saved-en",
+      "saved-fr",
+      "saved-zh"
+    ],
+    "coldStartupReport": "qa/v050/mobile-hud-final/cold-locale-checks.json",
+    "manualSetLocaleUsed": false,
+    "scope": "Earlier broad release audit plus final narrow layout/bootstrap regression checks. Not a new full nine-size rerun after each patch. Coarse/touch emulation is not physical-device FPS."
+  },
+  "profiles": [
+    {
+      "id": "web",
+      "environment": {},
+      "source": "/private/tmp/qura-v05-mobile-final-dist",
+      "archive": "QuRa-Sniper-v0.5.0-web.zip",
+      "archiveBytes": 55576530,
+      "sha256": "bec6d772bb009d902a6ea34f55fe076374361fbeb9e95196137030c81ed4509c",
+      "archiveIntegrity": "PASS",
+      "allArchivedFilesByteIdentical": true,
+      "archiveEntryCount": 199,
+      "rootIndex": true,
+      "allPathsASCII": true,
+      "noStaleMainBundles": true,
+      "noSoundDatOrSigningSecrets": true,
+      "sharedNonCodePayloadMatchesFinalCandidate": true,
+      "sharedNonCodeFilesVerified": 168,
+      "cleanEmptyOutDirBuild": false,
+      "portableValidation": {
+        "directory": "/private/tmp/qura-v05-mobile-final-dist",
+        "files": 199,
+        "uncompressedBytes": 67570548,
+        "uncompressedMiB": 64.44,
+        "yandexArchiveBudgetBytes": 100000000,
+        "passed": true,
+        "failures": [],
+        "platformModerationTested": false
+      },
+      "entryJavaScript": "./assets/index-LU0uJVD_.js",
+      "stylesheet": "./assets/index-CccRHf_c.css",
+      "treeSHA256": "a7ba7c0fd5e0d09e2c259b2b5441320263677629d310e7d3c1f29ee9b39ec5b4",
+      "pwaRevision": "qura-sniper-v050-7d7796056367",
+      "platformIdentityStatus": "local guest"
+    },
+    {
+      "id": "vk-mini-apps",
+      "environment": {
+        "VITE_PLATFORM": "vk"
+      },
+      "source": "/private/tmp/qura-v05-vk",
+      "archive": "QuRa-Sniper-v0.5.0-vk-mini-apps.zip",
+      "archiveBytes": 55576512,
+      "sha256": "09320effd19fbe098a2383bb2875ec319b917ee39deae5d10f01b2787a3244d5",
+      "archiveIntegrity": "PASS",
+      "allArchivedFilesByteIdentical": true,
+      "archiveEntryCount": 199,
+      "rootIndex": true,
+      "allPathsASCII": true,
+      "noStaleMainBundles": true,
+      "noSoundDatOrSigningSecrets": true,
+      "sharedNonCodePayloadMatchesFinalCandidate": true,
+      "sharedNonCodeFilesVerified": 168,
+      "cleanEmptyOutDirBuild": true,
+      "portableValidation": {
+        "directory": "/private/tmp/qura-v05-vk",
+        "files": 199,
+        "uncompressedBytes": 67570547,
+        "uncompressedMiB": 64.44,
+        "yandexArchiveBudgetBytes": 100000000,
+        "passed": true,
+        "failures": [],
+        "platformModerationTested": false
+      },
+      "entryJavaScript": "./assets/index-CM43MDep.js",
+      "stylesheet": "./assets/index-CccRHf_c.css",
+      "treeSHA256": "bb18b6aec8daa066304be69c3c1938ae3c12a5999832801fb14b71b99e83f714",
+      "pwaRevision": "qura-sniper-v050-7e0a33dca936",
+      "platformIdentityStatus": "platform-client-unverified; real host-account test pending"
+    },
+    {
+      "id": "yandex-games",
+      "environment": {
+        "VITE_PLATFORM": "yandex",
+        "VITE_YANDEX_ARCHIVE": "1"
+      },
+      "source": "/private/tmp/qura-v05-yandex",
+      "archive": "QuRa-Sniper-v0.5.0-yandex-games.zip",
+      "archiveBytes": 55576551,
+      "sha256": "c822076976c4105a7010ab07a181afbc8df74e5bb80d8f33a0c4ecd912e7be59",
+      "archiveIntegrity": "PASS",
+      "allArchivedFilesByteIdentical": true,
+      "archiveEntryCount": 199,
+      "rootIndex": true,
+      "allPathsASCII": true,
+      "noStaleMainBundles": true,
+      "noSoundDatOrSigningSecrets": true,
+      "sharedNonCodePayloadMatchesFinalCandidate": true,
+      "sharedNonCodeFilesVerified": 168,
+      "cleanEmptyOutDirBuild": true,
+      "portableValidation": {
+        "directory": "/private/tmp/qura-v05-yandex",
+        "files": 199,
+        "uncompressedBytes": 67570575,
+        "uncompressedMiB": 64.44,
+        "yandexArchiveBudgetBytes": 100000000,
+        "passed": true,
+        "failures": [],
+        "platformModerationTested": false
+      },
+      "entryJavaScript": "./assets/index-C3pJfZUn.js",
+      "stylesheet": "./assets/index-CccRHf_c.css",
+      "treeSHA256": "775dde436d00285bfce25de0dbc521a3ceee039dedb55bece33e39d89b894712",
+      "pwaRevision": "qura-sniper-v050-5294d53ee9c4",
+      "platformIdentityStatus": "platform-client-unverified; real host-account test pending"
+    }
+  ],
+  "relativeProductionIntegration": {
+    "passed": true,
+    "steps": 12,
+    "errors": [],
+    "failedRequests": [],
+    "url": "http://127.0.0.1:5191/?qa=1",
+    "report": "relative-production-report.json",
+    "syntheticProfile": true
+  }
+}
