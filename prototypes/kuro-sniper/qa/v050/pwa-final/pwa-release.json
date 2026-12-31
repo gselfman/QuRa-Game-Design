@@ -1,0 +1,82 @@
+{
+  "base": "http://127.0.0.1:5191/",
+  "errors": [],
+  "failedResponses": [],
+  "offline": true,
+  "upgradeTest": {
+    "obsoleteCacheSeededBeforeCurrent": true,
+    "includesRootAndIndex": true,
+    "latestBuildWonOffline": true
+  },
+  "cache": [
+    {
+      "key": "qura-sniper-v050-000obsolete",
+      "entries": 2
+    },
+    {
+      "key": "qura-sniper-v050-7d7796056367",
+      "entries": 192
+    }
+  ],
+  "info": {
+    "id": "qura-kuro-sniper-prototype",
+    "version": "0.5.0",
+    "mode": "local-only",
+    "rewards": false,
+    "localRewards": true,
+    "accountRewards": false,
+    "displayName": "QuRa. Снайпер"
+  },
+  "offlineAmmo": "17",
+  "landing": {
+    "title": "QuRa. Снайпер — точность с характером",
+    "images": [
+      {
+        "src": "screens/forest.webp",
+        "ok": true
+      },
+      {
+        "src": "screens/forest.webp",
+        "ok": true
+      },
+      {
+        "src": "screens/shop.webp",
+        "ok": true
+      },
+      {
+        "src": "screens/flight.webp",
+        "ok": true
+      },
+      {
+        "src": "screens/range.webp",
+        "ok": true
+      },
+      {
+        "src": "../assets/gear-v05/anemometer.webp",
+        "ok": true
+      },
+      {
+        "src": "../assets/gear-v05/optic.webp",
+        "ok": true
+      },
+      {
+        "src": "../assets/gear-v05/ghillie-comparison.webp",
+        "ok": true
+      }
+    ],
+    "links": [
+      "http://127.0.0.1:5191/",
+      "http://127.0.0.1:5191/landing/#game",
+      "http://127.0.0.1:5191/landing/#screens",
+      "http://127.0.0.1:5191/",
+      "http://127.0.0.1:5191/",
+      "http://127.0.0.1:5191/landing/#screens",
+      "http://127.0.0.1:5191/",
+      "https://github.com/gselfman/QuRa-Game-Design/releases/tag/v0.5.0-rc.1",
+      "http://127.0.0.1:5191/privacy.html",
+      "http://127.0.0.1:5191/privacy.html",
+      "https://github.com/gselfman/QuRa-Game-Design"
+    ]
+  },
+  "passed": true
+}

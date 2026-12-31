@@ -143,7 +143,7 @@ export class ExpeditionUI {
     this.prefs.bulletCam = this.prefs.bulletCam !== false;
     document.documentElement.style.setProperty(
       "--store-wood",
-      `url("${assetUrl("/assets/materials/wood-color.webp")}")`,
+      `url("${new URL(assetUrl("/assets/materials/wood-color.webp"), document.baseURI).href}")`,
     );
     q("menus").insertAdjacentHTML(
       "beforeend",

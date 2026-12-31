@@ -1,0 +1,20 @@
+{
+  "directory": "/private/tmp/qura-v05-mobile-final-dist",
+  "fileCount": 199,
+  "uncompressedBytes": 67570548,
+  "entryJavaScript": "assets/index-LU0uJVD_.js",
+  "entryJavaScriptSHA256": "f91bb9d083624a9037d8a6e6af2bfebcdcde090894c5b714a62b658c51f3f7bc",
+  "stylesheet": "assets/index-CccRHf_c.css",
+  "stylesheetSHA256": "b98df54a376a41de3c5ccb7789e030f5aa90ea27884a3d74b67b01d234f36be5",
+  "treeSHA256": "a7ba7c0fd5e0d09e2c259b2b5441320263677629d310e7d3c1f29ee9b39ec5b4",
+  "pwaRevision": "qura-sniper-v050-7d7796056367",
+  "typecheckAndBuildPassed": true,
+  "emptyOutDir": true,
+  "onlyRuntimeChange": "--store-wood CSS variable resolves with new URL(assetUrl(...),document.baseURI).href",
+  "globalAssetUrlUnchanged": true,
+  "otherRuntimeCssAssetUrlCasesFound": 0,
+  "relativeProductionIntegrationStatus": "PASS_ALL_12",
+  "relativeProductionErrors": [],
+  "relativeProductionFailedRequests": [],
+  "sourceFreezeReady": true
+}

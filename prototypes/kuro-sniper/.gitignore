@@ -12,9 +12,16 @@ audio-sources/
 release-native/www/
 release-native/build/
 release-native/.build/
+release-native/artifacts/
+release-native/android/.gradle/
+release-native/android/local.properties
+release-native/android/**/build/
 release-native/**/*.xcuserstate
 release-native/**/xcuserdata/
 *.keystore
 *.jks
 *.p12
 *.mobileprovision
+.env
+.env.*
+!.env.example
