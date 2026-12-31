@@ -1,0 +1,2 @@
+c77c0d3c359522cc6bf6ed9dcadcce8e6f6c5586d4fe237220722e5a15dfd504  QuRa-Sniper-v0.5.1-debug.apk
+2e80ba617266ea213b29d92fc78d2d96f9a33385e4f2659c55a9acf445e7d463  QuRa-Sniper-v0.5.1-unsigned.aab

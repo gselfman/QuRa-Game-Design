@@ -1,0 +1,220 @@
+{
+  "files": [
+    {
+      "file": "theme-01.mp3",
+      "bytes": 294396,
+      "sha256": "31c29d9b2b70fe4a7f78e3fd511fc6113b65dbfab5ff3eaab573074002c825ca",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 0,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-02.mp3",
+      "bytes": 375022,
+      "sha256": "7b93499798b75a3bf03e06365910bd194ab8dbc5d68554693f3c75f9901ec61c",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 18,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-03.mp3",
+      "bytes": 375746,
+      "sha256": "ca7a83a592031385b283eb78a47b4c0b1c4c7a83a5274773608dd45ddb97f52c",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 36,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-04.mp3",
+      "bytes": 386154,
+      "sha256": "d35376305bbe94945b886407b9ae34e70e4bb1dab64a017f9bd863cbb8ee8425",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 54,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-05.mp3",
+      "bytes": 343065,
+      "sha256": "4755d57c3028744a8588f2d2b168c1d39c550d731cf19636405a478b170ab22b",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 72,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-06.mp3",
+      "bytes": 358702,
+      "sha256": "484f577ab7e1b3f8781ee53e714b1e6f220f151d48f053dd8a52919194aa3d6a",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 90,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-07.mp3",
+      "bytes": 351675,
+      "sha256": "a068a619c48866e633e26805e6387706d1a4431039a7211fd6f2d102b7543356",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 108,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-08.mp3",
+      "bytes": 376051,
+      "sha256": "bda602f3ea51f7e70e125a6fdad84ebee07841c8dc7fd549f7524a1497a59217",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 126,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-09.mp3",
+      "bytes": 316803,
+      "sha256": "b1f54442f453e256248872c17928e7cc13111f0695d677b5a154682d56b4871d",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 144,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-10.mp3",
+      "bytes": 364467,
+      "sha256": "27ac7dd13761ce5540c5c34d80d7fa459507b86ebccc3cf0049fa5dfb5f41dcd",
+      "source": "music-180s-60971a212103.wav",
+      "sourceStartS": 162,
+      "durationS": 18,
+      "edit": "loudnorm=I=-22:TP=-3:LRA=7,afade=t=in:d=0.06,afade=t=out:st=17.85:d=0.15"
+    },
+    {
+      "file": "theme-paintball.mp3",
+      "bytes": 746877,
+      "sha256": "27bd544f93c228654827a64e8b04ea51c46b2678c820d6bc3e65d989eb23bc80",
+      "source": "music-36s-593a9bd309b8.wav",
+      "sourceStartS": 0,
+      "durationS": 36,
+      "edit": "loudnorm=I=-21:TP=-3:LRA=7"
+    },
+    {
+      "file": "nature-forest.mp3",
+      "bytes": 643383,
+      "sha256": "638c00b0ef6cbdf8142fb0bb9ffb03162307c1e5c0ccdc86b1c4d9389315facb",
+      "source": "music-32s-80f6728b3cfd.wav",
+      "sourceStartS": 0,
+      "durationS": 32,
+      "edit": "highpass=f=80,loudnorm=I=-24:TP=-4:LRA=9"
+    },
+    {
+      "file": "airgun-fire.wav",
+      "bytes": 114738,
+      "sha256": "2fc53013d2d30ecc38608d50afc686c08744eebca93a52b36e2d03eb17252f23",
+      "source": "music-4s-220be812cb0b.wav",
+      "sourceStartS": 0.305,
+      "durationS": 0.65,
+      "edit": "highpass=f=45,volume=1.5,alimiter=limit=0.87:level=false:latency=true,afade=t=in:d=0.001,afade=t=out:st=0.625:d=0.025"
+    },
+    {
+      "file": "airgun-cock.wav",
+      "bytes": 91806,
+      "sha256": "ce97ea85464bff3ad1e2dcc25ce435e4053954d7b69c473664410c61c0042d42",
+      "source": "music-4s-220be812cb0b.wav",
+      "sourceStartS": 1.9,
+      "durationS": 0.52,
+      "edit": "highpass=f=45,volume=1.35,alimiter=limit=0.87:level=false:latency=true,afade=t=in:d=0.001,afade=t=out:st=0.495:d=0.025"
+    },
+    {
+      "file": "classic-fire.wav",
+      "bytes": 229398,
+      "sha256": "25d382146296710ac9fb510bed8a8d1c5b913ca013f462f63d3b91418a6aa1f8",
+      "source": "music-5s-56315ba3d841.wav",
+      "sourceStartS": 0.19,
+      "durationS": 1.3,
+      "edit": "highpass=f=45,volume=1.2,alimiter=limit=0.87:level=false:latency=true,afade=t=in:d=0.001,afade=t=out:st=1.2750000000000001:d=0.025"
+    },
+    {
+      "file": "classic-open.wav",
+      "bytes": 52998,
+      "sha256": "d93f3c6fa007e7d7a2331f0fb8088cd8b2b73a9ef3f2ff2bd6d897bb8a006920",
+      "source": "music-5s-56315ba3d841.wav",
+      "sourceStartS": 2.2,
+      "durationS": 0.3,
+      "edit": "highpass=f=45,volume=5,alimiter=limit=0.87:level=false:latency=true,afade=t=in:d=0.001,afade=t=out:st=0.27499999999999997:d=0.025"
+    },
+    {
+      "file": "classic-casing.wav",
+      "bytes": 61818,
+      "sha256": "d1a6b5e9bb06fae311811b785bc28c02af762f37b3de56a046fdcfbc407d5972",
+      "source": "music-5s-56315ba3d841.wav",
+      "sourceStartS": 2.8,
+      "durationS": 0.35,
+      "edit": "highpass=f=45,volume=5,alimiter=limit=0.87:level=false:latency=true,afade=t=in:d=0.001,afade=t=out:st=0.32499999999999996:d=0.025"
+    },
+    {
+      "file": "classic-close.wav",
+      "bytes": 97098,
+      "sha256": "72ad688cd0a85ebc497194277bd4999a3ee5f3d27ef3861741d24f1ec9c6a4a0",
+      "source": "music-5s-56315ba3d841.wav",
+      "sourceStartS": 3.65,
+      "durationS": 0.55,
+      "edit": "highpass=f=45,volume=5,alimiter=limit=0.87:level=false:latency=true,afade=t=in:d=0.001,afade=t=out:st=0.525:d=0.025"
+    }
+  ],
+  "originalsRetainedOutsidePublicTree": true,
+  "subjectiveListening": "unverified: this model does not support audio input",
+  "source": "OpenAI Sound original assets generated for QuRa; no borrowed musical material",
+  "version": "0.5.1",
+  "music": {
+    "generation": "Original ten-movement180second peaceful scenic suite, split into ten18second cues; separate36second tactical paintball theme",
+    "themeSelection": "setLevelTheme(levelId, mode); independent decoded cue per stage; no pitch-shift fake variants",
+    "loopEdit": "350ms equal-power overlap on decoded copy; original Sound WAV/DAT retained privately",
+    "normalization": "FFmpeg loudnorm I=-22/-21, TP=-3 before MP3 export",
+    "maxResidentThemeBuffers": 3,
+    "legacyJingle": "qura-field-theme and glamour-jazz no longer used at runtime"
+  },
+  "effects": {
+    "sources": [
+      "Original Sound-generated air rifle and bolt rifle audio, onset-trimmed and separated into fire/bolt/casing clips",
+      "Original non-tonal Web Audio synthesis for remaining weapon families, impacts, rustles and mechanisms"
+    ],
+    "fireOnsetTrimS": {
+      "airgun": 0.305,
+      "classic": 0.19
+    },
+    "toneDesign": "No descending miss tune, bright reward melody, cash arpeggio or musical target ping",
+    "caveat": "Generated/design effects, not certified recordings of named real firearm models"
+  },
+  "physiology": {
+    "updateAPI": "updatePhysiology(pulse,holding,breath,active)",
+    "heart": "Single LF53Hz/47Hz two-part beat following core time*pulse phase, low gain .012-.020 before master",
+    "breath": "Smooth filtered turbulent-air inhale/exhale, effort from pulse and remaining breath; cycle4.7s calm to2.25s stressed; sources stopped on hold/pause/cinematic",
+    "physiologyMutedDuringBulletCamera": true
+  },
+  "mix": {
+    "musicBus": true,
+    "ambienceBus": true,
+    "masterMuteStopsSources": true,
+    "bulletCameraDucking": 0.42,
+    "limiter": true,
+    "musicDefault": 0.28,
+    "generatedNature": "32seconds original wind/leaves/birds/insects, no synthesized chirp sequence",
+    "userGestureUnlock": true
+  },
+  "review": {
+    "subjectiveListening": "unverified: model does not support audio input",
+    "measuredOriginalSuiteDurationS": 180,
+    "measuredOriginalPaintballDurationS": 36,
+    "exportedClips": 18
+  },
+  "verification": {
+    "report": "qa/v051/audio-runtime.json",
+    "passed": true,
+    "checks": 5,
+    "runtimeErrors": [],
+    "failedRequests": [],
+    "subjectiveListening": "unverified: model does not support audio input"
+  }
+}

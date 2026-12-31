@@ -1,17 +1,5 @@
 {
-  "version": "0.5.0",
-  "music": {
-    "file": "qura-field-theme.mp3",
-    "source": "Original instrumental generated for QuRa with the OpenAI Sound plugin",
-    "brief": "48 seconds, warm playful precision/stealth mood, restrained 92 BPM groove, marimba, muted plucked bass, brushed percussion and airy synth; no vocals, no recognizable borrowed melody",
-    "runtimeEdit": "350 ms equal-power overlap on a decoded copy for loop continuity; original source remains intact",
-    "credit": "QuRa original commissioned AI-generated soundtrack",
-    "rightsNote": "Generated for this project; no third-party music or stock recording was imported",
-    "encodedFormat": "MP3 VBR, libmp3lame quality2",
-    "durationSeconds": 48,
-    "bytes": 1109420,
-    "privateOriginals": "audio-sources/v05 (not for publication; original WAV and matching continuation preserved)"
-  },
+  "version": "0.5.1",
   "legacySamples": [
     {
       "file": "hen-cluck.wav",
@@ -74,10 +62,28 @@
     "userGestureRequiredForAudioContext": true
   },
   "verification": {
-    "browserReport": "qa/v050/audio-runtime.json",
-    "decodedMusic": true,
-    "musicLoopSeconds": 47.65002267573696,
-    "runtimeErrors": [],
-    "subjectiveListening": "unverified: model tool does not support audio input"
+    "browserReport": "qa/v051/audio-runtime.json",
+    "subjectiveListening": "unverified: model does not support audio input",
+    "passed": true,
+    "checks": 5,
+    "runtimeErrors": []
+  },
+  "supersededMusicV050": {
+    "file": "qura-field-theme.mp3",
+    "source": "Original instrumental generated for QuRa with the OpenAI Sound plugin",
+    "brief": "48 seconds, warm playful precision/stealth mood, restrained 92 BPM groove, marimba, muted plucked bass, brushed percussion and airy synth; no vocals, no recognizable borrowed melody",
+    "runtimeEdit": "350 ms equal-power overlap on a decoded copy for loop continuity; original source remains intact",
+    "credit": "QuRa original commissioned AI-generated soundtrack",
+    "rightsNote": "Generated for this project; no third-party music or stock recording was imported",
+    "encodedFormat": "MP3 VBR, libmp3lame quality2",
+    "durationSeconds": 48,
+    "bytes": 1109420,
+    "privateOriginals": "audio-sources/v05 (not for publication; original WAV and matching continuation preserved)"
+  },
+  "music": {
+    "currentManifest": "v051/audio-manifest-v051.json",
+    "source": "Original OpenAI Sound suite and separate paintball theme",
+    "runtimeThemes": 11,
+    "oldFieldThemeAndGlamourJingleUsed": false
   }
 }

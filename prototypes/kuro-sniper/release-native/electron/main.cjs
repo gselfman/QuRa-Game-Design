@@ -1,5 +1,6 @@
 const {app,BrowserWindow,protocol,session}=require('electron');
 const fs=require('node:fs');const path=require('node:path');
+if(process.env.QURA_NATIVE_SMOKE==='1'){const os=require('node:os');const profile=process.env.QURA_NATIVE_PROFILE||fs.mkdtempSync(path.join(os.tmpdir(),'qura-native-smoke-'));app.setPath('userData',profile);}
 app.enableSandbox();
 protocol.registerSchemesAsPrivileged([{scheme:'qura',privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true}}]);
 app.setName('QuRa. Sniper');
@@ -27,16 +28,10 @@ app.whenReady().then(()=>{
   setTimeout(async()=>{
    try{
     window.showInactive();
-    const state=await window.webContents.executeJavaScript(`(async()=>{
-      const q=window.__KS_QA__;if(!q)throw Error('Game did not boot');
-      q.start(11);q.freeze(true);q.ads(true);q.audio.start();
-      for(let n=0;n<150&&!q.audio.samples['qura-groove'];n++)await new Promise(resolve=>setTimeout(resolve,100));await new Promise(resolve=>setTimeout(resolve,500));
-      const marker=q.world.guns.paintball;
-      return {title:document.title,ready:document.querySelector('#loading')?.classList.contains('hidden'),rendererNode:typeof window.require,version:document.querySelector('.mode-tag')?.textContent,mode:q.core.level.mode,family:q.core.loadout.family,markerMeshes:marker?.getChildMeshes().length||0,musicDecoded:!!q.audio.samples['qura-groove'],musicPlaying:!!q.audio.bedStem,audioState:q.audio.ctx?.state,sampleKeys:Object.keys(q.audio.samples),audioFailures:q.audio.loadFailures,scopeFrames:q.world.scopeStatus.frames};
-    })()`,true);
+    const state=await require('./native-smoke.cjs')(window);
     if(process.env.QURA_NATIVE_SCREENSHOT){const frame=await window.webContents.capturePage();fs.writeFileSync(process.env.QURA_NATIVE_SCREENSHOT,frame.toPNG());}
     console.log('QURA_NATIVE_SMOKE',JSON.stringify({...state,errors}));
-    app.exit(state.ready&&state.rendererNode==='undefined'&&state.family==='paintball'&&state.markerMeshes>0&&state.musicDecoded&&state.audioFailures.length===0&&errors.length===0?0:1);
+    app.exit(state.ready&&state.rendererNode==='undefined'&&state.family==='paintball'&&state.markerMeshes>0&&state.musicTheme==='theme-paintball'&&state.musicDecoded&&state.currentZoom===state.minimumZoom&&state.flight.launch.time===0&&state.flight.kind==='target'&&state.flight.ammo===17&&state.flight.solved===1&&state.lensSd>8&&state.matrices.matrixFinite&&state.coldForest.lensSd>8&&state.coldForest.matrixFinite&&state.audioFailures.length===0&&errors.length===0?0:1);
    }catch(error){console.error(String(error));app.exit(1);}
   },18000);
  }

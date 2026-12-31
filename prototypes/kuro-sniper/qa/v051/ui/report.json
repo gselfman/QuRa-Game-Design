@@ -1,0 +1,2224 @@
+{
+  "startedAt": "2026-12-31T07:13:13.497Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "desktop-breath-shortcut",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftУдерживайте · задержать дыханиеQ ПРИЦЕЛSpace ВЫСТРЕЛF ОБЗОРКолесо — зум"
+    },
+    {
+      "name": "bright-reflex-dot",
+      "passed": true,
+      "w": "6px",
+      "color": "rgb(255, 240, 214)",
+      "shadow": "rgb(255, 62, 31) 0px 0px 2px 1px, rgba(255, 53, 28, 0.73) 0px 0px 8px 2px, rgba(255, 67, 28, 0.44) 0px 0px 15px 0px"
+    },
+    {
+      "name": "desktop1440-reflex-ray-center",
+      "passed": true,
+      "selector": "#reticle.red-dot i",
+      "point": [
+        720,
+        450
+      ],
+      "expected": [
+        720,
+        450
+      ],
+      "delta": [
+        0,
+        0
+      ],
+      "lensCenter": null
+    },
+    {
+      "name": "level-2-minimum-zoom",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1078.6953125,
+          "y": 431,
+          "w": 44,
+          "h": 44,
+          "right": 1122.6953125,
+          "bottom": 475
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftУдерживайте · задержать дыханиеQ ПРИЦЕЛSpace ВЫСТРЕЛF ОБЗОРКолесо — зум"
+    },
+    {
+      "name": "desktop1440-L2-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        719.99609375,
+        449.99609375
+      ],
+      "expected": [
+        720,
+        450
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        720,
+        450
+      ]
+    },
+    {
+      "name": "level2-zoom-range",
+      "passed": true,
+      "min": 2,
+      "max": 2,
+      "mag": 2,
+      "display": 2
+    },
+    {
+      "name": "level-3-minimum-zoom",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 397,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 437
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 328.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 368.5
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 445,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 489
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftУдерживайте · задержать дыханиеQ ПРИЦЕЛSpace ВЫСТРЕЛF ОБЗОРКолесо — зум"
+    },
+    {
+      "name": "desktop1440-L3-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        719.99609375,
+        449.99609375
+      ],
+      "expected": [
+        720,
+        450
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        720,
+        450
+      ]
+    },
+    {
+      "name": "level3-zoom-range",
+      "passed": true,
+      "min": 2,
+      "max": 4,
+      "mag": 2,
+      "display": 2
+    },
+    {
+      "name": "level-5-minimum-zoom",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 380.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 420.5
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 312,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 352
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 428.5,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 472.5
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftУдерживайте · задержать дыханиеQ ПРИЦЕЛSpace ВЫСТРЕЛF ОБЗОРКолесо — зум"
+    },
+    {
+      "name": "desktop1440-L5-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        719.99609375,
+        449.99609375
+      ],
+      "expected": [
+        720,
+        450
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        720,
+        450
+      ]
+    },
+    {
+      "name": "level5-zoom-range",
+      "passed": true,
+      "min": 2,
+      "max": 16,
+      "mag": 2,
+      "display": 2
+    },
+    {
+      "name": "level-9-minimum-zoom",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 364,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 404
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 295.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 335.5
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 412,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 456
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftУдерживайте · задержать дыханиеQ ПРИЦЕЛSpace ВЫСТРЕЛF ОБЗОРКолесо — зум"
+    },
+    {
+      "name": "desktop1440-L9-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        719.99609375,
+        449.99609375
+      ],
+      "expected": [
+        720,
+        450
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        720,
+        450
+      ]
+    },
+    {
+      "name": "level9-zoom-range",
+      "passed": true,
+      "min": 2,
+      "max": 192,
+      "mag": 2,
+      "display": 2
+    },
+    {
+      "name": "level-10-minimum-zoom",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 364,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 404
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 295.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 335.5
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 412,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 456
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftУдерживайте · задержать дыханиеQ ПРИЦЕЛSpace ВЫСТРЕЛF ОБЗОРКолесо — зум"
+    },
+    {
+      "name": "desktop1440-L10-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        719.99609375,
+        449.99609375
+      ],
+      "expected": [
+        720,
+        450
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        720,
+        450
+      ]
+    },
+    {
+      "name": "level10-zoom-range",
+      "passed": true,
+      "min": 2,
+      "max": 192,
+      "mag": 2,
+      "display": 2
+    },
+    {
+      "name": "level-11-minimum-zoom",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "cover-action",
+          "x": 120,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 188,
+          "bottom": 845
+        },
+        {
+          "id": "reload-action",
+          "x": 196,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 264,
+          "bottom": 845
+        },
+        {
+          "id": "lure-action",
+          "x": 272,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 340,
+          "bottom": 845
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 380.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 420.5
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 312,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 352
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 428.5,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 472.5
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftУдерживайте · задержать дыханиеQ ПРИЦЕЛSpace ВЫСТРЕЛF ОБЗОРКолесо — зум"
+    },
+    {
+      "name": "desktop1440-L11-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        719.99609375,
+        449.99609375
+      ],
+      "expected": [
+        720,
+        450
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        720,
+        450
+      ]
+    },
+    {
+      "name": "level11-zoom-range",
+      "passed": true,
+      "min": 2,
+      "max": 16,
+      "mag": 2,
+      "display": 2
+    },
+    {
+      "name": "locale-ru",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "cover-action",
+          "x": 120,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 188,
+          "bottom": 845
+        },
+        {
+          "id": "reload-action",
+          "x": 196,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 264,
+          "bottom": 845
+        },
+        {
+          "id": "lure-action",
+          "x": 272,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 340,
+          "bottom": 845
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 380.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 420.5
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 312,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 352
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 428.5,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 472.5
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftУдерживайте · задержать дыханиеQ ПРИЦЕЛSpace ВЫСТРЕЛF ОБЗОРКолесо — зум"
+    },
+    {
+      "name": "locale-en",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "cover-action",
+          "x": 120,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 188,
+          "bottom": 845
+        },
+        {
+          "id": "reload-action",
+          "x": 196,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 264,
+          "bottom": 845
+        },
+        {
+          "id": "lure-action",
+          "x": 272,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 340,
+          "bottom": 845
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 380.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 420.5
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 312,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 352
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 428.5,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 472.5
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftHold · steady your breathingQ SCOPESpace FIREF OVERVIEWScroll — zoom"
+    },
+    {
+      "name": "locale-de",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "cover-action",
+          "x": 120,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 188,
+          "bottom": 845
+        },
+        {
+          "id": "reload-action",
+          "x": 196,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 264,
+          "bottom": 845
+        },
+        {
+          "id": "lure-action",
+          "x": 272,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 340,
+          "bottom": 845
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 380.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 420.5
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 312,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 352
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 428.5,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 472.5
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftHalten · Atem anhaltenQ ZIELFERNROHRSpace SCHUSSF ÜBERSICHTMausrad — Zoom"
+    },
+    {
+      "name": "locale-es",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "cover-action",
+          "x": 120,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 188,
+          "bottom": 845
+        },
+        {
+          "id": "reload-action",
+          "x": 196,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 264,
+          "bottom": 845
+        },
+        {
+          "id": "lure-action",
+          "x": 272,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 340,
+          "bottom": 845
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 380.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 420.5
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 312,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 352
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 428.5,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 472.5
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftMantén · contiene la respiraciónQ MIRASpace DISPARARF VISTA GENERALRueda — zoom"
+    },
+    {
+      "name": "locale-pt",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "cover-action",
+          "x": 120,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 188,
+          "bottom": 845
+        },
+        {
+          "id": "reload-action",
+          "x": 196,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 264,
+          "bottom": 845
+        },
+        {
+          "id": "lure-action",
+          "x": 272,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 340,
+          "bottom": 845
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 380.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 420.5
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 312,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 352
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 428.5,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 472.5
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftSegure · prenda a respiraçãoQ MIRASpace DISPARARF VISÃO GERALRoda — zoom"
+    },
+    {
+      "name": "locale-fr",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "cover-action",
+          "x": 120,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 188,
+          "bottom": 845
+        },
+        {
+          "id": "reload-action",
+          "x": 196,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 264,
+          "bottom": 845
+        },
+        {
+          "id": "lure-action",
+          "x": 272,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 340,
+          "bottom": 845
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 380.5,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 420.5
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 312,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 352
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 428.5,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 472.5
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftMaintenir · retenir sa respirationQ VISÉESpace TIRERF VUE D’ENSEMBLEMolette — zoom"
+    },
+    {
+      "name": "locale-zh",
+      "passed": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 767,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 845
+        },
+        {
+          "id": "fire",
+          "x": 1313,
+          "y": 748,
+          "w": 99,
+          "h": 99,
+          "right": 1412,
+          "bottom": 847
+        },
+        {
+          "id": "aim",
+          "x": 1345,
+          "y": 662,
+          "w": 65,
+          "h": 65,
+          "right": 1410,
+          "bottom": 727
+        },
+        {
+          "id": "pause",
+          "x": 1366,
+          "y": 22,
+          "w": 46,
+          "h": 46,
+          "right": 1412,
+          "bottom": 68
+        },
+        {
+          "id": "cover-action",
+          "x": 120,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 188,
+          "bottom": 845
+        },
+        {
+          "id": "reload-action",
+          "x": 196,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 264,
+          "bottom": 845
+        },
+        {
+          "id": "lure-action",
+          "x": 272,
+          "y": 784,
+          "w": 68,
+          "h": 61,
+          "right": 340,
+          "bottom": 845
+        },
+        {
+          "id": "zoom-in",
+          "x": 1099.1953125,
+          "y": 380.25,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 420.25
+        },
+        {
+          "id": "zoom-out",
+          "x": 1099.1953125,
+          "y": 311.75,
+          "w": 40,
+          "h": 40,
+          "right": 1139.1953125,
+          "bottom": 351.75
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 1097.1953125,
+          "y": 428.25,
+          "w": 44,
+          "h": 44,
+          "right": 1141.1953125,
+          "bottom": 472.25
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ Shift按住 · 屏息Q 瞄准镜Space 射击F 全景滚轮 — 缩放"
+    },
+    {
+      "name": "desktop1280-L1-ray-center",
+      "passed": true,
+      "selector": "#reticle.red-dot i",
+      "point": [
+        640,
+        360
+      ],
+      "expected": [
+        640,
+        360
+      ],
+      "delta": [
+        0,
+        0
+      ],
+      "lensCenter": null
+    },
+    {
+      "name": "desktop1280-L2-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        639.99609375,
+        359.99609375
+      ],
+      "expected": [
+        640,
+        360
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        640,
+        360
+      ]
+    },
+    {
+      "name": "touch-776x342",
+      "passed": true,
+      "viewport": [
+        776,
+        342
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 24,
+          "y": 257,
+          "w": 61,
+          "h": 61,
+          "right": 85,
+          "bottom": 318
+        },
+        {
+          "id": "fire",
+          "x": 677,
+          "y": 242,
+          "w": 77,
+          "h": 77,
+          "right": 754,
+          "bottom": 319
+        },
+        {
+          "id": "aim",
+          "x": 696,
+          "y": 176,
+          "w": 58,
+          "h": 58,
+          "right": 754,
+          "bottom": 234
+        },
+        {
+          "id": "pause",
+          "x": 714,
+          "y": 12,
+          "w": 44,
+          "h": 44,
+          "right": 758,
+          "bottom": 56
+        },
+        {
+          "id": "cover-action",
+          "x": 96,
+          "y": 266,
+          "w": 51,
+          "h": 51,
+          "right": 147,
+          "bottom": 317
+        },
+        {
+          "id": "reload-action",
+          "x": 152,
+          "y": 266,
+          "w": 51,
+          "h": 51,
+          "right": 203,
+          "bottom": 317
+        },
+        {
+          "id": "lure-action",
+          "x": 208,
+          "y": 266,
+          "w": 51,
+          "h": 51,
+          "right": 259,
+          "bottom": 317
+        },
+        {
+          "id": "zoom-in",
+          "x": 535.453125,
+          "y": 130.25,
+          "w": 44,
+          "h": 44,
+          "right": 579.453125,
+          "bottom": 174.25
+        },
+        {
+          "id": "zoom-out",
+          "x": 535.453125,
+          "y": 67.75,
+          "w": 44,
+          "h": 44,
+          "right": 579.453125,
+          "bottom": 111.75
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 535.453125,
+          "y": 178.25,
+          "w": 44,
+          "h": 44,
+          "right": 579.453125,
+          "bottom": 222.25
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftHold · steady your breathingQ SCOPESpace FIREF OVERVIEWScroll — zoom"
+    },
+    {
+      "name": "touch-776x342-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        387.99609375,
+        170.99609375
+      ],
+      "expected": [
+        388,
+        171
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        388,
+        171
+      ]
+    },
+    {
+      "name": "touch-776x342-reflex-ray-center",
+      "passed": true,
+      "selector": "#reticle.red-dot i",
+      "point": [
+        388,
+        171
+      ],
+      "expected": [
+        388,
+        171
+      ],
+      "delta": [
+        0,
+        0
+      ],
+      "lensCenter": null
+    },
+    {
+      "name": "touch-844x390",
+      "passed": true,
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 24,
+          "y": 305,
+          "w": 61,
+          "h": 61,
+          "right": 85,
+          "bottom": 366
+        },
+        {
+          "id": "fire",
+          "x": 745,
+          "y": 290,
+          "w": 77,
+          "h": 77,
+          "right": 822,
+          "bottom": 367
+        },
+        {
+          "id": "aim",
+          "x": 764,
+          "y": 224,
+          "w": 58,
+          "h": 58,
+          "right": 822,
+          "bottom": 282
+        },
+        {
+          "id": "pause",
+          "x": 782,
+          "y": 12,
+          "w": 44,
+          "h": 44,
+          "right": 826,
+          "bottom": 56
+        },
+        {
+          "id": "cover-action",
+          "x": 96,
+          "y": 314,
+          "w": 51,
+          "h": 51,
+          "right": 147,
+          "bottom": 365
+        },
+        {
+          "id": "reload-action",
+          "x": 152,
+          "y": 314,
+          "w": 51,
+          "h": 51,
+          "right": 203,
+          "bottom": 365
+        },
+        {
+          "id": "lure-action",
+          "x": 208,
+          "y": 314,
+          "w": 51,
+          "h": 51,
+          "right": 259,
+          "bottom": 365
+        },
+        {
+          "id": "zoom-in",
+          "x": 587.6953125,
+          "y": 154.25,
+          "w": 44,
+          "h": 44,
+          "right": 631.6953125,
+          "bottom": 198.25
+        },
+        {
+          "id": "zoom-out",
+          "x": 587.6953125,
+          "y": 91.75,
+          "w": 44,
+          "h": 44,
+          "right": 631.6953125,
+          "bottom": 135.75
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 587.6953125,
+          "y": 202.25,
+          "w": 44,
+          "h": 44,
+          "right": 631.6953125,
+          "bottom": 246.25
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftHold · steady your breathingQ SCOPESpace FIREF OVERVIEWScroll — zoom"
+    },
+    {
+      "name": "touch-844x390-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        421.99609375,
+        194.99609375
+      ],
+      "expected": [
+        422,
+        195
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        422,
+        195
+      ]
+    },
+    {
+      "name": "touch-844x390-reflex-ray-center",
+      "passed": true,
+      "selector": "#reticle.red-dot i",
+      "point": [
+        422,
+        195
+      ],
+      "expected": [
+        422,
+        195
+      ],
+      "delta": [
+        0,
+        0
+      ],
+      "lensCenter": null
+    },
+    {
+      "name": "touch-390x844",
+      "passed": true,
+      "viewport": [
+        390,
+        844
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 20,
+          "y": 734,
+          "w": 75,
+          "h": 75,
+          "right": 95,
+          "bottom": 809
+        },
+        {
+          "id": "fire",
+          "x": 286,
+          "y": 725,
+          "w": 84,
+          "h": 84,
+          "right": 370,
+          "bottom": 809
+        },
+        {
+          "id": "aim",
+          "x": 315,
+          "y": 551,
+          "w": 55,
+          "h": 55,
+          "right": 370,
+          "bottom": 606
+        },
+        {
+          "id": "pause",
+          "x": 331,
+          "y": 15,
+          "w": 44,
+          "h": 44,
+          "right": 375,
+          "bottom": 59
+        },
+        {
+          "id": "cover-action",
+          "x": 20,
+          "y": 551,
+          "w": 55,
+          "h": 51,
+          "right": 75,
+          "bottom": 602
+        },
+        {
+          "id": "reload-action",
+          "x": 83,
+          "y": 551,
+          "w": 55,
+          "h": 51,
+          "right": 138,
+          "bottom": 602
+        },
+        {
+          "id": "lure-action",
+          "x": 146,
+          "y": 551,
+          "w": 55,
+          "h": 51,
+          "right": 201,
+          "bottom": 602
+        },
+        {
+          "id": "zoom-in",
+          "x": 320,
+          "y": 327.4140625,
+          "w": 44,
+          "h": 44,
+          "right": 364,
+          "bottom": 371.4140625
+        },
+        {
+          "id": "zoom-out",
+          "x": 320,
+          "y": 262.4140625,
+          "w": 44,
+          "h": 44,
+          "right": 364,
+          "bottom": 306.4140625
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 320,
+          "y": 376.4140625,
+          "w": 44,
+          "h": 44,
+          "right": 364,
+          "bottom": 420.4140625
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftHold · steady your breathingQ SCOPESpace FIREF OVERVIEWScroll — zoom"
+    },
+    {
+      "name": "touch-390x844-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        194.99609375,
+        421.99609375
+      ],
+      "expected": [
+        195,
+        422
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        195,
+        422
+      ]
+    },
+    {
+      "name": "touch-390x844-reflex-ray-center",
+      "passed": true,
+      "selector": "#reticle.red-dot i",
+      "point": [
+        195,
+        422
+      ],
+      "expected": [
+        195,
+        422
+      ],
+      "delta": [
+        0,
+        0
+      ],
+      "lensCenter": null
+    },
+    {
+      "name": "touch-768x1024",
+      "passed": true,
+      "viewport": [
+        768,
+        1024
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 30,
+          "y": 864,
+          "w": 90,
+          "h": 90,
+          "right": 120,
+          "bottom": 954
+        },
+        {
+          "id": "fire",
+          "x": 633,
+          "y": 849,
+          "w": 105,
+          "h": 105,
+          "right": 738,
+          "bottom": 954
+        },
+        {
+          "id": "aim",
+          "x": 673,
+          "y": 774,
+          "w": 65,
+          "h": 65,
+          "right": 738,
+          "bottom": 839
+        },
+        {
+          "id": "pause",
+          "x": 699,
+          "y": 25,
+          "w": 44,
+          "h": 44,
+          "right": 743,
+          "bottom": 69
+        },
+        {
+          "id": "cover-action",
+          "x": 240,
+          "y": 793,
+          "w": 55,
+          "h": 51,
+          "right": 295,
+          "bottom": 844
+        },
+        {
+          "id": "reload-action",
+          "x": 303,
+          "y": 793,
+          "w": 55,
+          "h": 51,
+          "right": 358,
+          "bottom": 844
+        },
+        {
+          "id": "lure-action",
+          "x": 366,
+          "y": 793,
+          "w": 55,
+          "h": 51,
+          "right": 421,
+          "bottom": 844
+        },
+        {
+          "id": "zoom-in",
+          "x": 681,
+          "y": 404.8125,
+          "w": 44,
+          "h": 44,
+          "right": 725,
+          "bottom": 448.8125
+        },
+        {
+          "id": "zoom-out",
+          "x": 681,
+          "y": 339.8125,
+          "w": 44,
+          "h": 44,
+          "right": 725,
+          "bottom": 383.8125
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 681,
+          "y": 453.8125,
+          "w": 44,
+          "h": 44,
+          "right": 725,
+          "bottom": 497.8125
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftHold · steady your breathingQ SCOPESpace FIREF OVERVIEWScroll — zoom"
+    },
+    {
+      "name": "touch-768x1024-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        383.99609375,
+        511.99609375
+      ],
+      "expected": [
+        384,
+        512
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        384,
+        512
+      ]
+    },
+    {
+      "name": "touch-768x1024-reflex-ray-center",
+      "passed": true,
+      "selector": "#reticle.red-dot i",
+      "point": [
+        384,
+        512
+      ],
+      "expected": [
+        384,
+        512
+      ],
+      "delta": [
+        0,
+        0
+      ],
+      "lensCenter": null
+    },
+    {
+      "name": "touch-1024x768",
+      "passed": true,
+      "viewport": [
+        1024,
+        768
+      ],
+      "controls": [
+        {
+          "id": "breath",
+          "x": 31,
+          "y": 635,
+          "w": 78,
+          "h": 78,
+          "right": 109,
+          "bottom": 713
+        },
+        {
+          "id": "fire",
+          "x": 897,
+          "y": 616,
+          "w": 99,
+          "h": 99,
+          "right": 996,
+          "bottom": 715
+        },
+        {
+          "id": "aim",
+          "x": 936,
+          "y": 530,
+          "w": 58,
+          "h": 58,
+          "right": 994,
+          "bottom": 588
+        },
+        {
+          "id": "pause",
+          "x": 952,
+          "y": 22,
+          "w": 44,
+          "h": 44,
+          "right": 996,
+          "bottom": 66
+        },
+        {
+          "id": "cover-action",
+          "x": 120,
+          "y": 662,
+          "w": 51,
+          "h": 51,
+          "right": 171,
+          "bottom": 713
+        },
+        {
+          "id": "reload-action",
+          "x": 179,
+          "y": 662,
+          "w": 51,
+          "h": 51,
+          "right": 230,
+          "bottom": 713
+        },
+        {
+          "id": "lure-action",
+          "x": 238,
+          "y": 662,
+          "w": 51,
+          "h": 51,
+          "right": 289,
+          "bottom": 713
+        },
+        {
+          "id": "zoom-in",
+          "x": 782.515625,
+          "y": 341.5,
+          "w": 44,
+          "h": 44,
+          "right": 826.515625,
+          "bottom": 385.5
+        },
+        {
+          "id": "zoom-out",
+          "x": 782.515625,
+          "y": 269,
+          "w": 44,
+          "h": 44,
+          "right": 826.515625,
+          "bottom": 313
+        },
+        {
+          "id": "scope-eye-toggle",
+          "x": 782.515625,
+          "y": 393.5,
+          "w": 44,
+          "h": 44,
+          "right": 826.515625,
+          "bottom": 437.5
+        }
+      ],
+      "overlaps": [],
+      "bodyOverflow": false,
+      "missing": [],
+      "hint": "⇧ ShiftHold · steady your breathingQ SCOPESpace FIREF OVERVIEWScroll — zoom"
+    },
+    {
+      "name": "touch-1024x768-optical-ray-center",
+      "passed": true,
+      "selector": "#scope-housing .crosshair em",
+      "point": [
+        511.99609375,
+        383.99609375
+      ],
+      "expected": [
+        512,
+        384
+      ],
+      "delta": [
+        -0.00390625,
+        -0.00390625
+      ],
+      "lensCenter": [
+        512,
+        384
+      ]
+    },
+    {
+      "name": "touch-1024x768-reflex-ray-center",
+      "passed": true,
+      "selector": "#reticle.red-dot i",
+      "point": [
+        512,
+        384
+      ],
+      "expected": [
+        512,
+        384
+      ],
+      "delta": [
+        0,
+        0
+      ],
+      "lensCenter": null
+    }
+  ],
+  "screenshots": [
+    "/private/tmp/qura-v051-ui-qa/home-ru.png",
+    "/private/tmp/qura-v051-ui-qa/level1-dot.png",
+    "/private/tmp/qura-v051-ui-qa/level9-minimum-zoom-presets.png",
+    "/private/tmp/qura-v051-ui-qa/paintball-icons-closed-eye.png",
+    "/private/tmp/qura-v051-ui-qa/touch-776x342.png",
+    "/private/tmp/qura-v051-ui-qa/touch-844x390.png",
+    "/private/tmp/qura-v051-ui-qa/touch-390x844.png",
+    "/private/tmp/qura-v051-ui-qa/touch-768x1024.png",
+    "/private/tmp/qura-v051-ui-qa/touch-1024x768.png"
+  ],
+  "limitations": [
+    "Chrome desktop plus emulated touch viewport; not physical-device certification."
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-31T07:13:27.634Z"
+}

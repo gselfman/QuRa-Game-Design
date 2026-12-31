@@ -1,0 +1,592 @@
+{
+  "base": "http://127.0.0.1:5201/?qa=1",
+  "startedAt": "2026-12-31T07:03:59.664Z",
+  "errors": [],
+  "families": [
+    {
+      "level": 1,
+      "family": "airgun",
+      "meshes": 10,
+      "materials": [
+        {
+          "name": "Satin stainless details",
+          "kind": "satin-steel",
+          "roughness": 0.35,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.32,
+          "clearCoat": 0
+        },
+        {
+          "name": "Graphite | brushed sporting metal",
+          "kind": "blued-steel",
+          "roughness": 0.43,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Soft matte contact pads",
+          "kind": "rubber",
+          "roughness": 0.94,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0
+        },
+        {
+          "name": "Walnut edge grain",
+          "kind": "walnut",
+          "roughness": 0.56,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.09
+        },
+        {
+          "name": "Warm brass",
+          "kind": "brass",
+          "roughness": 0.37,
+          "metallic": 0.88,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Warm walnut",
+          "kind": "walnut",
+          "roughness": 0.56,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.09
+        }
+      ],
+      "finish": {
+        "version": "surface-0.5.1",
+        "families": 6,
+        "materials": 38,
+        "textures": 9,
+        "mapResolution": 256,
+        "extraMeshes": 0,
+        "extraRenderPasses": 0,
+        "kinds": {
+          "satin-steel": 7,
+          "blued-steel": 6,
+          "rubber": 6,
+          "walnut": 5,
+          "brass": 7,
+          "optical-glass": 5,
+          "paint": 2
+        }
+      }
+    },
+    {
+      "level": 3,
+      "family": "sport",
+      "meshes": 12,
+      "materials": [
+        {
+          "name": "Satin stainless details",
+          "kind": "satin-steel",
+          "roughness": 0.35,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.32,
+          "clearCoat": 0
+        },
+        {
+          "name": "Graphite | brushed sporting metal",
+          "kind": "blued-steel",
+          "roughness": 0.43,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Blue coated optical glass",
+          "kind": "optical-glass",
+          "roughness": 0.065,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.9
+        },
+        {
+          "name": "Soft matte contact pads",
+          "kind": "rubber",
+          "roughness": 0.94,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0
+        },
+        {
+          "name": "Walnut edge grain",
+          "kind": "walnut",
+          "roughness": 0.56,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.09
+        },
+        {
+          "name": "Warm brass",
+          "kind": "brass",
+          "roughness": 0.37,
+          "metallic": 0.88,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Warm walnut",
+          "kind": "walnut",
+          "roughness": 0.56,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.09
+        }
+      ],
+      "finish": {
+        "version": "surface-0.5.1",
+        "families": 6,
+        "materials": 38,
+        "textures": 9,
+        "mapResolution": 256,
+        "extraMeshes": 0,
+        "extraRenderPasses": 0,
+        "kinds": {
+          "satin-steel": 7,
+          "blued-steel": 6,
+          "rubber": 6,
+          "walnut": 5,
+          "brass": 7,
+          "optical-glass": 5,
+          "paint": 2
+        }
+      }
+    },
+    {
+      "level": 5,
+      "family": "sniper",
+      "meshes": 11,
+      "materials": [
+        {
+          "name": "Satin stainless details",
+          "kind": "satin-steel",
+          "roughness": 0.35,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.32,
+          "clearCoat": 0
+        },
+        {
+          "name": "Graphite | brushed sporting metal",
+          "kind": "blued-steel",
+          "roughness": 0.43,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Blue coated optical glass",
+          "kind": "optical-glass",
+          "roughness": 0.065,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.9
+        },
+        {
+          "name": "Olive enamel",
+          "kind": "paint",
+          "roughness": 0.66,
+          "metallic": 0.1,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0
+        },
+        {
+          "name": "Soft matte contact pads",
+          "kind": "rubber",
+          "roughness": 0.94,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0
+        },
+        {
+          "name": "Warm brass",
+          "kind": "brass",
+          "roughness": 0.37,
+          "metallic": 0.88,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        }
+      ],
+      "finish": {
+        "version": "surface-0.5.1",
+        "families": 6,
+        "materials": 38,
+        "textures": 9,
+        "mapResolution": 256,
+        "extraMeshes": 0,
+        "extraRenderPasses": 0,
+        "kinds": {
+          "satin-steel": 7,
+          "blued-steel": 6,
+          "rubber": 6,
+          "walnut": 5,
+          "brass": 7,
+          "optical-glass": 5,
+          "paint": 2
+        }
+      }
+    },
+    {
+      "level": 7,
+      "family": "precision",
+      "meshes": 12,
+      "materials": [
+        {
+          "name": "Satin stainless details",
+          "kind": "satin-steel",
+          "roughness": 0.35,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.32,
+          "clearCoat": 0
+        },
+        {
+          "name": "Graphite | brushed sporting metal",
+          "kind": "blued-steel",
+          "roughness": 0.43,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Blue coated optical glass",
+          "kind": "optical-glass",
+          "roughness": 0.065,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.9
+        },
+        {
+          "name": "Bronze optic",
+          "kind": "brass",
+          "roughness": 0.37,
+          "metallic": 0.88,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Soft matte contact pads",
+          "kind": "rubber",
+          "roughness": 0.94,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0
+        },
+        {
+          "name": "Warm brass",
+          "kind": "brass",
+          "roughness": 0.37,
+          "metallic": 0.88,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Warm walnut",
+          "kind": "walnut",
+          "roughness": 0.56,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.09
+        }
+      ],
+      "finish": {
+        "version": "surface-0.5.1",
+        "families": 6,
+        "materials": 38,
+        "textures": 9,
+        "mapResolution": 256,
+        "extraMeshes": 0,
+        "extraRenderPasses": 0,
+        "kinds": {
+          "satin-steel": 7,
+          "blued-steel": 6,
+          "rubber": 6,
+          "walnut": 5,
+          "brass": 7,
+          "optical-glass": 5,
+          "paint": 2
+        }
+      }
+    },
+    {
+      "level": 9,
+      "family": "final",
+      "meshes": 11,
+      "materials": [
+        {
+          "name": "Satin stainless details",
+          "kind": "satin-steel",
+          "roughness": 0.35,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.32,
+          "clearCoat": 0
+        },
+        {
+          "name": "Graphite | brushed sporting metal",
+          "kind": "blued-steel",
+          "roughness": 0.43,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Blue coated optical glass",
+          "kind": "optical-glass",
+          "roughness": 0.065,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.9
+        },
+        {
+          "name": "Desert sand enamel",
+          "kind": "paint",
+          "roughness": 0.66,
+          "metallic": 0.1,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0
+        },
+        {
+          "name": "Soft matte contact pads",
+          "kind": "rubber",
+          "roughness": 0.94,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0
+        },
+        {
+          "name": "Warm brass",
+          "kind": "brass",
+          "roughness": 0.37,
+          "metallic": 0.88,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        }
+      ],
+      "finish": {
+        "version": "surface-0.5.1",
+        "families": 6,
+        "materials": 38,
+        "textures": 9,
+        "mapResolution": 256,
+        "extraMeshes": 0,
+        "extraRenderPasses": 0,
+        "kinds": {
+          "satin-steel": 7,
+          "blued-steel": 6,
+          "rubber": 6,
+          "walnut": 5,
+          "brass": 7,
+          "optical-glass": 5,
+          "paint": 2
+        }
+      }
+    },
+    {
+      "level": 11,
+      "family": "paintball",
+      "meshes": 11,
+      "materials": [
+        {
+          "name": "Satin stainless details",
+          "kind": "satin-steel",
+          "roughness": 0.35,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.32,
+          "clearCoat": 0
+        },
+        {
+          "name": "Soft matte contact pads",
+          "kind": "rubber",
+          "roughness": 0.94,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0
+        },
+        {
+          "name": "Blue coated optical glass",
+          "kind": "optical-glass",
+          "roughness": 0.065,
+          "metallic": 0,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 1,
+          "clearCoat": 0.9
+        },
+        {
+          "name": "Graphite | brushed sporting metal",
+          "kind": "blued-steel",
+          "roughness": 0.43,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        },
+        {
+          "name": "Q-PB satin jade ceramic",
+          "kind": "satin-steel",
+          "roughness": 0.35,
+          "metallic": 0.96,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.32,
+          "clearCoat": 0
+        },
+        {
+          "name": "Warm brass",
+          "kind": "brass",
+          "roughness": 0.37,
+          "metallic": 0.88,
+          "bumpReady": true,
+          "ormReady": true,
+          "anisotropy": 0.18,
+          "clearCoat": 0
+        }
+      ],
+      "finish": {
+        "version": "surface-0.5.1",
+        "families": 6,
+        "materials": 38,
+        "textures": 9,
+        "mapResolution": 256,
+        "extraMeshes": 0,
+        "extraRenderPasses": 0,
+        "kinds": {
+          "satin-steel": 7,
+          "blued-steel": 6,
+          "rubber": 6,
+          "walnut": 5,
+          "brass": 7,
+          "optical-glass": 5,
+          "paint": 2
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Original decorative 3D game props, not factory CAD or a firearms simulation.",
+    "Browser render/compile/texture and geometry checks; visual acceptance remains subjective."
+  ],
+  "apply": {
+    "before": {
+      "meshes": 67,
+      "vertices": 107867,
+      "textures": 3
+    },
+    "after": {
+      "meshes": 67,
+      "vertices": 107867,
+      "textures": 12
+    },
+    "first": {
+      "version": "surface-0.5.1",
+      "families": 6,
+      "materials": 38,
+      "textures": 9,
+      "mapResolution": 256,
+      "extraMeshes": 0,
+      "extraRenderPasses": 0,
+      "kinds": {
+        "satin-steel": 7,
+        "blued-steel": 6,
+        "rubber": 6,
+        "walnut": 5,
+        "brass": 7,
+        "optical-glass": 5,
+        "paint": 2
+      }
+    },
+    "second": {
+      "version": "surface-0.5.1",
+      "families": 6,
+      "materials": 38,
+      "textures": 9,
+      "mapResolution": 256,
+      "extraMeshes": 0,
+      "extraRenderPasses": 0,
+      "kinds": {
+        "satin-steel": 7,
+        "blued-steel": 6,
+        "rubber": 6,
+        "walnut": 5,
+        "brass": 7,
+        "optical-glass": 5,
+        "paint": 2
+      }
+    },
+    "idempotent": true
+  },
+  "passed": true,
+  "finishedAt": "2026-12-31T07:04:07.996Z"
+}

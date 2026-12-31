@@ -2,6 +2,7 @@ import { henMotion, groundMotions } from "./hen-motion.mjs";
 import { balloonMotion } from "./balloon-motion.mjs";
 import { shotReward, maxScore } from "./rewards.mjs";
 import { cashForHit, randomSeeded } from "./economy.mjs";
+import { shotPointAt, shotDebrief } from "./bullet-flight.mjs";
 export { maxScore } from "./rewards.mjs";
 export const CAST = [
   {
@@ -115,6 +116,7 @@ export class GameCore {
     this.cashEarned = 0;
     this.stageCount = 0;
     this.playerHealth = 3;
+    this.lensShieldUntil = 0;
     this.covered = false;
     this.incoming = [];
     this.reloadRemaining = 0;
@@ -161,6 +163,7 @@ export class GameCore {
     this.abilityClock = 0;
     this.abilityIndex = 0;
     this.lastResult = null;
+    this.lastShot = null;
   }
   emit(type, data = {}) {
     this.onEvent({ type, ...data });
@@ -199,6 +202,7 @@ export class GameCore {
     this.steadyHits = 0;
     this.stageCount = 0;
     this.playerHealth = 3;
+    this.lensShieldUntil = 0;
     this.covered = false;
     this.incoming = [];
     this.reloadRemaining = 0;
@@ -247,6 +251,7 @@ export class GameCore {
     this.transition = 0;
     this.paused = false;
     this.lastResult = null;
+    this.lastShot = null;
     this.state = "playing";
     this.abilityClock = 0;
     this.sensory = "none";
@@ -663,18 +668,7 @@ export class GameCore {
       const s = this.shot;
       s.time = Math.min(s.duration, s.time + dt);
       const f = s.time / s.duration;
-      s.point = {
-        x:
-          s.origin.x +
-          s.direction.x * s.travel * f +
-          (s.wind + s.field) * f * f,
-        y:
-          s.origin.y +
-          s.direction.y * s.travel * f +
-          s.zeroDrop * f -
-          s.drop * f * f,
-        z: s.origin.z + s.direction.z * s.travel * f,
-      };
+      s.point = shotPointAt(s, f);
       s.path.push({ ...s.point });
       if (s.path.length > 80) s.path.shift();
       if (s.time >= s.duration) {
@@ -684,6 +678,10 @@ export class GameCore {
           this.level.targetDiameterM,
           this.time,
         );
+        s.result = result;
+        s.debrief = shotDebrief(s.point, this.targets, result);
+        s.resolved = true;
+        this.lastShot = s;
         this.shot = null;
         this.resolve({ ...result, steady: s.steady });
       }
@@ -749,6 +747,9 @@ export class GameCore {
       t.lastVolley !== lap
     ) {
       t.lastVolley = lap;
+      // The first normal encounter offers an observation/first-shot window.
+      // Expert retains the immediate multi-angle pressure of the old duel.
+      if (this.difficulty !== "expert" && this.time < 8) return;
       const probability = this.enemyAttackProbability;
       if (
         probability < 1 &&
@@ -801,8 +802,13 @@ export class GameCore {
           } else {
             this.playerHealth = Math.max(0, this.playerHealth - 1);
             this.stress = Math.min(1, this.stress + 0.25);
-            this.water = Math.min(1, this.water + 0.5);
-            this.emit("player-hit", { health: this.playerHealth });
+            const lensRoll = randomSeeded(`qura-lens:${this.detectionSeed}:${shot.id}`)();
+            const lensHit = this.difficulty === "expert" || (this.time >= this.lensShieldUntil && lensRoll < 0.5);
+            if (lensHit) {
+              this.water = this.difficulty === "expert" ? Math.min(1, this.water + 0.5) : Math.min(0.42, this.water + 0.34);
+              if (this.difficulty !== "expert") this.lensShieldUntil = this.time + 5;
+            }
+            this.emit("player-hit", { health: this.playerHealth, lensHit });
             if (this.playerHealth <= 0) this.lose("paintball");
           }
         } else this.emit("paint-dodge");

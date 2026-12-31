@@ -1,0 +1,88 @@
+{
+  "generatedAtUtc": "2026-12-31T07:26:43.165378+00:00",
+  "version": "0.5.1",
+  "versionCode": 501,
+  "applicationId": "com.qura.sniper",
+  "snapshotJs": "assets/index-BzddHEsM.js",
+  "snapshotSha256": "3bb306d70fcde4e1116b22efa15a7ebc912758a16a90bd8f8ede80804f3d8828",
+  "snapshotManifestSha256": "48a644cc4aa9c9ce80d3894f35e9edf172440dad5ac5e6e265ea3ca9035f3ef7",
+  "snapshotManifestAlgorithm": "sha256 compact JSON sorted array of file,sha256,bytes",
+  "candidateFiles": 218,
+  "candidateBytes": 73192230,
+  "targetSdk": 36,
+  "compileSdk": 36,
+  "minSdk": 24,
+  "orientation": "fullSensor",
+  "capacitor": "8.7.2",
+  "java": "OpenJDK 21.0.2 ARM64",
+  "gradle": "8.14.3",
+  "agp": "8.13.0",
+  "build": "SUCCESSFUL",
+  "buildMode": "offline dependency cache; isolated Android project and node_modules; final2 web snapshot; clean debug packaging",
+  "androidEmulatorTested": false,
+  "physicalDeviceTested": false,
+  "nativeRuntime": "Not run for this0.5.1 APK. Prior0.5.0 emulator evidence remains historical and is not reused as a new execution.",
+  "releaseBundleSigning": "verified unsigned; production key not used",
+  "artifacts": {
+    "apk": {
+      "file": "QuRa-Sniper-v0.5.1-debug.apk",
+      "bytes": 67067176,
+      "sha256": "c77c0d3c359522cc6bf6ed9dcadcce8e6f6c5586d4fe237220722e5a15dfd504",
+      "zipIntegrity": "passed",
+      "bundledCandidateFiles": 218,
+      "exactPayloadMatch": true,
+      "publicExtras": [
+        "cordova.js",
+        "cordova_plugins.js",
+        "native-build-info.json"
+      ],
+      "nativeBuildInfo": {
+        "version": "0.5.1",
+        "packagedAt": "2026-12-31T07:24:18.165Z",
+        "mode": "offline-prototype",
+        "accountRewards": false
+      },
+      "safeAreaGuardDex": [
+        "classes4.dex"
+      ]
+    },
+    "aab": {
+      "file": "QuRa-Sniper-v0.5.1-unsigned.aab",
+      "bytes": 64003487,
+      "sha256": "2e80ba617266ea213b29d92fc78d2d96f9a33385e4f2659c55a9acf445e7d463",
+      "zipIntegrity": "passed",
+      "bundledCandidateFiles": 218,
+      "exactPayloadMatch": true,
+      "publicExtras": [
+        "cordova.js",
+        "cordova_plugins.js",
+        "native-build-info.json"
+      ],
+      "nativeBuildInfo": {
+        "version": "0.5.1",
+        "packagedAt": "2026-12-31T07:24:18.165Z",
+        "mode": "offline-prototype",
+        "accountRewards": false
+      },
+      "safeAreaGuardDex": []
+    }
+  },
+  "apkSignature": "Verified v2 with disposable QuRa Prototype Debug certificate; no production key",
+  "safeAreaGuard": {
+    "isolatedChecks": 7,
+    "sdkPatchAlreadyApplied": true,
+    "compiledDexGuardPresent": true
+  },
+  "finalBuild": {
+    "seconds": 49,
+    "executedTasks": 65,
+    "upToDateTasks": 146
+  },
+  "debugRepack": {
+    "seconds": 18,
+    "executedTasks": 1,
+    "upToDateTasks": 93,
+    "reason": "Removed incremental APK free space; no code or web payload changes",
+    "bytesRemoved": 1862212
+  }
+}

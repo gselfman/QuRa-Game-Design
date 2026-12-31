@@ -1,0 +1,10 @@
+{
+  "directory": "/private/tmp/qura-v051-final2-yandex-dist",
+  "files": 218,
+  "uncompressedBytes": 73192276,
+  "uncompressedMiB": 69.8,
+  "yandexArchiveBudgetBytes": 100000000,
+  "passed": true,
+  "failures": [],
+  "platformModerationTested": false
+}

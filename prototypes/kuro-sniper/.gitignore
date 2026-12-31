@@ -25,3 +25,5 @@ release-native/**/xcuserdata/
 .env
 .env.*
 !.env.example
+
+/node_modules

@@ -1,0 +1,201 @@
+{
+  "url": "http://127.0.0.1:5193/?qa=1",
+  "levels": [
+    {
+      "level": 1,
+      "theme": "theme-01",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 1,
+      "nature": true
+    },
+    {
+      "level": 2,
+      "theme": "theme-02",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 2,
+      "nature": true
+    },
+    {
+      "level": 3,
+      "theme": "theme-03",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 3,
+      "nature": true
+    },
+    {
+      "level": 4,
+      "theme": "theme-04",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 3,
+      "nature": true
+    },
+    {
+      "level": 5,
+      "theme": "theme-05",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 3,
+      "nature": true
+    },
+    {
+      "level": 6,
+      "theme": "theme-06",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 3,
+      "nature": true
+    },
+    {
+      "level": 7,
+      "theme": "theme-07",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 3,
+      "nature": true
+    },
+    {
+      "level": 8,
+      "theme": "theme-08",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 3,
+      "nature": true
+    },
+    {
+      "level": 9,
+      "theme": "theme-09",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 3,
+      "nature": true
+    },
+    {
+      "level": 10,
+      "theme": "theme-10",
+      "seconds": 17.650022675736963,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 3,
+      "nature": true
+    },
+    {
+      "level": 11,
+      "theme": "theme-paintball",
+      "seconds": 35.65002267573696,
+      "loop": true,
+      "playing": true,
+      "context": "running",
+      "physiology": {
+        "pulse": 72,
+        "holding": false,
+        "breath": 100,
+        "active": true
+      },
+      "failures": [],
+      "decodedThemes": 3,
+      "nature": true
+    }
+  ],
+  "errors": [],
+  "subjectiveListening": false,
+  "syntheticProfile": true,
+  "pause": {
+    "running": false,
+    "active": 0,
+    "physiology": false
+  },
+  "passed": true
+}

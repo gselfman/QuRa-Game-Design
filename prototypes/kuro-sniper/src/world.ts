@@ -42,6 +42,8 @@ import {
   buildForestArena,
 } from "./location-details";
 import { WEAPON_SOUNDS } from "./audio";
+import { shotPointAt, flightPresentationSeconds } from "./bullet-flight.mjs";
+import { applyWeaponFinish } from "./weapon-finish";
 
 type Actor = {
   root: TransformNode;
@@ -109,6 +111,7 @@ export class World {
   menu = true;
   elapsed = 0;
   bullet: Mesh;
+  paintCapsule: Mesh;
   levelMaterials: any[] = [];
   buildingEnvironment = false;
   onFrame: ((dt: number) => void) | null = null;
@@ -138,6 +141,10 @@ export class World {
   private replay: any = null;
   private trail: any = null;
   private paintProjectiles = new Map<string, Mesh>();
+  private flightGun: TransformNode | null = null;
+  private flightGunParts: { mesh: Mesh; source: Mesh }[] = [];
+  private flightMarkers: Mesh[] = [];
+  private flightMuzzle: Mesh | null = null;
   get cinematic() {
     return !!this.replay;
   }
@@ -295,13 +302,24 @@ export class World {
     );
     key.intensity = 2.2;
     key.diffuse = C("#ffe2ae");
-    this.bullet = MeshBuilder.CreateSphere(
-      "capsule",
-      { diameter: 0.025, segments: 6 },
+    this.bullet = MeshBuilder.CreateLathe(
+      "spinning-copper-projectile",
+      { shape: [new Vector3(0, -0.027, 0), new Vector3(0.009, -0.027, 0), new Vector3(0.009, 0.009, 0), new Vector3(0.007, 0.022, 0), new Vector3(0.003, 0.031, 0), new Vector3(0, 0.034, 0)], tessellation: 24, cap: Mesh.CAP_ALL },
       this.scene,
     );
-    this.bullet.material = this.mat("capsule", "#ffd785", 0.15, 0.4);
+    this.bullet.material = this.mat("projectile-copper-jacket", "#b47a48", 0.86, 0.27);
+    const seam = MeshBuilder.CreateTorus("projectile-rifling-band", { diameter: 0.0182, thickness: 0.0007, tessellation: 24 }, this.scene);
+    seam.parent = this.bullet;
+    seam.position.y = -0.013;
+    seam.material = this.mat("projectile-machining-band", "#6e472b", 0.8, 0.38);
+    const spinMark = MeshBuilder.CreateBox("projectile-jacket-witness", {width:0.0012,height:0.021,depth:0.0004}, this.scene);
+    spinMark.parent = this.bullet;
+    spinMark.position.set(0, -0.002, -0.009);
+    spinMark.material = seam.material;
     this.bullet.setEnabled(false);
+    this.paintCapsule = MeshBuilder.CreateSphere("paintball-flight-capsule", {diameter:0.022,segments:24},this.scene);
+    this.paintCapsule.material=this.mat("paintball-flight-shell","#d9b543",0,0.28);
+    this.paintCapsule.setEnabled(false);
     this.engine.onContextRestoredObservable.add(() => {
       this.scopeStatus.contextRestores++;
       this.replaceScopeTarget(this.scope.getSize().width);
@@ -667,6 +685,7 @@ export class World {
       ),
     );
 
+    applyWeaponFinish(this.weaponScene, this.guns);
     this.applyCosmetic(this.cosmeticFinish);
     await Promise.all(
       this.weaponScene.meshes
@@ -677,7 +696,7 @@ export class World {
     this.engine.runRenderLoop(() => {
       if (document.hidden || this.glContext.isContextLost()) return;
       const dt = Math.min(this.engine.getDeltaTime() / 1000, 0.05);
-      this.onFrame?.(this.cinematic ? 0 : dt);
+      this.onFrame?.(this.cinematicDelta(dt));
       this.render(dt);
     });
   }
@@ -691,7 +710,7 @@ export class World {
     this.menu = menu;
     this.yaw = 0;
     this.pitch = Math.atan2(0.88 - 1.5, level.distanceM);
-    this.magnification = loadout.maxMagnification;
+    this.magnification = loadout.optic === "reflex" ? 1 : Math.min(2, loadout.maxMagnification);
     this.displayMagnification = this.magnification;
     this.recoil = 0;
     this.ads = 0;
@@ -1933,16 +1952,23 @@ export class World {
   setAds(value: boolean) {
     this.cancelBulletCam();
     this.clampAim();
+    if (value && !this.ads) this.resetZoomForADS();
     this.ads = value ? 1 : 0;
     if (value) this.displayMagnification = this.magnification;
     this.resize();
+  }
+  get minZoom() { return this.core?.loadout?.optic === "reflex" ? 1 : Math.min(2, this.core?.loadout?.maxMagnification ?? 2); }
+  get maxZoom() { return this.core?.loadout?.maxMagnification ?? 1; }
+  resetZoomForADS() {
+    this.magnification = this.minZoom;
+    this.displayMagnification = this.minZoom;
   }
   setZoom(value: number) {
     const loadout = this.core?.loadout;
     if (!loadout) return;
     this.magnification = clamp(
       value,
-      loadout.defaultMagnification ?? 1,
+      this.minZoom,
       loadout.maxMagnification,
     );
   }
@@ -1965,96 +1991,189 @@ export class World {
     this.replay = null;
     this.trail?.dispose();
     this.trail = null;
+    this.bullet?.setEnabled(false);
+    this.paintCapsule?.setEnabled(false);
+    this.flightGun?.setEnabled(false);
+    this.flightMuzzle?.setEnabled(false);
+    for (const mesh of this.flightMarkers) mesh.dispose();
+    this.flightMarkers = [];
     if (this.scene) this.scene.activeCamera = this.camera;
   }
-  private rememberShot() {
-    const shot = this.core.shot;
-    if (shot) {
-      this.bulletRecord = shot;
-      return;
-    }
-    if (!this.bulletRecord) return;
-    const record = this.bulletRecord;
-    this.bulletRecord = null;
-    if (
-      !this.bulletFollowEnabled ||
-      this.menu ||
-      !this.ads ||
-      this.level.distanceM < 50 ||
-      this.core.training
-    )
-      return;
-    const raw = [record.origin, ...(record.path ?? []), record.point],
-      points: Vector3[] = [];
-    for (const p of raw)
-      if (
-        p &&
-        Number.isFinite(p.x) &&
-        Number.isFinite(p.y) &&
-        Number.isFinite(p.z)
-      ) {
-        const v = new Vector3(p.x, p.y, p.z);
-        if (
-          !points.length ||
-          Vector3.DistanceSquared(points[points.length - 1], v) > 0.00001
-        )
-          points.push(v);
-      }
-    if (points.length < 2) return;
-    this.replay = {
-      points,
-      age: 0,
-      duration: 1.15,
-      impact: false,
-      targetId:
-        this.core.lastResult?.kind === "target"
-          ? this.core.lastResult.targetId
-          : null,
+  get flightTelemetry() {
+    const r = this.replay;
+    if (!r) return null;
+    const f = Math.min(1, r.shot.time / r.shot.duration), d = r.shot.debrief;
+    return {
+      phase: !r.shot.resolved ? (r.age < 0.32 ? "muzzle" : "flight") : r.shot.result?.kind === "miss" ? "miss" : "impact",
+      progress: f, distanceM: Math.max(0, r.shot.point.z - r.shot.origin.z),
+      outcome: r.shot.result?.kind ?? null,
+      offsetX: d?.offsetX ?? null, offsetY: d?.offsetY ?? null,
+      correctionX: d?.correctionX ?? null, correctionY: d?.correctionY ?? null, gapM: d?.gapM ?? null,
     };
-    this.onReaction?.("bullet-flight");
+  }
+  private cinematicDelta(dt: number) {
+    const r = this.replay;
+    if (!r) return dt;
+    if (this.core.paused || r.shot.resolved) return 0;
+    return dt * r.shot.duration / r.duration;
+  }
+  private rememberShot() {
+    const r = this.replay;
+    if (!r) return;
+    if (!this.core.shot && !r.shot.resolved) { this.cancelBulletCam(); return; }
+    if (r.shot.resolved && !r.resolved) {
+      r.resolved = true;
+      r.targetId = r.shot.result?.kind === "target" ? r.shot.result.targetId : null;
+      r.resultAge = 0;
+      this.makeFlightMarkers(r.shot);
+    }
+  }
+  private makeFlightGun(shot: any) {
+    if (!this.gun) return;
+    if (this.flightGun?.metadata?.family !== this.weaponProfile) {
+      this.flightGun?.dispose(false, false);
+      this.flightGun = new TransformNode("muzzle-camera-real-weapon", this.scene);
+      this.flightGun.metadata = {family: this.weaponProfile};
+      this.flightGunParts = [];
+      let frontZ = -Infinity, frontPoints: Vector3[] = [];
+      this.gun.computeWorldMatrix(true);
+      const inv = Matrix.Invert(this.gun.getWorldMatrix());
+      for (const source of this.gun.getChildMeshes()) {
+        if (!(source instanceof Mesh) || !source.geometry || !source.isEnabled()) continue;
+        source.computeWorldMatrix(true);
+        const mesh = new Mesh("flight-" + source.name, this.scene);
+        const data = VertexData.ExtractFromMesh(source);
+        data.transform(source.getWorldMatrix().multiply(inv));
+        const vertices = data.positions;
+        if (vertices) for (let i=0;i<vertices.length;i+=3) {
+          const z=vertices[i+2];
+          if (z>frontZ+0.001) {frontZ=z;frontPoints=[];}
+          if (Math.abs(z-frontZ)<=0.001) frontPoints.push(new Vector3(vertices[i],vertices[i+1],z));
+        }
+        data.applyToMesh(mesh);
+        mesh.parent = this.flightGun;
+        mesh.isPickable = false;
+        const original = source.material as PBRMaterial;
+        if (original instanceof PBRMaterial) {
+          const name = "flight-physical-" + original.uniqueId;
+          let material = this.scene.getMaterialByName(name) as PBRMaterial;
+          if (!material) {
+            material = new PBRMaterial(name, this.scene);
+            material.albedoColor = original.albedoColor.clone();
+            material.albedoTexture = original.albedoTexture;
+            material.bumpTexture = original.bumpTexture;
+            material.metallicTexture = original.metallicTexture;
+            material.useRoughnessFromMetallicTextureGreen = original.useRoughnessFromMetallicTextureGreen;
+            material.useMetallnessFromMetallicTextureBlue = original.useMetallnessFromMetallicTextureBlue;
+            material.useRoughnessFromMetallicTextureAlpha = original.useRoughnessFromMetallicTextureAlpha;
+            material.metallic = original.metallic;
+            material.roughness = original.roughness;
+            material.environmentIntensity = 0.85;
+          }
+          mesh.material = material;
+        }
+        this.flightGunParts.push({mesh,source});
+      }
+      if (frontPoints.length) {
+        const center = frontPoints.reduce((a,p)=>a.addInPlace(p),Vector3.Zero()).scale(1/frontPoints.length);
+        this.flightGun.metadata.localMuzzle = center;
+      }
+    }
+    const direction = new Vector3(shot.direction.x,shot.direction.y,shot.direction.z).normalize();
+    const rotation = Quaternion.FromUnitVectorsToRef(Vector3.Forward(),direction,new Quaternion());
+    this.flightGun!.rotationQuaternion = rotation;
+    this.flightGun!.scaling.setAll(0.7);
+    const local = this.flightGun!.metadata.localMuzzle ?? new Vector3(0,0.105, this.weaponProfile === "paintball" ? 0.56 : 0.78);
+    const rotationMatrix = Matrix.Identity(); rotation.toRotationMatrix(rotationMatrix);
+    const offset = Vector3.TransformNormal(local.scale(0.7), rotationMatrix);
+    this.flightGun!.position.set(shot.origin.x-offset.x,shot.origin.y-offset.y,shot.origin.z-offset.z);
+    this.flightGun!.setEnabled(true);
+    if (!this.flightMuzzle) {
+      this.flightMuzzle = MeshBuilder.CreateSphere("muzzle-pressure-puff", {diameter:0.065,segments:12}, this.scene);
+      const mat = new StandardMaterial("brief-muzzle-gas",this.scene);
+      mat.diffuseColor = C("#d2c9b9"); mat.emissiveColor = C("#29251d"); mat.alpha = 0.025;
+      this.flightMuzzle.material = mat; this.flightMuzzle.isPickable = false;
+    }
+    this.flightMuzzle.position.set(shot.origin.x,shot.origin.y,shot.origin.z);
+    this.flightMuzzle.setEnabled(true);
+  }
+  private makeFlightMarkers(shot: any) {
+    const p = shot.point, d = shot.debrief;
+    const color = shot.result?.kind === "target" ? C("#b9ebbd") : C("#edb568");
+    const radius = Math.max(0.045, Math.min(0.18,this.level.targetDiameterM * 0.15));
+    const mark = MeshBuilder.CreateTorus("actual-projectile-crossing", {diameter: radius*2, thickness:0.006,tessellation:40},this.scene);
+    mark.rotation.x = Math.PI/2;
+    mark.position.set(p.x,p.y,p.z-0.045);
+    const materialName="actual-crossing-marker-"+(shot.result?.kind === "target" ? "hit" : "miss");
+    let mat=this.scene.getMaterialByName(materialName) as StandardMaterial;
+    if(!mat){mat = new StandardMaterial(materialName,this.scene);mat.diffuseColor = color; mat.emissiveColor = color.scale(0.5); mat.disableLighting=true;}
+    mark.material=mat; mark.isPickable=false;
+    this.flightMarkers.push(mark);
+    if (shot.result?.kind === "miss" && d) {
+      const link = MeshBuilder.CreateLines("miss-offset-measure",{points:[new Vector3(d.targetX,d.targetY,p.z-0.06),new Vector3(p.x,p.y,p.z-0.06)]},this.scene);
+      link.color=color;link.alpha=0.75;link.isPickable=false;
+      this.flightMarkers.push(link);
+    }
   }
   private renderBulletCam(dt: number) {
     const r = this.replay;
     if (!r) return;
+    if (this.core.paused) { this.scene.activeCamera=this.cinematicCamera; return; }
     r.age += dt;
-    const progress = Math.min(1, r.age / r.duration),
-      f = Math.min(0.99999, progress / 0.85),
-      t = f * (r.points.length - 1),
-      index = Math.floor(t),
-      local = t - index;
-    const p = Vector3.Lerp(
-        r.points[index],
-        r.points[Math.min(index + 1, r.points.length - 1)],
-        local,
-      ),
-      next = r.points[Math.min(index + 1, r.points.length - 1)];
-    const direction = next.subtract(r.points[index]).normalize();
-    this.cinematicCamera.position.copyFrom(
-      p.subtract(direction.scale(0.72)).add(new Vector3(0.15, 0.13, 0)),
-    );
-    this.cinematicCamera.setTarget(p.add(direction.scale(0.4)));
-    this.bullet.setEnabled(true);
-    this.bullet.position.copyFrom(p);
-    this.bullet.scaling.setAll(this.level.mode === "paintball" ? 2.4 : 1.6);
-    const tail = Array.from({ length: 16 }, (_, i) =>
-      Vector3.Lerp(r.points[Math.max(0, index - 2)], p, i / 15),
-    );
+    if (r.resolved) r.resultAge += dt;
+    const fraction = Math.min(1, r.shot.time/r.shot.duration);
+    const extra = r.resolved && r.shot.result.kind === "miss" ? Math.min(1, r.resultAge/0.55) * Math.min(this.level.id<=2 ? 0.65 : 18, this.level.distanceM*0.08)/this.level.distanceM : 0;
+    const point = shotPointAt(r.shot,fraction+extra), forward = shotPointAt(r.shot,fraction+extra+0.001);
+    const p = new Vector3(point.x,Math.max(0.025,point.y),point.z);
+    const direction = new Vector3(forward.x-point.x,forward.y-point.y,forward.z-point.z).normalize();
+    const right = Vector3.Cross(Vector3.Up(),direction).normalize();
+    const launch = Math.min(1,r.age/0.35);
+    const cameraPos = p.subtract(direction.scale(0.30+launch*0.20)).add(right.scale(0.14+launch*0.04)).add(new Vector3(0,0.07+launch*0.02,0));
+    if (r.resolved) {
+      const d = r.shot.debrief, end = r.shot.point;
+      const center = d && r.shot.result.kind === "miss" ? new Vector3((end.x+d.targetX)/2,(end.y+d.targetY)/2,end.z) : new Vector3(end.x,end.y,end.z);
+      const span = d ? Math.min(5,d.gapM) : 0;
+      const diagnostic = center.subtract(direction.scale(1.35+span*1.35)).add(right.scale(0.4)).add(new Vector3(0,0.18,0));
+      const blend = Math.min(1,r.resultAge/0.45); const eased=blend*blend*(3-2*blend);
+      this.cinematicCamera.position.copyFrom(Vector3.Lerp(cameraPos,diagnostic,eased));
+      this.cinematicCamera.setTarget(Vector3.Lerp(p.add(direction.scale(0.3)),center,eased));
+    } else {
+      this.cinematicCamera.position.copyFrom(cameraPos);
+      this.cinematicCamera.setTarget(p.add(direction.scale(0.22)));
+    }
+    const projectile=this.level.mode === "paintball" ? this.paintCapsule : this.bullet;
+    this.bullet.setEnabled(projectile===this.bullet);
+    this.paintCapsule.setEnabled(projectile===this.paintCapsule);
+    projectile.position.copyFrom(p);
+    projectile.scaling.setAll(1);
+    projectile.rotationQuaternion = Quaternion.FromUnitVectorsToRef(Vector3.Up(),direction,new Quaternion()).multiply(Quaternion.RotationAxis(Vector3.Up(),r.age*45));
+    if (r.resolved && r.shot.result.kind !== "miss") projectile.setEnabled(false);
+    this.flightGun?.setEnabled(r.age<0.7);
+    if (this.flightMuzzle) {
+      this.flightMuzzle.setEnabled(r.age<0.12);
+      this.flightMuzzle.scaling.setAll(1+r.age*4);
+      this.flightMuzzle.visibility=Math.max(0,1-r.age/0.12);
+    }
+    const tail = Array.from({ length: 16 }, (_, i) => {
+      const f = Math.max(0,fraction+extra-(1-i/15)*Math.min(1.3/this.level.distanceM,fraction+extra));
+      const a = shotPointAt(r.shot,f); return new Vector3(a.x,a.y,a.z);
+    });
     this.trail = MeshBuilder.CreateLines(
       "bullet-vapour-trail",
       { points: tail, updatable: true, instance: this.trail ?? undefined },
       this.scene,
     );
     this.trail.color =
-      this.level.mode === "paintball" ? C("#85f4db") : C("#f5d399");
-    this.trail.alpha = 0.7;
+      this.level.mode === "paintball" ? C("#aad5a2") : C("#c9c6b8");
+    this.trail.alpha = this.low ? 0 : 0.23;
     this.trail.isPickable = false;
-    if (progress >= 0.85 && !r.impact) {
+    if (r.resolved && !r.impact) {
       r.impact = true;
       if (r.targetId) this.impactBurst(r.targetId);
       this.onReaction?.("cinematic-impact");
     }
     this.scene.activeCamera = this.cinematicCamera;
-    if (progress >= 1) this.cancelBulletCam();
+    if (r.resolved && r.resultAge >= (r.shot.result.kind === "miss" ? 1.65 : 1.0)) this.cancelBulletCam();
   }
   resize() {
     if (this.glContext.isContextLost()) return;
@@ -2168,7 +2287,7 @@ export class World {
           new Viewport(0, 0, 1, 1),
         );
         return { x: p.x - 0.5, y: p.y - 0.5 };
-      });
+      }).filter((p: any) => Number.isFinite(p.x) && Number.isFinite(p.y));
     if (!points.length || points.some((p: any) => Math.hypot(p.x, p.y) < 0.43))
       return "";
     points.sort(
@@ -2191,6 +2310,12 @@ export class World {
     this.recoil = 1;
     this.weaponCycle = 0;
     this.casingEjected = false;
+    if (this.bulletFollowEnabled && !this.menu && this.core.shot) {
+      this.cancelBulletCam();
+      this.replay={shot:this.core.shot,age:0,duration:flightPresentationSeconds(this.level.distanceM),resolved:false,resultAge:0,impact:false,targetId:null};
+      this.makeFlightGun(this.core.shot);
+      this.onReaction?.("bullet-flight");
+    }
   }
   ejectCasing() {
     if (!this.gun) return;
@@ -2657,16 +2782,18 @@ export class World {
         a.halo.position.x = t.x;
       }
     }
-    if (!this.cinematic) this.bullet.scaling.setAll(1);
-    if (this.core.shot) {
-      this.bullet.setEnabled(true);
-      this.bullet.position.copyFromFloats(
-        this.core.shot.point.x,
-        this.core.shot.point.y,
-        this.core.shot.point.z,
-      );
-    } else this.bullet.setEnabled(false);
-    if (running) {
+    if (!this.cinematic) {
+      const projectile=this.level.mode === "paintball" ? this.paintCapsule : this.bullet;
+      this.bullet.setEnabled(!!this.core.shot && projectile===this.bullet);
+      this.paintCapsule.setEnabled(!!this.core.shot && projectile===this.paintCapsule);
+      if(this.core.shot){
+        projectile.scaling.setAll(1);
+        const p=this.core.shot.point,d=this.core.shot.direction;
+        projectile.position.set(p.x,p.y,p.z);
+        projectile.rotationQuaternion=Quaternion.FromUnitVectorsToRef(Vector3.Up(),new Vector3(d.x,d.y,d.z),new Quaternion());
+      }
+    }
+    if (running || (this.replay?.resolved && !this.core.paused)) {
       for (const p of this.particles) {
         p.age += dt;
         if (p.pressure) {

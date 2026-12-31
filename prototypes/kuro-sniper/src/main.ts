@@ -9,6 +9,7 @@ import balance from "./balance.json";
 import { GameCore, CAST, clamp } from "./game.mjs";
 import { World } from "./world";
 import { AudioDirector } from "./audio";
+import "./revision-ui.css";
 import {
   shotReward,
   maxScore,
@@ -69,13 +70,13 @@ app.innerHTML = `
  <div id="toast" role="status" aria-live="polite"></div>
  <div class="vitals"><div class="pulse-line"><span class="heart-icon">${icon("heart")}</span><div><span>ПУЛЬС</span><strong id="pulse">72</strong></div><svg id="ecg" viewBox="0 0 150 36"><path id="ecg-path" d="M0 25H150"/></svg></div><div class="breath-line"><span>${icon("breath")} ДЫХАНИЕ</span><strong id="breath-label">Спокойное</strong></div><div class="breath-track"><i id="breath-fill"></i></div></div>
  <div class="ammo"><span id="capsule-icons"></span><div><strong id="ammo">18</strong><small id="ammo-capacity">/18</small><span>ПАТРОНЫ</span></div><i></i><div><strong id="solved">0</strong><small id="total">/1</small><span>МИШЕНИ</span></div></div>
- <button id="breath" class="round-button breath-button" aria-label="Задержать дыхание">${icon("breath")}<span>ЗАДЕРЖАТЬ</span></button>
- <div class="right-controls"><button id="wipe" class="utility hidden" aria-label="Протереть линзу">${icon("wipe")}<span>Протереть</span></button><button id="aim" class="round-button aim-button" aria-label="Прицел" aria-pressed="false">${icon("aim")}<span>ПРИЦЕЛ</span></button><button id="fire" class="fire-button" aria-label="Выстрел">${icon("shoot")}<span>ВЫСТРЕЛ</span></button></div>
- <div class="desktop-hint">Тянуть — навести <i>·</i> ПКМ — прицел <i>·</i> Пробел — выстрел <i>·</i> Shift — дыхание <i>·</i> F — найти курочек</div>
+ <button id="breath" class="round-button breath-button" aria-label="Задержать дыхание" title="Задержать дыхание · Удерживайте ⇧ Shift">${icon("breath")}<span>ЗАДЕРЖАТЬ</span><kbd class="key-hint" data-i18n-ignore="true">⇧ Shift</kbd></button>
+ <div class="right-controls"><button id="wipe" class="utility hidden" aria-label="Протереть линзу">${icon("wipe")}<span>Протереть</span></button><button id="aim" class="round-button aim-button" aria-label="Прицел" aria-pressed="false">${icon("aim")}<span>ПРИЦЕЛ</span><kbd class="key-hint" data-i18n-ignore="true">Q</kbd></button><button id="fire" class="fire-button" aria-label="Выстрел">${icon("shoot")}<span>ВЫСТРЕЛ</span><kbd class="key-hint" data-i18n-ignore="true">Space</kbd></button></div>
+ <div class="desktop-hint"><span><kbd data-i18n-ignore="true">⇧ Shift</kbd><b>Удерживайте · задержать дыхание</b></span><i></i><span><kbd data-i18n-ignore="true">Q</kbd> ПРИЦЕЛ</span><span><kbd data-i18n-ignore="true">Space</kbd> ВЫСТРЕЛ</span><span><kbd data-i18n-ignore="true">F</kbd> ОБЗОР</span><span class="wheel-hint">Колесо — зум</span></div>
  <div id="round-banner" class="hidden"><span>ЧИСТОЕ ПОПАДАНИЕ</span><strong>Раунд пройден</strong><p>Курочки в безопасности</p></div>
 </div>
 <div id="menus" class="hidden">
- <div class="menu-nav"><div class="brand">QuRa<span>ИГРЫ С ХАРАКТЕРОМ</span></div><div class="nav-tools"><span class="mode-tag">ДОБРЫЙ ТИР · 0.5.0</span><button class="icon-button" id="rewards" aria-label="Награды и рекорды">${icon("chest")}</button><button class="icon-button" id="menu-sound" aria-label="Звук">${icon("sound")}</button><button class="icon-button" id="menu-settings" aria-label="Настройки">${icon("settings")}</button></div></div>
+ <div class="menu-nav"><div class="brand">QuRa<span>ИГРЫ С ХАРАКТЕРОМ</span></div><div class="nav-tools"><span class="mode-tag">ДОБРЫЙ ТИР · 0.5.1</span><button class="icon-button" id="rewards" aria-label="Награды и рекорды">${icon("chest")}</button><button class="icon-button" id="menu-sound" aria-label="Звук">${icon("sound")}</button><button class="icon-button" id="menu-settings" aria-label="Настройки">${icon("settings")}</button></div></div>
  <section id="home" class="menu-view"><div class="home-copy"><div class="eyebrow"><i></i> ТОЧНОСТЬ. ВЫДЕРЖКА. КУРОЧКИ.</div><h1>QuRa.<br><span>СНАЙПЕР</span></h1><p>Поймай момент.<br>Попади в мишень. Перехитри курочек.</p><div class="start-row"><button class="primary" id="start">В тир ${icon("arrow")}</button><button class="secondary" id="choose">Выбрать уровень</button></div><button id="training" class="text-button">${icon("aim")} Спокойная тренировка <span>без ограничения ошибок</span></button><div class="home-rule">${icon("heart")} <span>Курочкам — семечки.<br>Патронам — мишени.</span></div></div><div class="home-character"><div class="hero-orbit"></div><img src="${assetUrl("/assets/characters/ryaba/perch.webp")}" alt="Каноническая Ряба QuRa"><span class="hero-caption"><i></i> Знакомьтесь, Ряба.<small>Она верит в вашу меткость.</small></span></div><div class="cast-strip">${CAST.map((c) => `<div><img src="${assetUrl(`/assets/characters/${c.code}/perch.webp`)}" alt="${c.name}"><span>${c.name}</span></div>`).join("")}<span class="cast-note">ПЯТЬ ХАРАКТЕРОВ.<br>ДЕСЯТЬ РУБЕЖЕЙ И ДУЭЛЬ.</span></div></section>
  <section id="level-select" class="menu-view hidden"><div class="section-heading"><button class="icon-button back-home" aria-label="Назад">${icon("back")}</button><div><div class="eyebrow">ОТ БУДКИ ДО КИЛОМЕТРА</div><h2>Выберите дистанцию</h2></div></div><div class="level-grid" id="level-grid"></div></section>
  <section id="settings" class="menu-view hidden"><div class="section-heading"><button class="icon-button back-settings" aria-label="Назад">${icon("back")}</button><div><div class="eyebrow">УДОБНО ИМЕННО ВАМ</div><h2>Настройки</h2></div></div><div class="settings-card"><label><span>Звуки тира<small>Выстрелы, курочки, дыхание</small></span><input id="setting-sound" type="checkbox"></label><label><span>Громкость</span><input id="setting-volume" type="range" min="0" max="100"></label><label><span>Чувствительность прицела</span><input id="setting-sensitivity" type="range" min="30" max="180"></label><label><span>Меньше покачивания<small>Для спокойной тренировки</small></span><input id="setting-calm" type="checkbox"></label><label><span>Управление для левши</span><input id="setting-left" type="checkbox"></label><label><span>Лёгкая графика<small>Меньше теней, ниже разрешение</small></span><input id="setting-low" type="checkbox"></label></div></section>
@@ -223,10 +224,6 @@ function closeModal() {
 function findYard() {
   if (!inGame || core.paused || core.state !== "playing") return;
   setAds(false);
-  world.magnification =
-    core.level.mode === "balloons"
-      ? 64
-      : Math.min(96, core.loadout.maxMagnification);
   world.overview();
   toast(
     matchMedia("(pointer:coarse)").matches
@@ -235,8 +232,8 @@ function findYard() {
   );
 }
 function setAds(value: boolean) {
-  ads = value;
   if (core.covered) value = false;
+  ads = value;
   const reflex = core.level.id === 1;
   world.setAds(value);
   $("#scope-housing").classList.toggle("hidden", !value || reflex);
@@ -246,11 +243,11 @@ function setAds(value: boolean) {
   $("#aim").setAttribute("aria-pressed", String(value));
   $("#zoom-controls").classList.toggle(
     "hidden",
-    !value || core.loadout.maxMagnification <= 1,
+    !value || world.maxZoom <= 1,
   );
   $("#zoom-controls").classList.toggle(
     "fixed",
-    core.loadout.defaultMagnification === core.loadout.maxMagnification,
+    world.minZoom === world.maxZoom,
   );
   audio.play("click");
 }
@@ -487,9 +484,10 @@ function start(levelId: number, training: boolean) {
   const level = core.level,
     loadout = core.loadout;
   core.quiet = qaFreeze;
-  world.setZoom(level.entryMagnification ?? loadout.maxMagnification);
+  world.setZoom(world.minZoom);
   setAds(false);
   audio.setEnvironment(level.environmentId);
+  audio.setLevelTheme(level.id, level.mode);
   platform.resume();
   $("#level-total").textContent = level.mode === "paintball" ? "ДУЭЛЬ" : "/ 10";
   $("#round-dots").innerHTML = Array.from(
@@ -745,9 +743,9 @@ function updateHUD() {
   $("#scope-guide").classList.toggle("hidden", !guide);
   $("#zoom-value").textContent = `${Math.round(world.magnification)}×`;
   ($("#zoom-in") as HTMLButtonElement).disabled =
-    world.magnification >= core.loadout.maxMagnification - 0.01;
+    world.magnification >= world.maxZoom - 0.01;
   ($("#zoom-out") as HTMLButtonElement).disabled =
-    world.magnification <= core.loadout.defaultMagnification + 0.01;
+    world.magnification <= world.minZoom + 0.01;
   $("#wind-label").textContent = `ВЕТЕР ${core.wind >= 0 ? "→" : "←"}`;
   $("#wind-strength").style.width = `${Math.abs(core.wind) * 40 + 4}px`;
   const path = [];
@@ -788,13 +786,22 @@ function updateHUD() {
 }
 function frame(dt: number) {
   if (!core) return;
+  audio.updatePhysiology(core.pulse, core.holding, core.breath, inGame && !core.paused && core.state === "playing" && !document.hidden);
   expedition?.updateCinematic();
   if (core.covered && ads) setAds(false);
   if (inGame && !qaFreeze) {
-    accumulator += dt;
-    while (accumulator >= 1 / 120) {
-      core.update(1 / 120, ads);
-      accumulator -= 1 / 120;
+    if (world.cinematic) {
+      // Slow motion may turn one 1/120s physics tick into several video
+      // frames on the 10m stage. Evaluate its analytic path every frame so
+      // the projectile/camera never jump between a dozen frozen positions.
+      core.update(dt, ads);
+      accumulator = 0;
+    } else {
+      accumulator += dt;
+      while (accumulator >= 1 / 120) {
+        core.update(1 / 120, ads);
+        accumulator -= 1 / 120;
+      }
     }
   }
   if (!inGame) {

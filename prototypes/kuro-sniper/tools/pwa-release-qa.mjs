@@ -17,7 +17,7 @@ try{
  await page.waitForFunction(()=>navigator.serviceWorker.controller,{timeout:120000});
  report.cache=await page.evaluate(async()=>{const keys=await caches.keys();return Promise.all(keys.map(async key=>({key,entries:(await (await caches.open(key)).keys()).length})));});
  assert.ok(report.cache.some(x=>x.entries>=192));
- report.info=await page.evaluate(()=>fetch('kuro-prototype-info.json').then(r=>r.json()));assert.equal(report.info.version,'0.5.0');
+ report.info=await page.evaluate(()=>fetch('kuro-prototype-info.json').then(r=>r.json()));assert.equal(report.info.version,JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url))).version);
  await context.setOffline(true);
  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#loading.hidden').waitFor({state:'attached',timeout:120000});
  await page.locator('#start').click();await page.keyboard.press('KeyQ');await page.keyboard.press('Space');

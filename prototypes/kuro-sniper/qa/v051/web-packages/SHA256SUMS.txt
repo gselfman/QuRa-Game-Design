@@ -1,0 +1,3 @@
+d4c583d7e55ebac36baa1b3acabe35360cf9cee07f314eb5083020fe67a0cfc7  QuRa-Sniper-v0.5.1-web.zip
+5897902cfa7d5cdde7fa76de927df7b8a1a88318303ca06bf35522f4ae492e08  QuRa-Sniper-v0.5.1-vk-mini-apps.zip
+aa68628dc67bd697d88fdf2aad10869d360ce348999d0b3029e801a4a6816597  QuRa-Sniper-v0.5.1-yandex-games.zip

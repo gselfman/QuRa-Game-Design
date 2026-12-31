@@ -1,0 +1,14 @@
+{
+  "url": "http://127.0.0.1:5194/?qa=1",
+  "buildRoot": "/private/tmp/qura-v051-final2-dist",
+  "script": "./assets/index-BzddHEsM.js",
+  "sha256": "3bb306d70fcde4e1116b22efa15a7ebc912758a16a90bd8f8ede80804f3d8828",
+  "qa": "tools/ui-revision-qa.mjs",
+  "passed": 45,
+  "errors": 0,
+  "centerChecks": 19,
+  "maxCenterDelta": 0.00390625,
+  "missingTranslations": 0,
+  "screenshots": 9,
+  "sourceEditsDuringVerification": false
+}

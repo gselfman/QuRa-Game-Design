@@ -1,0 +1,221 @@
+{
+  "url": "http://127.0.0.1:5193/?qa=1",
+  "steps": [
+    {
+      "name": "ordinary home boots without QA tools",
+      "passed": true,
+      "ms": 2338,
+      "result": {
+        "title": "QuRa. Снайпер"
+      }
+    },
+    {
+      "name": "shop has all catalog cards, functional category filters and a real purchase",
+      "passed": true,
+      "ms": 1151,
+      "result": {
+        "cards": 15,
+        "dollars": 1910
+      }
+    },
+    {
+      "name": "shop remains scrollable and usable on a landscape phone",
+      "passed": true,
+      "ms": 648,
+      "result": {
+        "scrollTop": 1527,
+        "scrollHeight": 2375,
+        "clientHeight": 317,
+        "width": 810.25,
+        "viewport": 844
+      }
+    },
+    {
+      "name": "handbook opens and lists every weapon profile",
+      "passed": true,
+      "ms": 568
+    },
+    {
+      "name": "isolated QA session restores the saved purchase",
+      "passed": true,
+      "ms": 2695,
+      "result": {
+        "hooks": true,
+        "savedPurchase": true
+      }
+    },
+    {
+      "name": "free trial uses training rules and cannot issue cash, XP or supply chests",
+      "passed": true,
+      "ms": 1930,
+      "result": {
+        "before": {
+          "training": true,
+          "equipment": {
+            "anemometer": true,
+            "optic": true
+          },
+          "cash": 1910,
+          "xp": 0,
+          "chests": 0
+        },
+        "after": {
+          "hits": 1,
+          "cash": 1910,
+          "xp": 0,
+          "chests": 0
+        }
+      }
+    },
+    {
+      "name": "Expert and stable position change the actual scene and simulation",
+      "passed": true,
+      "ms": 1177,
+      "result": {
+        "distance": 130,
+        "sceneDistance": 130,
+        "factor": 0.65,
+        "position": "stable",
+        "camera": {
+          "x": -0.55,
+          "y": 1.22,
+          "z": -0.15
+        }
+      }
+    },
+    {
+      "name": "lenses show real detail at near and long ranges including the forest",
+      "passed": true,
+      "ms": 2349,
+      "result": [
+        {
+          "level": 2,
+          "sd": 56.79599237702168,
+          "frames": 24,
+          "resolution": 768
+        },
+        {
+          "level": 9,
+          "sd": 52.06193971020763,
+          "frames": 42,
+          "resolution": 768
+        },
+        {
+          "level": 10,
+          "sd": 53.286187838507686,
+          "frames": 61,
+          "resolution": 768
+        },
+        {
+          "level": 11,
+          "sd": 47.79619686915522,
+          "frames": 83,
+          "resolution": 768
+        }
+      ]
+    },
+    {
+      "name": "zoom interpolates while the outside camera FOV and manual aim stay fixed",
+      "passed": true,
+      "ms": 723,
+      "result": {
+        "before": {
+          "fov": 0.8726646259971648,
+          "yaw": 0,
+          "pitch": -0.0006199999205573517,
+          "display": 2,
+          "target": 2
+        },
+        "during": {
+          "display": 2,
+          "target": 2.7,
+          "fov": 0.8726646259971648,
+          "yaw": 0,
+          "pitch": -0.0006199999205573517
+        }
+      }
+    },
+    {
+      "name": "C really protects from incoming paint and R reloads from finite reserve",
+      "passed": true,
+      "ms": 222,
+      "result": {
+        "ammo": 12,
+        "reserve": 15,
+        "health": 3
+      }
+    },
+    {
+      "name": "actual paintball projectiles can win the browser duel with crosswind and cover",
+      "passed": true,
+      "ms": 477,
+      "result": {
+        "state": "won",
+        "hits": 5,
+        "health": 3,
+        "ammo": 7,
+        "elapsed": 10.708333333333366,
+        "dollars": 290,
+        "stageChests": 1
+      }
+    },
+    {
+      "name": "bullet camera starts live at muzzle, slows flight, holds the impact clock, and B returns control",
+      "passed": true,
+      "ms": 2788,
+      "result": {
+        "first": {
+          "elapsed": 0.10340632377715045,
+          "shotTime": 0.003406323777150456,
+          "origin": {
+            "x": 0,
+            "y": 1.5,
+            "z": 0
+          },
+          "telemetry": {
+            "phase": "muzzle",
+            "progress": 0.0189240209841692,
+            "distanceM": 0.94620104920846,
+            "outcome": null,
+            "offsetX": null,
+            "offsetY": null,
+            "correctionX": null,
+            "correctionY": null,
+            "gapM": null
+          },
+          "hits": 0
+        },
+        "impact": {
+          "elapsed": 0.2803051034399809,
+          "result": {
+            "kind": "target",
+            "targetId": "C01",
+            "center": true,
+            "radius": 4.440892098500626e-16
+          }
+        },
+        "after": {
+          "yaw": 0,
+          "pitch": -0.012399364517292729,
+          "mainCamera": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "screenshots": [
+    "qa/v051/production-regression-home.png",
+    "qa/v051/production-regression-shop-desktop.png",
+    "qa/v051/production-regression-shop-mobile-top.png",
+    "qa/v051/production-regression-shop-mobile-scroll.png",
+    "qa/v051/production-regression-handbook.png",
+    "qa/v051/production-regression-forest-scope.png",
+    "qa/v051/production-regression-forest-won.png",
+    "qa/v051/production-regression-bullet-camera.png"
+  ],
+  "startedAt": "2026-12-31T07:17:57.694Z",
+  "syntheticProfile": true,
+  "passed": true,
+  "finishedAt": "2026-12-31T07:18:16.382Z"
+}

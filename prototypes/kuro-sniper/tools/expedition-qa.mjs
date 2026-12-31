@@ -502,7 +502,7 @@ try {
     },
   );
   await step(
-    "bullet camera replays the actual flight, freezes the live clock, and B returns control",
+    "bullet camera starts live at muzzle, slows flight, holds the impact clock, and B returns control",
     async () => {
       await page.evaluate(() => {
         const q = window.__KS_QA__;
@@ -530,20 +530,23 @@ try {
           r = q.world.replay;
         return {
           elapsed: q.core.elapsedS,
-          points: r.points.length,
-          first: r.points[0].asArray(),
-          last: r.points.at(-1).asArray(),
+          shotTime: r.shot.time,
+          origin: r.shot.origin,
+          telemetry: q.world.flightTelemetry,
           hits: q.core.hits,
         };
       });
-      assert(first.points > 3);
-      assert(first.last[2] > 49);
+      assert(first.shotTime < 0.1);
+      assert(first.telemetry.progress < 0.5);
+      assert.equal(first.hits, 0);
       await screenshot("bullet-camera");
+      await page.waitForFunction(() => window.__KS_QA__.core.lastShot?.resolved, undefined, {timeout: 15000});
+      const impact = await page.evaluate(() => ({elapsed:window.__KS_QA__.core.elapsedS,result:window.__KS_QA__.core.lastShot.result}));
       await page.waitForTimeout(160);
       const elapsed = await page.evaluate(() => window.__KS_QA__.core.elapsedS);
       assert(
-        Math.abs(elapsed - first.elapsed) < 0.03,
-        `Clock advanced during replay: ${first.elapsed} -> ${elapsed}`,
+        Math.abs(elapsed - impact.elapsed) < 0.001,
+        `Clock advanced during impact hold: ${impact.elapsed} -> ${elapsed}`,
       );
       await page.keyboard.press("KeyB");
       assert.equal(
@@ -561,7 +564,7 @@ try {
       assert.equal(after.yaw, before.yaw);
       assert.equal(after.pitch, before.pitch);
       assert(after.mainCamera);
-      return { first, after };
+      return { first, impact, after };
     },
   );
   assert.deepEqual(report.errors, []);

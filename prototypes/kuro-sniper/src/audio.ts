@@ -99,12 +99,21 @@ export class AudioDirector {
   gravityStem: Stem | null = null;
   bedStem: Stem | null = null;
   ambientStem: Stem | null = null;
+  flightStem: Stem | null = null;
   environment = "booth";
   bulletCam = false;
   windSpeed = 1;
   loadFailures: string[] = [];
+  levelId = 1;
+  levelMode = "targets";
+  themeKey = "theme-01";
+  physiology = { pulse: 72, holding: false, breath: 100, active: false };
+  physiologyEvents = { heartbeats: 0, breaths: 0 };
+  private themeLoads = new Set<string>();
+  private lastBreathAt = -10;
+  private heldLastFrame = false;
+  private breathNodes = new Set<AudioBufferSourceNode>();
   private ambientBuffer: AudioBuffer | null = null;
-  private musicReady = false;
 
   start() {
     if (!this.ctx) {
@@ -133,20 +142,19 @@ export class AudioDirector {
     this.running = true;
     if (!this.loaded) {
       this.loaded = true;
-      for (const name of ["hen-cluck", "glamour-jazz", "gravity-field"])
+      for (const name of ["hen-cluck", "gravity-field"])
         void this.loadSample(name, `/assets/audio/${name}.wav`);
-      void this.loadSample(
-        "qura-groove",
-        "/assets/audio/qura-field-theme.mp3",
-      ).then((ok) => {
-        this.musicReady = ok;
-        if (ok) {
-          this.samples["qura-groove"] = this.loopSeam(
-            this.samples["qura-groove"],
-          );
+      void this.loadSample("nature", "/assets/audio/v051/nature-forest.mp3")
+        .then((ok) => {
+          if (!ok) return;
+          this.samples.nature = this.loopSeam(this.samples.nature);
+          // Swap the quiet procedural wind bed for actual generated nature.
+          if (this.ambientStem && !this.indoors) {
+            this.fadeStem(this.ambientStem);
+            this.ambientStem = null;
+          }
           if (this.running) this.ensureBeds();
-        }
-      });
+        });
       void fetch(assetUrl("/assets/audio/weapons/manifest.json"))
         .then((r) => {
           if (!r.ok) throw Error("manifest");
@@ -166,6 +174,7 @@ export class AudioDirector {
         })
         .catch(() => this.loadFailures.push("weapon-manifest"));
     }
+    this.loadLevelTheme();
     this.ensureBeds();
   }
   private async loadSample(name: string, path: string) {
@@ -236,12 +245,116 @@ export class AudioDirector {
     }
     if (this.running) this.ensureBeds();
   }
+  setLevelTheme(levelId: number, mode = "targets") {
+    const id = Math.max(1, Math.min(11, Math.round(levelId)));
+    const key = mode === "paintball" || id === 11
+      ? "theme-paintball" : `theme-${String(id).padStart(2, "0")}`;
+    this.levelId = id;
+    this.levelMode = mode;
+    if (this.themeKey === key) {
+      this.loadLevelTheme();
+      return;
+    }
+    this.themeKey = key;
+    this.fadeStem(this.bedStem);
+    this.bedStem = null;
+    this.loadLevelTheme();
+    this.ensureBeds();
+  }
+  private loadLevelTheme() {
+    if (!this.ctx || this.samples[this.themeKey] || this.themeLoads.has(this.themeKey)) return;
+    const key = this.themeKey;
+    this.themeLoads.add(key);
+    void this.loadSample(key, `/assets/audio/v051/${key}.mp3`).then((ok) => {
+      this.themeLoads.delete(key);
+      if (!ok) return;
+      this.samples[key] = this.loopSeam(this.samples[key]);
+      // Only the current cue and two recently decoded cues remain resident.
+      // Low-memory phones do not decode all eleven stage themes at once.
+      const recent = Object.keys(this.samples).filter((n) => n.startsWith("theme-") && n !== this.themeKey);
+      while (recent.length > 2) delete this.samples[recent.shift()!];
+      if (key === this.themeKey && this.running) this.ensureBeds();
+    });
+  }
+  updatePhysiology(pulse: number, holding: boolean, breath: number, active: boolean) {
+    this.physiology = {
+      pulse: clamp(pulse, 50, 150), holding,
+      breath: clamp(breath, 0, 100), active,
+    };
+    if ((!active || holding || this.bulletCam) && this.breathNodes.size) {
+      for (const source of this.breathNodes) { try { source.stop(); } catch {} }
+      this.breathNodes.clear();
+    }
+    if (!active || !this.ctx || !this.enabled || !this.running || this.bulletCam) {
+      this.heldLastFrame = holding;
+      return;
+    }
+    if (this.heldLastFrame && !holding) this.lastBreathAt = this.ctx.currentTime - 10;
+    this.heldLastFrame = holding;
+    if (holding) return;
+    const effort = clamp((pulse - 64) / 58 + Math.max(0, 35 - breath) / 90);
+    const period = 4.7 - effort * 2.45;
+    if (this.ctx.currentTime - this.lastBreathAt >= period) {
+      this.lastBreathAt = this.ctx.currentTime;
+      this.physiologyEvents.breaths++;
+      this.breathSound(effort);
+    }
+  }
+  private breathSound(effort: number) {
+    if (!this.ctx || !this.master || !this.enabled) return;
+    // Soft filtered turbulent air with natural inhale/exhale envelopes. No
+    // pitched oscillator: this is respiration, not a rising electronic cue.
+    const inhale = 0.9 - effort * 0.28;
+    const exhale = 1.35 - effort * 0.35;
+    this.airEnvelope(inhale, 0.018 + effort * 0.042, 780 + effort * 260, 0, -0.07);
+    this.airEnvelope(exhale, 0.025 + effort * 0.055, 490 + effort * 230, inhale + 0.13, 0.07);
+  }
+  private airEnvelope(duration: number, level: number, cutoff: number, delay = 0, pan = 0) {
+    if (!this.ctx || !this.master || !this.enabled) return;
+    const count = Math.ceil(this.ctx.sampleRate * duration);
+    const buffer = this.ctx.createBuffer(1, count, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let brown = 0;
+    for (let i = 0; i < count; i++) {
+      const t = i / count;
+      const white = Math.random() * 2 - 1;
+      brown = brown * 0.96 + white * 0.04;
+      const envelope = Math.pow(Math.sin(Math.PI * t), 1.8);
+      data[i] = (white * 0.23 + brown * 3.2) * envelope * (0.85 + 0.15 * Math.sin(t * 43));
+    }
+    const source = this.ctx.createBufferSource(), gain = this.ctx.createGain();
+    const filter = this.ctx.createBiquadFilter(), highpass = this.ctx.createBiquadFilter();
+    const panner = this.ctx.createStereoPanner();
+    source.buffer = buffer;
+    filter.type = "lowpass"; filter.frequency.value = cutoff;
+    highpass.type = "highpass"; highpass.frequency.value = 140;
+    gain.gain.value = level; panner.pan.value = pan;
+    source.connect(highpass); highpass.connect(filter); filter.connect(gain); gain.connect(panner); panner.connect(this.master);
+    source.start(this.ctx.currentTime + delay);
+    this.breathNodes.add(source);
+    this.track(source, () => { this.breathNodes.delete(source); filter.disconnect(); highpass.disconnect(); gain.disconnect(); panner.disconnect(); });
+  }
   setWind(speed: number) {
     this.windSpeed = clamp(Math.abs(speed), 0, 15);
   }
   setBulletCam(active: boolean) {
     if (this.bulletCam === active) return;
     this.bulletCam = active;
+    if (active && this.ctx && this.master && this.ambientBuffer && this.enabled && this.running) {
+      const source = this.ctx.createBufferSource(), gain = this.ctx.createGain();
+      const filter = this.ctx.createBiquadFilter();
+      source.buffer = this.ambientBuffer; source.loop = true; source.playbackRate.value = 1.65;
+      filter.type = "bandpass"; filter.frequency.value = 1550; filter.Q.value = 0.6;
+      gain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.075, this.ctx.currentTime + 0.18);
+      source.connect(filter); filter.connect(gain); gain.connect(this.master);
+      source.start();
+      this.track(source, () => { filter.disconnect(); gain.disconnect(); });
+      this.flightStem = { source, gain };
+    } else if (this.flightStem) {
+      this.fadeStem(this.flightStem);
+      this.flightStem = null;
+    }
     this.updateMusicBus();
   }
   private updateMusicBus() {
@@ -256,11 +369,16 @@ export class AudioDirector {
     this.generation++;
     this.running = false;
     this.lastBeat = -1;
+    this.lastBreathAt = -10;
+    this.heldLastFrame = false;
+    this.physiology.active = false;
+    this.breathNodes.clear();
     this.bulletCam = false;
     this.musicStem = null;
     this.gravityStem = null;
     this.bedStem = null;
     this.ambientStem = null;
+    this.flightStem = null;
     for (const node of this.active) {
       try {
         node.stop();
@@ -423,15 +541,16 @@ export class AudioDirector {
   }
   private ensureBeds() {
     if (!this.ctx || !this.enabled || !this.running) return;
-    if (this.musicReady && !this.bedStem)
-      this.bedStem = this.stem("qura-groove", 0.55, this.musicBus);
+    if (this.samples[this.themeKey] && !this.bedStem)
+      this.bedStem = this.stem(this.themeKey, 0.5, this.musicBus);
     if (!this.ambientStem && this.ambientBuffer && this.ambienceBus) {
       const source = this.ctx.createBufferSource(),
         gain = this.ctx.createGain();
-      source.buffer = this.ambientBuffer;
+      const natural = !this.indoors && this.samples.nature;
+      source.buffer = natural || this.ambientBuffer;
       source.loop = true;
-      source.playbackRate.value = this.indoors ? 0.55 : this.forest ? 0.82 : 1;
-      gain.gain.value = this.indoors ? 0.1 : 0.3;
+      source.playbackRate.value = natural ? 1 : this.indoors ? 0.55 : this.forest ? 0.82 : 1;
+      gain.gain.value = this.indoors ? 0.1 : natural ? 0.3 : 0.22;
       source.connect(gain);
       gain.connect(this.ambienceBus);
       source.start();
@@ -440,33 +559,21 @@ export class AudioDirector {
     }
   }
   abilityMusic(_time: number, sensory: string, gravity: boolean, ads: boolean) {
-    // Existing original assets retain each hen's sonic identity. Never synthesize
-    // a replacement song if a generated music asset cannot be loaded.
+    // The calm scene cue remains the musical identity. Glamour raises the
+    // player's physiology rather than starting the old synthetic jazz jingle.
     if (!this.ctx) return;
-    if (sensory === "glamour") {
-      if (!this.musicStem)
-        this.musicStem = this.stem(
-          "glamour-jazz",
-          ads ? 0.4 : 0.52,
-          this.musicBus,
-        );
-      this.musicStem?.gain.gain.setTargetAtTime(
-        ads ? 0.4 : 0.52,
-        this.ctx.currentTime,
-        0.15,
-      );
-    } else if (this.musicStem) {
+    if (this.musicStem) {
       this.fadeStem(this.musicStem);
       this.musicStem = null;
     }
     if (gravity) {
-      if (!this.gravityStem) this.gravityStem = this.stem("gravity-field", 0.4);
+      if (!this.gravityStem) this.gravityStem = this.stem("gravity-field", 0.2);
     } else if (this.gravityStem) {
       this.fadeStem(this.gravityStem);
       this.gravityStem = null;
     }
     this.bedStem?.gain.gain.setTargetAtTime(
-      sensory === "glamour" ? 0.15 : this.forest ? 0.36 : 0.55,
+      sensory === "glamour" ? (ads ? 0.27 : 0.34) : this.forest ? 0.42 : 0.5,
       this.ctx.currentTime,
       0.25,
     );
@@ -477,34 +584,29 @@ export class AudioDirector {
       return;
     }
     const p = WEAPON_SOUNDS[family] || WEAPON_SOUNDS.airgun;
-    if (!this.sample("weapon:" + this.weaponKey + ":fire", 0.75)) {
-      this.noise(p.crack, 0.56, p.cutoff);
-      this.tone(p.body, p.tail * 0.55, 0.21, "triangle", p.body * 0.38);
-      this.noise(p.tail, 0.14, 650, 0.025);
-      this.tone(
-        family === "airgun" ? 1350 : 2900,
-        0.022,
-        0.05,
-        "triangle",
-        400,
-      );
+    const key = this.weaponKey || family;
+    if (!this.sample("weapon:" + key + ":fire", family === "airgun" ? 0.95 : 0.85)) {
+      this.noise(p.crack, family === "airgun" ? 0.75 : 0.95, p.cutoff);
+      this.noise(p.tail * 0.55, 0.3, p.body * 2.4, 0.003);
+      this.noise(p.tail, 0.19, 650, 0.025);
+      this.noise(0.014, 0.1, family === "airgun" ? 1450 : 4200, 0.008, "bandpass");
       // A soft environmental reflection keeps enclosed and open locations distinct.
       if (!this.indoors && family !== "airgun")
         this.noise(p.tail * 0.65, 0.045, 950, 0.16, "bandpass", -0.35);
     }
     const unlock = p.bolt;
     if (
-      !this.sample("weapon:" + this.weaponKey + ":boltOpen", 0.65, 1, unlock)
+      !this.sample("weapon:" + key + ":boltOpen", 0.65, 1, unlock)
     ) {
       this.noise(0.045, 0.12, 3400, unlock, "bandpass", 0.25);
-      this.tone(760, 0.025, 0.055, "square", 330, unlock + 0.025);
+      this.noise(0.022, 0.09, 760, unlock + 0.025, "bandpass");
       this.noise(0.1, 0.07, 1700, unlock + 0.05, "highpass", 0.25);
     }
     // Three progressively quieter impacts, with a bright shell ring over the floor thud.
     if (
       p.casing &&
       !this.sample(
-        "weapon:" + this.weaponKey + ":casing",
+        "weapon:" + key + ":casing",
         0.6,
         1,
         unlock + 0.24,
@@ -512,14 +614,7 @@ export class AudioDirector {
     ) {
       [0, 0.072, 0.126].forEach((delay, i) => {
         const amp = [0.075, 0.032, 0.012][i];
-        this.tone(
-          p.casing * (1 + i * 0.17),
-          0.09,
-          amp,
-          "sine",
-          undefined,
-          unlock + 0.24 + delay,
-        );
+        this.noise(0.035 - i * 0.007, amp * 1.5, p.casing * (1 + i * 0.17), unlock + 0.24 + delay, "bandpass", 0.55);
         this.noise(
           0.027,
           amp * 0.7,
@@ -532,25 +627,27 @@ export class AudioDirector {
     }
     if (
       !this.sample(
-        "weapon:" + this.weaponKey + ":boltClose",
+        "weapon:" + key + ":boltClose",
         0.6,
         1,
         unlock + 0.34,
       )
     ) {
       this.noise(0.055, 0.105, 1400, unlock + 0.34);
-      this.tone(220, 0.035, 0.045, "triangle", 100, unlock + 0.37);
+      this.noise(0.035, 0.09, 260, unlock + 0.37);
       this.noise(0.015, 0.06, 4400, unlock + 0.4, "highpass");
     }
   }
   play(name: string, family = "airgun") {
     if (name === "fire") this.weapon(family);
     if (name === "hit") {
-      this.tone(1640, 0.45, 0.16, "sine", 1460);
-      this.tone(2780, 0.2, 0.035);
-      this.noise(0.065, 0.11, 850, 0.09);
-      this.tone(270, 0.075, 0.075, "triangle", 90, 0.16);
-      this.noise(0.16, 0.035, 1900, 0.24, "highpass");
+      // Dense steel strike + chain rattle + timber mechanism, no reward tune.
+      this.noise(0.024, 0.55, 2900, 0, "bandpass");
+      this.noise(0.14, 0.22, 420, 0.004);
+      this.noise(0.095, 0.12, 1180, 0.018, "bandpass");
+      this.noise(0.07, 0.08, 3600, 0.13, "highpass");
+      this.noise(0.045, 0.045, 2600, 0.2, "bandpass");
+      this.noise(0.19, 0.14, 520, 0.23);
       this.sample("hen-cluck", 0.46, 1.04, 0.23);
     }
     if (name === "hen") {
@@ -561,8 +658,8 @@ export class AudioDirector {
       this.noise(0.35, 0.07, 1200);
     }
     if (name === "miss") {
-      this.tone(230, 0.13, 0.075, "sawtooth", 145);
-      this.tone(155, 0.17, 0.055, "triangle", 83, 0.11);
+      this.noise(0.08, 0.19, this.indoors ? 680 : 350);
+      this.noise(0.23, 0.065, this.indoors ? 1700 : 2400, 0.025, "bandpass", 0.2);
     }
     if (name === "land") {
       this.noise(0.14, 0.08, 650);
@@ -589,9 +686,8 @@ export class AudioDirector {
       this.noise(0.5, 0.02, 1400, 0.1, "bandpass");
     }
     if (name === "round" || name === "won") {
-      [523, 659, 784].forEach((n, i) =>
-        this.tone(n, 0.35, 0.075, "sine", undefined, i * 0.09),
-      );
+      this.noise(0.025, 0.07, 1800, 0, "bandpass");
+      this.noise(0.1, 0.04, 680, 0.05);
     }
     if (name === "water") {
       this.noise(0.65, 0.21, 3800);
@@ -601,11 +697,11 @@ export class AudioDirector {
       this.noise(0.65, 0.08, 2800);
       this.noise(0.4, 0.055, 1300, 0.55);
     }
-    if (name === "breath" || name === "exhale") this.noise(0.6, 0.045, 400);
-    if (name === "click") this.tone(480, 0.035, 0.04, "sine", 350);
+    if (name === "breath" || name === "exhale") this.airEnvelope(0.65, 0.038, 520);
+    if (name === "click") this.noise(0.018, 0.065, 1300, 0, "bandpass");
     if (name === "pop") {
       this.noise(0.045, 0.36, 4800);
-      this.tone(320, 0.065, 0.07, "sine", 70);
+      this.noise(0.065, 0.12, 240, 0.003);
       this.noise(0.24, 0.025, 3000, 0.045, "highpass", 0.2);
     }
     if (name === "zoom") {
@@ -613,31 +709,25 @@ export class AudioDirector {
       if (now - this.lastZoom < 0.065) return;
       this.lastZoom = now;
       this.noise(0.045, 0.055, 2200, 0, "bandpass");
-      this.tone(930, 0.025, 0.018, "triangle", 760);
+      this.noise(0.018, 0.025, 680, 0.015, "bandpass");
       this.noise(0.065, 0.018, 700, 0.015);
     }
     if (name === "reload") {
       this.noise(0.16, 0.08, 1300, 0, "highpass", 0.2);
       this.noise(0.055, 0.13, 2500, 0.22, "bandpass", 0.2);
-      this.tone(540, 0.04, 0.055, "triangle", 240, 0.25);
+      this.noise(0.04, 0.085, 540, 0.25, "bandpass");
       this.noise(0.06, 0.12, 1600, 0.47);
-      this.tone(210, 0.04, 0.045, "triangle", 100, 0.49);
+      this.noise(0.04, 0.07, 240, 0.49);
     }
     if (name === "cash" || name === "purchase") {
-      this.tone(
-        name === "cash" ? 1460 : 980,
-        0.11,
-        0.06,
-        "sine",
-        name === "cash" ? 1820 : 1460,
-      );
-      this.noise(0.025, 0.025, 4200, 0.01, "highpass");
+      this.noise(0.028, 0.045, 2900, 0, "bandpass");
+      this.noise(0.055, 0.02, 1400, 0.055, "highpass");
     }
     if (name === "chest") {
       this.noise(0.24, 0.09, 750);
       this.tone(110, 0.11, 0.075, "triangle", 70, 0.04);
       this.noise(0.05, 0.07, 2600, 0.22);
-      this.tone(1840, 0.38, 0.07, "sine", 1520, 0.27);
+      this.noise(0.1, 0.06, 1800, 0.27, "bandpass");
     }
     if (name === "cover") {
       this.noise(0.34, 0.08, 1200, 0, "bandpass", -0.25);
@@ -645,29 +735,29 @@ export class AudioDirector {
     }
     if (name === "paint-shot") {
       this.noise(0.035, 0.22, 1900);
-      this.tone(160, 0.065, 0.1, "triangle", 60);
+      this.noise(0.065, 0.2, 320, 0.002);
       this.noise(0.06, 0.035, 3500, 0.045, "highpass");
     }
     if (name === "paint-hit") {
       this.noise(0.13, 0.21, 1050);
       this.noise(0.27, 0.075, 2600, 0.02, "bandpass");
-      this.tone(110, 0.12, 0.08, "sine", 44);
+      this.noise(0.12, 0.16, 180);
     }
     if (name === "bullet-flight") {
       this.noise(1.0, 0.1, 2100, 0, "bandpass", -0.2);
       this.noise(0.45, 0.065, 550, 0.06);
-      this.tone(120, 0.55, 0.035, "sine", 55);
+      this.noise(0.55, 0.04, 180, 0.04);
     }
     if (name === "flight-end" || name === "cinematic-impact") {
       this.noise(0.18, 0.045, 1800, 0, "bandpass");
     }
     if (name === "countershot") {
       this.noise(0.06, 0.19, 2200);
-      this.tone(180, 0.13, 0.1, "triangle", 75);
+      this.noise(0.13, 0.2, 360, 0.003);
       this.noise(0.22, 0.1, 950, 0.09);
     }
     if (name === "glint") {
-      this.tone(2100, 0.07, 0.018, "sine", 2700);
+      this.noise(0.045, 0.018, 2100, 0, "bandpass");
     }
     if (name === "rustle") {
       this.noise(0.35, 0.035, 2700, 0, "highpass", (Math.random() - 0.5) * 1.5);
@@ -687,9 +777,12 @@ export class AudioDirector {
     const beat = Math.floor((time * pulse) / 60);
     if (beat !== this.lastBeat) {
       this.lastBeat = beat;
-      if (ads && !this.bulletCam) {
-        this.tone(58, 0.11, 0.038);
-        this.tone(51, 0.12, 0.023, "sine", undefined, 0.14);
+      if (this.physiology.active && !this.bulletCam) {
+        this.physiologyEvents.heartbeats++;
+        const effort = clamp((pulse - 64) / 58);
+        const gain = (ads ? 1 : 0.65) * (0.012 + effort * 0.008);
+        this.tone(53, 0.09, gain, "sine", 42);
+        this.tone(47, 0.1, gain * 0.63, "sine", 37, 0.14);
       }
     }
     if (this.ambientStem) {
@@ -710,9 +803,6 @@ export class AudioDirector {
       if (this.indoors) {
         this.noise(0.25, 0.023, 360);
         this.tone(115, 0.16, 0.012, "triangle", 92, 0.035);
-      } else {
-        this.tone(1980, 0.07, 0.01, "sine", 2460);
-        this.tone(2350, 0.09, 0.007, "sine", 1790, 0.16);
       }
     }
     if (time - this.lastRustle > (this.forest ? 5.3 : 8.7)) {

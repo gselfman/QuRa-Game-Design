@@ -1,0 +1,136 @@
+/* QuRa 0.5.1 — field equipment, clear hierarchy, tactile controls.
+   No image textures behind labels; translucent panels preserve scene visibility. */
+:root { --panel-ink:#15221ef0; --edge-soft:#d1d9c82e; --edge-lit:#edf0d34f; }
+.primary { border:1px solid #ffe7ab70; box-shadow:inset 0 1px #fff5, inset 0 -2px #8a64274a,0 8px 24px #070d0938; }
+.secondary,.icon-button,.nav-store,.nav-guide { box-shadow:inset 0 1px #f4e7c710,0 3px 10px #07100b1a; }
+button { -webkit-user-select:none; user-select:none; }
+button:focus-visible { outline:2px solid #f7d58d; outline-offset:3px; }
+button:disabled { cursor:default; }
+@media (hover:hover) {
+  .icon-button:hover,.secondary:hover,.nav-store:hover,.nav-guide:hover { border-color:#eed79d99; background-color:#3c4b38a8; }
+  .product-card { transition:border-color .18s ease, box-shadow .18s ease; }
+  .product-card:hover { border-color:#d6b97e; box-shadow:0 10px 24px #090f0a54,inset 0 1px #fff4; }
+}
+.menu-nav { border-bottom:1px solid #f1e4c017; }
+.mode-tag { color:#d5ddc8; }
+.section-heading { padding-bottom:12px; border-bottom:1px solid #e8dfb522; }
+.level-card { border:1px solid #d5dac22c; box-shadow:inset 0 1px #f3e7c515,0 7px 18px #09110b22; }
+.level-card:hover { border-color:#f0d99c99; }
+.settings-card { background:linear-gradient(145deg,#172a23ec,#12201bf0); border:1px solid var(--edge-soft); box-shadow:0 15px 50px #08130b40,inset 0 1px #fff1; }
+.settings-card label { border-color:#d7dfca1a; }
+.settings-card input[type=range] { accent-color:#e4c382; }
+.settings-card select { border-radius:7px; min-height:38px; }
+.store-sign > span { color:#e4cfa4; }
+.store-tabs button { box-shadow:inset 0 1px #fff1; }
+.store-tabs button.selected,.difficulty-picker button.selected { background:linear-gradient(#e2c482,#c5a363); border-color:#f4d99e; box-shadow:inset 0 1px #fff7,0 3px 8px #0003; }
+.product-card { border-radius:10px; }
+.product-buy { border-top:1px solid #8a775a33; padding-top:10px; }
+.product-buy button { min-height:40px; border-radius:6px; }
+.product-trial { text-underline-offset:3px; }
+/* Uniform dark glass with edge light, rather than unrelated opaque blocks. */
+.vitals,.ammo,.field-instruments,.duel-status { border-color:var(--edge-soft); box-shadow:inset 0 1px #edf3d80c,0 5px 18px #07150c27; }
+.vitals,.field-instruments { background:linear-gradient(130deg,#24382bea,#182b22dc); }
+.ammo { background:linear-gradient(135deg,#20332bde,#15261fe0); }
+#reticle.red-dot i { width:6px; height:6px; left:6px; top:6px; background:#fff0d6; border:1.6px solid #ff341e; box-shadow:0 0 2px 1px #ff3e1f,0 0 8px 2px #ff351cba,0 0 15px #ff431c70; }
+#scope-housing .crosshair em { width:4px; height:4px; background:#fff0cb; border:1px solid #ff3f20; box-shadow:0 0 2px 1px #ff3f20,0 0 7px 2px #ff3c20a6; z-index:4; }
+.round-button,.fire-button { background:linear-gradient(145deg,#2c3c31bd,#14261ec7); border-color:#e0ddbd8c; box-shadow:inset 0 0 0 4px #dce4cd07,inset 0 1px #fff2,0 4px 17px #09170b3d; }
+.fire-button { border-color:#e3c88eb8; background:radial-gradient(ellipse at 40% 30%,#657052b0,#28382dc7); }
+.round-button.active { border-color:#a6e4c0; background:#47624adb; box-shadow:inset 0 0 0 4px #a5e8bd0d,0 0 18px #96e5ad1f; }
+.key-hint,.desktop-hint kbd,#skip-bullet kbd { font-family:Onest,system-ui,sans-serif; font-size:9px; font-weight:600; line-height:1.3; letter-spacing:0; color:#e4e6d6; border:1px solid #c9d6bc60; border-bottom-width:2px; background:#15231feb; border-radius:4px; padding:3px 5px; }
+.key-hint { position:absolute; top:-7px; right:-8px; pointer-events:none; }
+#breath .key-hint { color:#b6efd0; border-color:#9dd6b680; }
+#fire .key-hint { top:0; right:-5px; }
+.desktop-hint { display:flex; align-items:center; justify-content:center; gap:15px; bottom:14px; color:#e1e6d3; font-size:9px; letter-spacing:.15px; opacity:.95; text-shadow:0 1px 5px #000; }
+.desktop-hint > span { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
+.desktop-hint > span:first-child { color:#d1efd7; }
+.desktop-hint b { font-size:9px; font-weight:500; }
+.desktop-hint > i { height:16px; width:1px; background:#d3d9ba4d; }
+.desktop-hint .wheel-hint { color:#b7c5ad; font-size:8px; }
+.duel-controls button { display:flex; align-items:center; justify-content:center; flex-direction:column; position:relative; gap:5px; width:68px; min-height:61px; padding:9px 5px; background:linear-gradient(145deg,#2b4032e8,#14281fee); border-color:#b9c9a954; box-shadow:inset 0 1px #e4efd81a,0 4px 14px #06120b30; border-radius:10px; }
+.duel-controls.paintball #reload-action,.duel-controls.paintball #lure-action { display:flex; }
+.duel-controls .control-icon { width:25px; height:25px; stroke:#e3e7cd; }
+.duel-controls button > span { font-size:6.5px; font-weight:600; line-height:1.25; max-width:100%; overflow-wrap:anywhere; letter-spacing:.3px; }
+.duel-controls button.active { border-color:#c0e7b5; background:linear-gradient(#547148,#3c5a35); }
+#scope-eye-toggle { display:grid!important; place-items:center; width:44px!important; height:44px!important; min-height:44px!important; padding:9px!important; border-radius:10px!important; background:#162b23e8; border-color:#b9c8b167; }
+#scope-eye-toggle .control-icon { width:24px; height:24px; }
+#scope-eye-toggle[aria-pressed=true] { border-color:#d8bc7d; color:#f1d59a; background:#39452aeb; }
+#zoom-controls.fixed #scope-eye-toggle { display:grid!important; }
+#zoom-controls.fixed #zoom-presets { display:none; }
+#zoom-controls #zoom-presets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; width:92px; }
+#zoom-presets button { width:100%; height:28px; min-height:28px; padding:0; border-radius:5px; font-size:10px; background:#14271fe6; border:1px solid #bccbb154; backdrop-filter:blur(8px); font-variant-numeric:tabular-nums; }
+#zoom-presets button.selected { border-color:#e6cc89; color:#ffe4a8; background:#546045e8; }
+#zoom-controls strong { font-variant-numeric:tabular-nums; text-shadow:0 1px 4px #000; }
+#skip-bullet { display:flex; align-items:center; gap:8px; }
+#skip-bullet .control-icon { width:16px; height:16px; }
+#bullet-cinematic .flight-result { position:absolute; top:18px; display:flex; flex-direction:column; align-items:center; gap:6px; max-width:90%; text-align:center; text-shadow:0 1px 6px #000; }
+#flight-verdict { font-size:10px; font-weight:600; letter-spacing:2px; }
+#flight-correction { font-size:10px; line-height:1.6; color:#d8e6d0; letter-spacing:.5px; }
+@media (max-height:600px) and (orientation:landscape) {
+  #zoom-controls #zoom-presets { display:none; }
+  .duel-controls button { width:60px; min-height:48px; padding:5px; gap:3px; }
+  .duel-controls .control-icon { width:20px; height:20px; }
+  .desktop-hint { bottom:7px; gap:10px; font-size:7px; }
+  .desktop-hint b { font-size:7px; }
+  .desktop-hint kbd { font-size:7px; padding:2px 4px; }
+  .desktop-hint .wheel-hint { display:none; }
+}
+@media (pointer:coarse) {
+  .key-hint,.desktop-hint { display:none!important; }
+  #zoom-controls #zoom-presets { display:none; }
+  .duel-controls button { width:51px; min-width:44px!important; height:51px!important; min-height:51px!important; padding:5px 3px; gap:2px; }
+  .duel-controls .control-icon { width:22px; height:22px; }
+  .duel-controls button > span { font-size:5.5px; letter-spacing:0; }
+  #skip-bullet { min-height:44px; bottom:-32px; }
+  #skip-bullet kbd { display:none; }
+}
+@media (orientation:portrait) {
+  #zoom-controls #zoom-presets { display:none; }
+  #scope-eye-toggle { width:44px!important; }
+  .duel-controls button { width:55px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .product-card,.primary,.secondary { transition:none; }
+}
+.nav-store,.nav-guide { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+.nav-store .control-icon,.nav-guide .control-icon { width:17px; height:17px; }
+.nav-store b { margin-left:3px; }
+.controls-reference { margin:15px 0 0; padding:15px; border:1px solid #d5dec426; border-radius:8px; background:#0f211bd9; }
+.controls-reference h3 { margin:0 0 12px; font-size:12px; color:#e4d7b6; }
+.controls-reference > div { display:flex; align-items:center; gap:12px; margin:9px 0; font-size:10px; line-height:1.5; }
+.controls-reference kbd { min-width:64px; padding:4px 6px; border-radius:4px; background:#334438; border:1px solid #cad6b94a; border-bottom-width:2px; color:#c7e9cc; font:10px Onest,sans-serif; text-align:center; }
+.controls-reference p { margin:10px 0 0; font-size:10px; color:#9bbaa3; }
+@media (max-width:550px),(max-height:420px) {
+  .nav-store .control-icon,.nav-guide .control-icon { display:none; }
+}
+/* Keep the PC legend visible with the second eye closed. */
+#hud > .desktop-hint { z-index:7; }
+/* Portrait phones use a separate action row. Never put cover/reload over vitals. */
+@media (orientation:portrait) and (max-width:600px) {
+  #hud .duel-status { top:190px; right:15px; max-width:125px; }
+  #hud .duel-controls.paintball { left:20px; bottom:233px; max-width:225px; gap:8px; }
+  #hud .right-controls #aim.aim-button { top:auto; bottom:194px; }
+  #hud > .vitals { bottom:113px; }
+  #hud > #timing-window { bottom:206px; }
+  #hud > #toast,#hud > .hint { bottom:292px; max-width:82%; padding:8px 10px; font-size:9px; line-height:1.4; white-space:normal; }
+}
+@media (orientation:portrait) {
+  #hud .duel-status { top:190px; }
+  #hud > .wind { top:calc(50% - var(--lens) / 2 - 30px); }
+}
+@media (orientation:portrait) and (max-width:600px) {
+  #hud .duel-controls.paintball { bottom:242px; }
+  #hud .right-controls #aim.aim-button { bottom:203px; }
+  #hud > #toast,#hud > .hint { bottom:297px; }
+}
+@media (orientation:portrait) and (min-width:700px) {
+  #hud > #timing-window { bottom:292px; }
+}
+@media (orientation:portrait) and (min-width:700px) {
+  #hud .duel-controls.paintball { left:240px; bottom:180px; }
+}
+/* The reflex parent is 32px, so centering must use percentages, not 18px-era offsets. */
+#reticle.red-dot i { left:50%; top:50%; transform:translate(-50%,-50%); }
+#flight-correction { font-size:14px; }
+@media (pointer:coarse),(max-width:900px),(max-height:600px) {
+  #flight-correction { font-size:10px; }
+}

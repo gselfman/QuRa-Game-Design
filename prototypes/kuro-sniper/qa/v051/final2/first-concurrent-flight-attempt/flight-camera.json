@@ -1,0 +1,24 @@
+{
+  "base": "http://127.0.0.1:5194/?qa=1",
+  "startedAt": "2026-12-31T07:24:36.476Z",
+  "steps": [
+    {
+      "name": "Live muzzle exit, spin, exact shared trajectory and real target impact",
+      "passed": false,
+      "ms": 25006,
+      "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded."
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "qa/v051/final2/flight-camera-failure.png"
+  ],
+  "limits": [
+    "Headless Chrome on this Mac, not human playtesting or physical-device performance certification.",
+    "Synthetic quiet targets disable wind and sway only in the gated QA fixture; firing/skip use the actual keyboard/button paths.",
+    "Mid-flight pause uses the core pause state as a synthetic fixture because the cinematic intentionally hides normal HUD controls."
+  ],
+  "passed": false,
+  "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.",
+  "finishedAt": "2026-12-31T07:25:16.128Z"
+}

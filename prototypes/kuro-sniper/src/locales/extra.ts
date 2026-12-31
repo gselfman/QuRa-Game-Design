@@ -109,6 +109,13 @@ const rows: Array<[string, string, string, string, string, string, string]> = [
     "查看隐蔽效果",
   ],
   ["Закрыть", "Close", "Cerrar", "Fechar", "Schließen", "Fermer", "关闭"],
+  ["Удерживайте · задержать дыхание", "Hold · steady your breathing", "Mantén · contiene la respiración", "Segure · prenda a respiração", "Halten · Atem anhalten", "Maintenir · retenir sa respiration", "按住 · 屏息"],
+  ["Колесо — зум", "Scroll — zoom", "Rueda — zoom", "Roda — zoom", "Mausrad — Zoom", "Molette — zoom", "滚轮 — 缩放"],
+  ["Удерживайте C · укрытие", "Hold C · take cover", "Mantén C · cobertura", "Segure C · cobertura", "C halten · Deckung", "Maintenir C · se mettre à couvert", "按住 C · 掩护"],
+  ["Перезарядка · R", "Reload · R", "Recargar · R", "Recarregar · R", "Nachladen · R", "Recharger · R", "装填 · R"],
+  ["Приманка · G", "Lure · G", "Señuelo · G", "Isca · G", "Köder · G", "Appât · G", "诱饵 · G"],
+  ["ПОЛЁТ ПУЛИ", "BULLET FLIGHT", "VUELO DEL PROYECTIL", "VOO DO PROJÉTIL", "GESCHOSSFLUG", "VOL DU PROJECTILE", "弹丸飞行"],
+  ["Управление", "Controls", "Controles", "Controles", "Steuerung", "Commandes", "操作"],
 ];
 export const EXTRA: Record<string, Record<string, string>> = {};
 for (const [index, code] of ["en", "es", "pt", "de", "fr", "zh"].entries())

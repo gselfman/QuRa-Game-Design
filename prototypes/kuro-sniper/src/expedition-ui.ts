@@ -1,4 +1,5 @@
 import { getLocale } from "./i18n";
+import { controlIcon } from "./control-icons";
 import {
   CONTRACTS,
   claimContracts,
@@ -113,6 +114,7 @@ export class ExpeditionUI {
   pendingTrial: string | null = null;
   category = "Все";
   reticleStamp = "";
+  private zoomPresetStamp = "";
   lastCinematic = false;
   private rotorAngle = 0;
   private rotorTime = 0;
@@ -153,7 +155,7 @@ export class ExpeditionUI {
       .querySelector(".nav-tools")!
       .insertAdjacentHTML(
         "afterbegin",
-        '<button class="nav-store" id="store-open">ЛАВКА <b id="menu-dollars">$ 0</b></button><button class="nav-guide" id="guide-open" aria-label="Арсенал и учебник">АРСЕНАЛ</button>',
+        `<button class="nav-store" id="store-open">${controlIcon("store")}<span>ЛАВКА</span> <b id="menu-dollars">$ 0</b></button><button class="nav-guide" id="guide-open" aria-label="Арсенал и учебник">${controlIcon("guide")}<span>АРСЕНАЛ</span></button>`,
       );
     document
       .querySelector(".home-copy .start-row")!
@@ -179,9 +181,13 @@ export class ExpeditionUI {
         "beforeend",
         `<label><span>Музыка<small>Оригинальная тема QuRa</small></span><input id="setting-music" type="checkbox"></label><label><span>Громкость музыки</span><input id="setting-music-volume" type="range" min="0" max="100"></label><label><span>Камера пули<small>Короткий повтор · B — пропустить</small></span><input id="setting-bulletcam" type="checkbox"></label>`,
       );
+    q("settings").querySelector(".settings-card")!.insertAdjacentHTML(
+      "beforeend",
+      `<div class="controls-reference"><h3>Управление</h3><div><kbd data-i18n-ignore="true">⇧ Shift</kbd><span>Удерживайте · задержать дыхание</span></div><div><kbd data-i18n-ignore="true">Q / RMB</kbd><span>ПРИЦЕЛ</span></div><div><kbd data-i18n-ignore="true">Space</kbd><span>ВЫСТРЕЛ</span></div><div><kbd data-i18n-ignore="true">C</kbd><span>УКРЫТИЕ</span></div><div><kbd data-i18n-ignore="true">R</kbd><span>ПЕРЕЗАРЯДКА</span></div><div><kbd data-i18n-ignore="true">F</kbd><span>ОБЗОР</span></div><p>Колесо — зум</p></div>`,
+    );
     q("hud").insertAdjacentHTML(
       "beforeend",
-      `<div id="scope-surround" class="hidden"></div><div class="field-instruments" id="field-instruments"><div class="instrument-heading"><span>Q / FIELD INSTRUMENTS</span><b id="run-dollars">$ 0</b></div><div class="wind-reader"><svg viewBox="0 0 64 64" class="anemometer" aria-hidden="true"><circle cx="32" cy="32" r="27"/><g id="wind-rotor"><path d="M32 32 32 10M32 32l19 11M32 32 13 43"/><circle cx="32" cy="10" r="7"/><circle cx="51" cy="43" r="7"/><circle cx="13" cy="43" r="7"/></g><circle cx="32" cy="32" r="4"/></svg><div><small>ВЕТЕР</small><strong id="wind-speed">— м/с</strong><span id="wind-bearing">По флажку</span></div></div><div class="range-reader"><span>ДАЛЬНОСТЬ</span><strong id="range-distance">— м</strong></div><div id="correction-readout">Поправки — по сетке MIL</div></div><div id="timing-window"><i></i><span>ВЫДОХ · МЕЖДУ УДАРАМИ</span></div><div class="duel-status hidden" id="duel-status"><b id="player-health">● ● ●</b><span id="incoming-warning">Ищите блики оптики</span></div><div class="duel-controls" id="duel-controls"><button id="cover-action">C · УКРЫТИЕ</button><button id="reload-action">R · ПЕРЕЗАРЯДКА</button><button id="lure-action">G · ПРИМАНКА</button></div><div id="cover-shade"></div><div id="paint-hit-screen"></div><div id="bullet-cinematic" class="hidden"><span>Q / FLIGHT CAMERA</span><b>КАЖДЫЙ ВЫСТРЕЛ — ИСТОРИЯ</b><button id="skip-bullet">B · Пропустить</button></div>`,
+      `<div id="scope-surround" class="hidden"></div><div class="field-instruments" id="field-instruments"><div class="instrument-heading"><span>Q / FIELD INSTRUMENTS</span><b id="run-dollars">$ 0</b></div><div class="wind-reader"><svg viewBox="0 0 64 64" class="anemometer" aria-hidden="true"><circle cx="32" cy="32" r="27"/><g id="wind-rotor"><path d="M32 32 32 10M32 32l19 11M32 32 13 43"/><circle cx="32" cy="10" r="7"/><circle cx="51" cy="43" r="7"/><circle cx="13" cy="43" r="7"/></g><circle cx="32" cy="32" r="4"/></svg><div><small>ВЕТЕР</small><strong id="wind-speed">— м/с</strong><span id="wind-bearing">По флажку</span></div></div><div class="range-reader"><span>ДАЛЬНОСТЬ</span><strong id="range-distance">— м</strong></div><div id="correction-readout">Поправки — по сетке MIL</div></div><div id="timing-window"><i></i><span>ВЫДОХ · МЕЖДУ УДАРАМИ</span></div><div class="duel-status hidden" id="duel-status"><b id="player-health">● ● ●</b><span id="incoming-warning">Ищите блики оптики</span></div><div class="duel-controls" id="duel-controls"><button id="cover-action" aria-label="Удерживайте C · укрытие" title="Удерживайте C · укрытие">${controlIcon("cover")}<span>УКРЫТИЕ</span><kbd class="key-hint" data-i18n-ignore="true">C</kbd></button><button id="reload-action" aria-label="Перезарядка · R">${controlIcon("reload")}<span id="reload-label">ПЕРЕЗАРЯДКА</span><kbd class="key-hint" data-i18n-ignore="true">R</kbd></button><button id="lure-action" aria-label="Приманка · G">${controlIcon("lure")}<span>ПРИМАНКА</span><kbd class="key-hint" data-i18n-ignore="true">G</kbd></button></div><div id="cover-shade"></div><div id="paint-hit-screen"></div><div id="bullet-cinematic" class="hidden"><span id="flight-phase">Q / FLIGHT CAMERA</span><div class="flight-result"><b id="flight-verdict">ПОЛЁТ ПУЛИ</b><small id="flight-correction"></small></div><button id="skip-bullet" aria-label="Пропустить">${controlIcon("skip")}<span>Пропустить</span><kbd data-i18n-ignore="true">B</kbd></button></div>`,
     );
     q("scope-housing").insertAdjacentHTML(
       "beforeend",
@@ -189,7 +195,7 @@ export class ExpeditionUI {
     );
     q("zoom-controls").insertAdjacentHTML(
       "beforeend",
-      '<button id="scope-eye-toggle" data-i18n-ignore="true" aria-label="Scope vision"></button><input id="zoom-slider" type="range" aria-label="Кратность прицела" min="0" max="100" step="0.5"><small>КОЛЕСО / PINCH</small>',
+      '<button id="scope-eye-toggle" data-i18n-ignore="true" aria-label="Scope vision"></button><div id="zoom-presets"></div><input id="zoom-slider" type="range" aria-label="Кратность прицела" min="0" max="100" step="0.5"><small>КОЛЕСО / PINCH</small>',
     );
     q("store-open").onclick = () => this.openShop();
     q("guide-open").onclick = () => this.openGuide();
@@ -265,8 +271,8 @@ export class ExpeditionUI {
     q("skip-bullet").onclick = () => this.bridge.world().cancelBulletCam();
     q("zoom-slider").addEventListener("input", (e) => {
       const c = this.bridge.core(),
-        min = c.loadout.defaultMagnification,
-        max = c.loadout.maxMagnification;
+        min = this.bridge.world().minZoom,
+        max = this.bridge.world().maxZoom;
       this.bridge
         .world()
         .setZoom(
@@ -278,6 +284,12 @@ export class ExpeditionUI {
         );
       this.bridge.audio.play("zoom");
     });
+    q("zoom-presets").onclick = (e) => {
+      const button = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-zoom]");
+      if (!button) return;
+      this.bridge.world().setZoom(Number(button.dataset.zoom));
+      this.bridge.audio.play("zoom");
+    };
     addEventListener("keydown", (e) => {
       const c = this.bridge.core();
       if (!c || !q("menus").classList.contains("hidden") || c.paused) return;
@@ -350,8 +362,11 @@ export class ExpeditionUI {
       .closedEye
       ? "closed"
       : "open";
-    q("scope-eye-toggle").textContent = this.prefs.closedEye ? l[2] : l[1];
-    q("scope-eye-toggle").setAttribute("aria-label", l[0]);
+    const eye = q("scope-eye-toggle");
+    eye.innerHTML = controlIcon(this.prefs.closedEye ? "eyeClosed" : "eye");
+    eye.setAttribute("aria-label", `${l[0]} · ${this.prefs.closedEye ? l[2] : l[1]}`);
+    eye.setAttribute("title", this.prefs.closedEye ? l[2] : l[1]);
+    eye.setAttribute("aria-pressed", String(this.prefs.closedEye));
   }
   syncDifficulty() {
     document
@@ -650,7 +665,7 @@ export class ExpeditionUI {
       "Поиск и укрытие",
     ];
     const texts = [
-      "Удерживайте Shift или кнопку дыхания слева. Индикатор станет зелёным в спокойном промежутке между ударами. Запас задержки ограничен: отпустите кнопку и восстановите дыхание.",
+      "Удерживайте ⇧ Shift или кнопку дыхания слева. Индикатор станет зелёным в спокойном промежутке между ударами. Запас задержки ограничен: отпустите кнопку и восстановите дыхание.",
       "Флажок показывает направление. Анемометр из лавки показывает скорость в м/с. Чем дольше полёт, тем сильнее снос. Наводите против ветра; матчевые капсулы уменьшают снос на четверть.",
       "В линзе нанесены деления в миллирадианах. На 100 м один MIL соответствует 10 см игровой сцены, на 1000 м — одному метру. Дальномер даёт расчёт поправки; оптика Q / MIL показывает ожидаемую точку. Поправку вносите сами.",
       "В лесу ищите короткие блики среди стволов. Дождитесь открытого окна, отметьте защищённую курочку пейнтболом. На сигнал опасности удерживайте C или «Укрытие». Из укрытия стрелять нельзя. R — перезарядка; купленная приманка G открывает цели на шесть секунд.",
@@ -668,7 +683,7 @@ export class ExpeditionUI {
           });
           c.start(levels[0]?.id || 1, true);
           const b = c.ballistics();
-          return `<article class="weapon-sheet"><span class="weapon-number">Q / ${w.family.toUpperCase()}</span><div class="weapon-silhouette"><img class="weapon-render" src="${assetUrl("/assets/models/renders/" + w.family + ".webp")}" alt="${w.audioReference || w.title}" loading="lazy"></div><h3>${w.audioReference || w.title}</h3><p>${w.title}</p><dl><div><dt>Рубежи</dt><dd>${levels.map((l: any) => l.id).join(" · ")}</dd></div><div><dt>Дистанция</dt><dd>${levels.map((l: any) => Math.round(l.distanceM * (this.prefs.difficulty === "expert" ? 1.3 : 1))).join(" / ")} м</dd></div><div><dt>Оптика</dt><dd>${w.defaultMagnification}–${Math.round(w.maxMagnification * (this.wallet.equipped.optic && w.optic !== "reflex" ? 1.5 : 1))}×</dd></div><div><dt>Темп</dt><dd>выстрел / ${w.cooldownS} с</dd></div><div><dt>Полёт на первом рубеже</dt><dd>${b.flightTimeS.toFixed(2)} с</dd></div><div><dt>Условная скорость</dt><dd>${Math.round(b.velocityMps)} м/с</dd></div></dl><p class="weapon-tip">${w.optic === "reflex" ? "Красная точка 1×. Точность определяется вашим наведением и фазой дыхания." : `Стандартная вертикальная пристрелка — ${levels[0]?.distanceM} м. Переключайте масштаб для поиска, затем уточняйте по сетке. Погрешность наведения меняется вместе с дыханием и пульсом, скрытого случайного разброса нет.`}</p></article>`;
+          return `<article class="weapon-sheet"><span class="weapon-number">Q / ${w.family.toUpperCase()}</span><div class="weapon-silhouette"><img class="weapon-render" src="${assetUrl("/assets/models/renders/" + w.family + ".webp")}" alt="${w.audioReference || w.title}" loading="lazy"></div><h3>${w.audioReference || w.title}</h3><p>${w.title}</p><dl><div><dt>Рубежи</dt><dd>${levels.map((l: any) => l.id).join(" · ")}</dd></div><div><dt>Дистанция</dt><dd>${levels.map((l: any) => Math.round(l.distanceM * (this.prefs.difficulty === "expert" ? 1.3 : 1))).join(" / ")} м</dd></div><div><dt>Оптика</dt><dd>${w.optic === "reflex" ? 1 : Math.min(2, w.maxMagnification)}–${Math.round(w.maxMagnification * (this.wallet.equipped.optic && w.optic !== "reflex" ? 1.5 : 1))}×</dd></div><div><dt>Темп</dt><dd>выстрел / ${w.cooldownS} с</dd></div><div><dt>Полёт на первом рубеже</dt><dd>${b.flightTimeS.toFixed(2)} с</dd></div><div><dt>Условная скорость</dt><dd>${Math.round(b.velocityMps)} м/с</dd></div></dl><p class="weapon-tip">${w.optic === "reflex" ? "Красная точка 1×. Точность определяется вашим наведением и фазой дыхания." : `Стандартная вертикальная пристрелка — ${levels[0]?.distanceM} м. Переключайте масштаб для поиска, затем уточняйте по сетке. Погрешность наведения меняется вместе с дыханием и пульсом, скрытого случайного разброса нет.`}</p></article>`;
         })
         .join(
           "",
@@ -681,6 +696,7 @@ export class ExpeditionUI {
     q("hud").classList.toggle("cinematic-mode", cinematic);
     this.bridge.audio.setBulletCam(cinematic);
     this.lastCinematic = cinematic;
+    this.renderFlightTelemetry();
   }
   update() {
     const c = this.bridge.core(),
@@ -739,8 +755,8 @@ export class ExpeditionUI {
     q("duel-status").classList.toggle("danger", c.incoming.length > 0);
     q("cover-action").classList.toggle("active", c.covered);
     q("cover-shade").classList.toggle("active", c.covered);
-    q("reload-action").textContent =
-      c.reloadRemaining > 0 ? "ЗАРЯЖАЕМ…" : `R · ЗАПАС ${c.magazines}`;
+    q("reload-label").textContent =
+      c.reloadRemaining > 0 ? "ЗАРЯЖАЕМ…" : `ЗАПАС ${c.magazines}`;
     q("lure-action").classList.toggle("hidden", !gear.lure || c.lureUsed);
     const cinematic = !!w.cinematic;
     q("bullet-cinematic").classList.toggle("hidden", !cinematic);
@@ -750,8 +766,8 @@ export class ExpeditionUI {
     const mag = w.displayMagnification || w.magnification;
     q("zoom-value").textContent =
       `${mag < 10 ? mag.toFixed(1) : Math.round(mag)}×`;
-    const min = c.loadout.defaultMagnification,
-      max = c.loadout.maxMagnification;
+    const min = w.minZoom,
+      max = w.maxZoom;
     (q("zoom-slider") as HTMLInputElement).value =
       max > min
         ? String(
@@ -759,7 +775,45 @@ export class ExpeditionUI {
               100,
           )
         : "0";
+    this.renderZoomPresets(min, max, w.magnification);
     this.reticle(b, gear, mag);
+  }
+  private renderFlightTelemetry() {
+    const t = this.bridge.world()?.flightTelemetry;
+    if (!t) return;
+    const labels: Record<string, string[]> = {
+      ru: ["ВЫХОД ИЗ СТВОЛА", "ПОЛЁТ ПУЛИ", "ПОПАДАНИЕ В МИШЕНЬ", "ПРОМАХ", "ШТРАФ · КУРОЧКА", "Поправка для следующего выстрела", "м", "см"],
+      en: ["MUZZLE EXIT", "BULLET FLIGHT", "TARGET HIT", "MISS", "PENALTY · HEN", "Correction for the next shot", "m", "cm"],
+      es: ["SALIDA DEL CAÑÓN", "VUELO DEL PROYECTIL", "BLANCO ACERTADO", "FALLO", "PENALIZACIÓN · GALLINA", "Corrección para el próximo disparo", "m", "cm"],
+      pt: ["SAÍDA DO CANO", "VOO DO PROJÉTIL", "ALVO ATINGIDO", "ERRO", "PENALIDADE · GALINHA", "Correção para o próximo disparo", "m", "cm"],
+      de: ["MÜNDUNGSAUSTRITT", "GESCHOSSFLUG", "ZIELTREFFER", "FEHLSCHUSS", "STRAFE · HUHN", "Korrektur für den nächsten Schuss", "m", "cm"],
+      fr: ["SORTIE DU CANON", "VOL DU PROJECTILE", "CIBLE TOUCHÉE", "RATÉ", "PÉNALITÉ · POULE", "Correction pour le prochain tir", "m", "cm"],
+      zh: ["离开枪口", "弹丸飞行", "命中靶标", "未命中", "处罚 · 击中母鸡", "下次射击修正", "米", "厘米"],
+    };
+    const l = labels[getLocale()] || labels.en;
+    const finished = t.phase === "impact" || t.phase === "miss";
+    for (const id of ["flight-phase", "flight-verdict", "flight-correction"])
+      q(id).setAttribute("data-i18n-ignore", "true");
+    q("flight-phase").textContent = `Q / FLIGHT CAMERA · ${Math.round(t.distanceM || 0)} ${l[6]} · ${Math.round((t.progress || 0) * 100)}%`;
+    q("flight-verdict").textContent = !finished ? t.phase === "muzzle" ? l[0] : l[1] : t.outcome === "target" ? l[2] : t.outcome === "hen" ? l[4] : l[3];
+    const unit = (value: number) => Math.abs(value) < 1 ? `${(Math.abs(value) * 100).toFixed(1)} ${l[7]}` : `${Math.abs(value).toFixed(2)} ${l[6]}`;
+    q("flight-correction").textContent = finished && t.outcome === "miss" && Number.isFinite(t.correctionX) && Number.isFinite(t.correctionY)
+      ? `${l[5]}: ${t.correctionX < 0 ? "←" : "→"} ${unit(t.correctionX)} · ${t.correctionY < 0 ? "↓" : "↑"} ${unit(t.correctionY)}` : "";
+  }
+  private renderZoomPresets(min: number, max: number, mag: number) {
+    const stamp = `${min}:${max}`;
+    if (this.zoomPresetStamp !== stamp) {
+      this.zoomPresetStamp = stamp;
+      const values = [...new Set([min, 2, 10, 30, 100, max])]
+        .filter((v) => v >= min && v <= max).sort((a, b) => a - b);
+      q("zoom-presets").innerHTML = values.map((value) =>
+        `<button data-zoom="${value}" aria-label="${value}×">${Number(value.toFixed(1))}×</button>`).join("");
+    }
+    q("zoom-presets").querySelectorAll<HTMLButtonElement>("[data-zoom]").forEach((button) => {
+      const selected = Math.abs(mag - Number(button.dataset.zoom)) < 0.05;
+      button.classList.toggle("selected", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
   }
   reticle(b: any, gear: any, mag: number) {
     const lens = q("scope-housing"),

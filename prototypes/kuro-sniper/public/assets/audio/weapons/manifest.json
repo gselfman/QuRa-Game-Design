@@ -1,1 +1,15 @@
-{"formatVersion":1,"weapons":{}}
+{
+  "formatVersion": 1,
+  "weapons": {
+    "airgun": {
+      "fire": "../v051/airgun-fire.wav",
+      "boltClose": "../v051/airgun-cock.wav"
+    },
+    "classic": {
+      "fire": "../v051/classic-fire.wav",
+      "boltOpen": "../v051/classic-open.wav",
+      "casing": "../v051/classic-casing.wav",
+      "boltClose": "../v051/classic-close.wav"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:5193/?qa=1",
+  "buildRoot": "/private/tmp/qura-v051-final-dist",
+  "script": "./assets/index-p-zsy4KW.js",
+  "sha256": "627dc913b68f9c98e5f72b2d7279a80c104913306c6f03eef1ed60c702dd4057",
+  "qa": "tools/ui-revision-qa.mjs",
+  "passed": 45,
+  "errors": 0,
+  "sourceEditsDuringVerification": false,
+  "notes": "First preflight navigation before HTTP server startup refused connection; final recorded run after listener ready passed."
+}
